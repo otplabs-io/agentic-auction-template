@@ -24,8 +24,8 @@ Sourced, accurate numbers matter more than covering volume. Never fabricate a pr
 ├── preferences/                # PERSISTENT, like price_cache.csv -- the user's own taste history
 │   ├── cellar.csv              #   CellarTracker "My Cellar" export
 │   └── tasting_notes.csv       #   CellarTracker "My Tasting Notes" export
-├── docs/                       # GitHub Pages source (served at /docs on main — GitHub Pages'
-│                               #   legacy build type only allows / or /docs, nothing nested)
+├── docs/                       # Vercel project root (index.html, robots.txt, vercel.json);
+│                               #   every push to main auto-deploys it to production
 ├── toolkit/                   # dashboard renderer + tests — an ordinary subdirectory of THIS repo
 └── .claude/
     ├── settings.json
@@ -363,12 +363,12 @@ Distinguish "no reliable price found" (searched, source insufficient) from "not 
 
 This repo (`otplabs-io/agentic-auction-template`, main branch) **is** the working directory — since 2026-08-25 there is no separate copy-into-toolkit step; everything (`CLAUDE.md`, `known-limits.md`, `price_cache.csv`, `.claude/`, `toolkit/`) already lives in one clone. **As the last step of every `/execute` run**, without being asked:
 
-1. Copy the built dashboard to `docs/index.html` (repo root — GitHub Pages' legacy build type only serves `/` or `/docs`, so this can't live under `toolkit/`). Keep `docs/robots.txt` (`User-agent: *` / `Disallow: /`) and `docs/.nojekyll` in place — recreate them if missing.
-2. `git add -A && git commit -m "..." && git push origin main` — from the repo root.
+1. Copy the built dashboard to `docs/index.html` (`docs/` is the Vercel project's Root Directory). Keep `docs/robots.txt` (`User-agent: *` / `Disallow: /`) and `docs/vercel.json` in place — recreate them if missing.
+2. `git add -A && git commit -m "..." && git push origin main` — from the repo root. The push is the deploy: Vercel's GitHub integration builds every push to `main` as a production deployment. There is no Vercel CLI step and no token in this repo.
 3. Do **not** commit or push the raw `WineBid-Download-*.xlsx` — it's WineBid's proprietary full-catalog export, not just the user's derived analysis, and redistributing it publicly is a separate copyright/ToS question the user hasn't signed off on. Keep archiving it locally to `inbox/processed/` only (already gitignored). Flag this omission in the run report so the user can override if they actually want it pushed.
 
 **Running from anywhere (added 2026-08-25):** this repo is fully self-sufficient — `.claude/commands/execute.md`, `.claude/settings.json`, `CLAUDE.md`, `known-limits.md`, `price_cache.csv`, and `toolkit/` all travel together in one clone. To run from any device: open a Claude Code cloud session (claude.ai/code, or `claude --cloud` from any machine's CLI) connected to this repo, attach the week's downloaded `.xlsx`, and type `/execute`. Cloud sessions load `.claude/commands/`, `.claude/settings.json`, and this file the same way a local session does. The xlsx itself is never committed — grab it fresh each week (WineBid's bot detection blocks automated download; see `known-limits.md`) and hand it to whichever session (local or cloud) is running that week.
 
-**Exposure the user has explicitly accepted (confirmed 2026-08-24):** this repo is **public**, not private, and GitHub Pages has no login-wall on the free/pro tier — anyone with the URL can see the published dashboard regardless of repo visibility. Pushing `survivors.csv`/`valuations.csv`/`payload.json` here means the user's exact target lots, reserve prices, and market valuations sit in public commit history too, not just the one dashboard page. The user was asked directly and chose to proceed anyway ("push everything, public is fine") rather than making the repo private or holding back the data files. Do not re-litigate this each run — it's a settled, deliberate call. If a future user ever wants this walked back (private repo, or data files withheld), that's a new decision to ask about, not a default to assume.
+**Exposure the user has explicitly accepted (confirmed 2026-08-24):** this repo is **public**, not private, and the published dashboard has no login-wall (originally GitHub Pages, Vercel since 2026-12-07) — anyone with the URL can see the published dashboard regardless of repo visibility. Pushing `survivors.csv`/`valuations.csv`/`payload.json` here means the user's exact target lots, reserve prices, and market valuations sit in public commit history too, not just the one dashboard page. The user was asked directly and chose to proceed anyway ("push everything, public is fine") rather than making the repo private or holding back the data files. Do not re-litigate this each run — it's a settled, deliberate call. If a future user ever wants this walked back (private repo, or data files withheld), that's a new decision to ask about, not a default to assume.
 
 Served at https://otplabs-io.github.io/agentic-auction-template/. The dashboard page itself still carries `noindex, nofollow, noarchive` and `docs/robots.txt` still disallows crawlers — keep both, they just mean "don't get indexed by search engines," not "don't be public." Pages caches ~10 minutes; check the masthead auction date before assuming a build failed.
