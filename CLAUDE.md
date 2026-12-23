@@ -356,6 +356,7 @@ Do not edit `template.html` or `app.js` during a normal run. Renderer changes ar
 - **The bottle** is the one decorative element and it carries data: color = wine type, shape = region (`bottleShape`), level = discount by volume, so half full means half price. Don't add a separate swatch or discount bar back.
 - **Quick filters** (tiers, JR ≥16, My picks) sit above the list. Filters that have one show as a pressed button, not as a chip.
 - **Colors:** green glass for controls, wine colors only inside bottles, gold only for the user's star. Alegreya for wine names, Alegreya Sans for the rest. No all-caps labels, no monospace.
+- **CellarTracker links** (2026-12-23): under the wine name in the table, and as a second button in `.sheet`. They are searches built in the page by `ctLink()` from the name and vintage, so the payload and the weekly run need nothing extra. Before changing which words `ctQuery()` removes, read the CellarTracker section of `known-limits.md`.
 - The filter rail is a bottom sheet at 1180px and below (`setRail()` is the only place that opens or closes it), and the "No price found" tab is hidden when that list is empty.
 - `test.js` looks cells up by `data-col`, not by column number.
 

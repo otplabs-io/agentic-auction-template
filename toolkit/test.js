@@ -53,7 +53,7 @@ ok('top row is the biggest discount', pcts[0] === Math.max(...pcts));
 console.log('\n— links —');
 const a = $('#body tr .wine a');
 const ids = new Set(payload.deals.map(d => d.id));
-const hrefs = $$('#body tr .wine a').map(x => x.href);
+const hrefs = $$('#body tr .wine .name a').map(x => x.href);
 ok('every link is a valid item URL',
    hrefs.every(h => /^https:\/\/www\.winebid\.com\/BuyWine\/Item\/\d+$/.test(h) &&
                     ids.has(Number(h.split('/').pop()))), hrefs[0]);
@@ -202,6 +202,34 @@ ok('second tap restores every lot', rows().length === payload.deals.length);
   btn.click();
   ok('details close again', tr.querySelector('.sheet') === null && btn.getAttribute('aria-expanded') === 'false');
 })();
+
+console.log('\n— CellarTracker links —');
+/* the page script keeps its functions private, so run this one from its source */
+const ctLink = (() => {
+  const src = $$('script').map(x => x.textContent).find(t => t.includes('var CT_SKIP'));
+  const i = src.indexOf('var CT_SKIP'), j = src.indexOf('\n}\n', src.indexOf('function ctLink')) + 3;
+  return new Function(src.slice(i, j) + ';return ctLink')();
+})();
+const ctOf = d => new URL(ctLink(d)).searchParams;
+const ctq = (wine, vintage = 2020) => ctOf({ wine, vintage }).get('szSearch');
+ok('every row links to a search of all wines, not just your cellar', rows().every(tr => {
+  const a = tr.querySelector('.ct'), p = new URL(a.href).searchParams;
+  return a.href.startsWith('https://www.cellartracker.com/list.asp?') && p.get('Table') === 'List' &&
+    p.get('iUserOverride') === '0' && p.get('fInStock') === '0' && p.get('szSearch').length > 6;
+}));
+ok('search text is plain ASCII with no empty queries', payload.deals.concat(payload.unvalued).every(d =>
+  /^(NV|\d{4}) [\x20-\x7e]+$/.test(ctOf(d).get('szSearch'))));
+/* each pair is a real WineBid name that found nothing until the words were removed */
+[['Domaine de Montille Pommard Les Rugiens-Bas', '2020 Montille Pommard Rugiens-Bas'],
+ ['Domaine Hubert Lamy Saint Aubin En Remilly', '2020 Hubert Lamy Saint Aubin Remilly'],
+ ['Moet et Chandon Nectar Impérial', '2020 Moet Chandon Nectar Imperial'],
+ ['Weinbach Riesling Schlossberg Cuvee Ste-Catherine Clos du Capucins', '2020 Weinbach Riesling Schlossberg Ste-Catherine Clos Capucins'],
+ ['Pierre Moncuit Brut Grand Cru Cuvee Nicole Moncuit Vieille Vignes Blanc de Blancs (Black Label)', '2020 Pierre Moncuit Grand Cru Nicole Moncuit Vieille Vignes'],
+ ['Joseph Perrier Cuvee Josephine 1-bottle Lot, Cardboard Case', '2020 Joseph Perrier Josephine'],
+ ['Château Le Prieure', '2020 Chateau Le Prieure'], ['Le Dome', '2020 Le Dome'],
+ ['Pierre Gimonnet Brut Premier Cru Fleuron Blanc de Blancs', '2020 Pierre Gimonnet Brut Premier Cru Fleuron Blanc Blancs'],
+].forEach(([w, want]) => ok('search for ' + w, ctq(w) === want, ctq(w)));
+ok('non-vintage searches say NV', ctq('Palmer & Co Brut Rosé Solera', null) === 'NV Palmer Co Brut Rose Solera', ctq('Palmer & Co Brut Rosé Solera', null));
 sortBy('pick:-1');
 ok('"My picks first" puts loved wines ahead of similar ones', (() => {
   const rank = { loved: 2, similar: 1, '': 0 };
@@ -464,7 +492,7 @@ function search(text) {
 
   console.log('\n— self-containment —');
   const remote = (html.match(/https?:\/\/[^"')\s]+/g) || [])
-    .filter(u => !u.includes('winebid.com') && !u.includes('scripts.sil.org'));
+    .filter(u => !u.includes('winebid.com') && !u.startsWith('https://www.cellartracker.com/list.asp?') && !u.includes('scripts.sil.org'));
   const remoteHosts = [...new Set(remote.map(u => u.split('/')[2]))];
   ok('only font CDN referenced remotely',
      remoteHosts.every(h => /fonts\.(googleapis|gstatic)\.com/.test(h)), remoteHosts.join(', '));

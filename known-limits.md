@@ -187,6 +187,17 @@ The two sections above describe the older code. Their lessons still hold, but `m
 - **Champagne is excluded from the area rule** (`BROAD_AREAS`): the whole region is one appellation, so it would star every Champagne in the auction.
 - **Near-miss check:** list unstarred lots that share a producer's first word with the history and read them. On this run every one was a different wine or one rated below the bar.
 
+## CellarTracker search links: which words break a search (tested 2026-12-23)
+
+Tested by hand-paced searches in the user's own signed-in Chrome, with their OK. CellarTracker returns 403 to signed-out or automated requests, so there is no weekly check and no lookup of exact wine pages; don't add one.
+
+- **Every word must be in CellarTracker's own record for the wine**, or the search returns nothing. Extra words are the only thing that breaks a link; missing words just make the list longer. It does know aliases (Falesco is found under Famiglia Cotarella, "Rothschild" on Duhart-Milon is fine).
+- **The bare `list.asp?szSearch=` address searches only the user's own cellar** when signed in. `Table=List&iUserOverride=0&fInStock=0` makes it search all wines.
+- **Accents break it:** the site reads UTF-8 as Latin-1 (`ChÃ¢teau`). Unaccented text matches accented names.
+- **Removed, each because of a real miss:** Les (Santenay Les Gravieres, Pommard Les Rugiens-Bas), Domaine (Hubert Lamy), et (Moet et Chandon), du/des (Weinbach "Clos du Capucins"), and Brut / Blanc de Blancs when the name has a "Cuvee" (Pierre Moncuit). Removed as the same kind of word, without a miss of their own: le, la, de, en, aux, and, Cuvee, Maison. Le and La stay at the start of a name or after Chateau.
+- **Kept, because they matched and shorten the list:** Chateau, Premier Cru, Grand Cru, Rouge, Vieilles Vignes, Riserva, Fils, Figli, Fratelli, and Brut without a named cuvee.
+- **Results:** 27 of 30 random wines with only accents and packaging text removed; after the word rules, 22 of 22 different random wines, and the known misses were found. About two thirds show only the right wine.
+
 ## CellarTracker CSV exports are cp1252, not UTF-8
 
 Both `My Cellar` and `My Tasting Notes` exports came in as Windows-1252 (`chardet` reports ISO-8859-1 with low confidence, but cp1252 is what CellarTracker's Windows-side export actually uses, and it round-trips the accented producer names correctly -- e.g. "Bodegas y Viñedos Alión", "Domaine Jean-Marc / Thomas Bouley Bourgogne-Aligoté"). Reading them as UTF-8 raises a decode error; reading as plain Latin-1 works for the common accented Latin characters in this data but is the wrong encoding in general (would mangle curly quotes/em-dashes if the free-text tasting notes ever contain them). `preferences/cellar.csv` and `preferences/tasting_notes.csv` are stored as UTF-8 in the repo -- when refreshing either from a new CellarTracker export, decode the incoming file as cp1252 and re-save as UTF-8 rather than copying it verbatim.

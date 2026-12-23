@@ -226,6 +226,8 @@ thead th.num{text-align:right}
 .wine a{color:var(--ink);text-decoration:none}
 .wine a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .wine .place{display:block;color:var(--moss);margin-top:2px}
+.wine .ct{color:var(--moss);font-size:14px;margin-left:8px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.wine .ct:hover{color:var(--ink);text-decoration-color:currentColor}
 .wine .standout{display:block;font:italic 500 16px/1.25 var(--name);margin-top:2px}
 .cflag{font-family:'FlagEmoji',var(--text);font-size:14px;margin-right:3px;cursor:default}
 .cflag.fallback{font-family:var(--text);font-size:13px}
@@ -321,6 +323,7 @@ thead th.num{text-align:right}
   .pay{font-size:21px;line-height:1.1}
   .wine a{pointer-events:none}
   .wine .standout{font-size:15px}
+  .wine .ct{display:none}
 
   .more{grid-area:1/4/4/5;align-self:center;border:0;background:none;padding:12px 2px;margin:-12px 0;cursor:pointer}
   .more::before{
@@ -332,7 +335,9 @@ thead th.num{text-align:right}
   .sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px}
   .sheet dt{color:var(--moss)}
   .sheet dd{margin:0}
-  .sheet .solid{display:inline-flex;align-items:center;height:44px;margin-top:14px;text-decoration:none}
+  .sheet .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .sheet .go a{display:inline-flex;align-items:center;height:44px;text-decoration:none}
+  .sheet .go .ghost{color:var(--ink)}
   .empty{padding:40px 16px}
   .tfoot{padding:14px 16px 0}
   .funnel{padding:0 16px 32px}

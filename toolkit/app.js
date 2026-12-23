@@ -49,6 +49,36 @@ function lvl(r,i){ return (r.region_path && r.region_path[i]) || ''; }
 function isEst(r){ return r.source_type==='estimate'; }
 function link(id){ return 'https://www.winebid.com/BuyWine/Item/'+id; }
 
+/* ---------- CellarTracker search link ----------
+   CellarTracker wants every word of the search to be in its own name for the
+   wine, so one word it leaves out returns nothing. Each removal below fixed a
+   real miss or follows from one (tested 2026-12-23, see known-limits.md).
+   Words that matched fine stay, because they shorten the list: Chateau, 1er
+   Cru, Grand Cru, Rouge, Vieilles Vignes, Riserva. Accents must go: the site
+   reads them in another encoding. The first three parameters are what make a
+   signed-in search cover all wines instead of only your own cellar. */
+var CT_SKIP = {domaine:1, maison:1, cuvee:1, les:1, le:1, la:1, du:1, de:1, des:1, et:1, and:1, en:1, aux:1};
+function ctQuery(r){
+  var w = r.wine.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/\u0153/g,'oe').replace(/\u00df/g,'ss').replace(/\u00f8/g,'o').replace(/[\u2018\u2019]/g,"'")
+    .replace(/\([^)]*\)/g,' ').replace(/\b\d+-bottle lot\b.*$/i,' ').replace(/[&\/,]/g,' ')
+    .replace(/[^\x20-\x7e]/g,' ');
+  /* once a Champagne has a named cuvee, CellarTracker often drops its style */
+  if(/\bcuvee\b/i.test(w)) w = w.replace(/\b(extra )?brut\b|\bblanc de blancs\b/gi,' ');
+  var all = w.split(/\s+/).filter(Boolean);
+  var keep = all.filter(function(x,i){
+    x = x.toLowerCase();
+    /* "Le Dome", "Chateau Le Prieure": here the article is most of the name */
+    if((x==='le'||x==='la') && (i===0 || all[i-1].toLowerCase()==='chateau')) return true;
+    return !CT_SKIP[x];
+  });
+  return (r.vintage==null?'NV':r.vintage)+' '+(keep.length ? keep : all).join(' ');
+}
+function ctLink(r){
+  return 'https://www.cellartracker.com/list.asp?Table=List&iUserOverride=0&fInStock=0&szSearch='+
+    encodeURIComponent(ctQuery(r)).replace(/%20/g,'+').replace(/'/g,'%27');
+}
+
 /* ---------- wine type ---------- */
 /* The analyst's judgment of what is in the bottle -- the export has no such
    column. Stored unaccented so it survives a URL hash and a CSV round-trip;
@@ -95,7 +125,8 @@ function wineCell(r){
   return '<span class="name"><span class="yr">'+(r.vintage==null?'NV':r.vintage)+'</span> '+
     '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'+
     (r.personal_pick?'\u00a0'+pickBadge(r):'')+'</span>'+
-    '<span class="place">'+placeLine(r)+'</span>'+
+    '<span class="place">'+placeLine(r)+
+      ' <a class="ct" href="'+esc(ctLink(r))+'" target="_blank" rel="noopener noreferrer" aria-label="Find '+esc(r.wine)+' on CellarTracker">CellarTracker</a></span>'+
     (r.flag?'<span class="standout">'+esc(r.flag)+'</span>':'');
 }
 
@@ -785,7 +816,8 @@ function sheetHtml(r){
   if(r.jr16) add('Critic', 'Jancis Robinson, '+(r.jr_score ? esc(r.jr_score)+' out of 20' : '16 or higher'));
   if(r.personal_pick) add('Your star', esc(r.pick_reason));
   return '<div class="sheet"><dl>'+rows.join('')+'</dl>'+
-    '<a class="solid" href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">Open lot on WineBid</a></div>';
+    '<div class="go"><a class="solid" href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">Open lot on WineBid</a>'+
+    '<a class="ghost" href="'+esc(ctLink(r))+'" target="_blank" rel="noopener noreferrer">Find on CellarTracker</a></div></div>';
 }
 document.getElementById('body').addEventListener('click', function(e){
   if(e.target.closest('a,.sheet')) return;
