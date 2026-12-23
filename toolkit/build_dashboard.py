@@ -18,8 +18,9 @@ and `pick_reason` (string, required and non-empty when personal_pick is true)
 -- see personal_pick.py and CLAUDE.md's "Personalized picks" step. A schema-3
 payload has neither field, so it's rejected rather than treated as "no picks."
 
-`jr16` (bool per lot) and the top-level `jr_checked` are additive to schema 4:
-jr_badge.py writes both. A payload without them still builds, with a warning
+`jr16` (bool per lot), `jr_score` (string, on jr16 lots) and the top-level
+`jr_checked` are additive to schema 4:
+jr_badge.py writes them. A payload without them still builds, with a warning
 and a line in the page footer, because a blocked critic lookup must not hold
 up the weekly publish. If jr_checked is true, every lot has to carry jr16.
 
@@ -29,7 +30,7 @@ Reads a schema-3 payload, injects it plus the app JS and the flag font subset
 into template.html, and writes a single file. Validates the payload first --
 a malformed payload should fail here, loudly, rather than render a broken page.
 """
-import json, sys, argparse, datetime, pathlib
+import json, re, sys, argparse, datetime, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 
@@ -121,6 +122,12 @@ def validate(p):
             if not isinstance(r.get('jr16'), bool):
                 errs.append(f"id={r.get('id')}: jr_checked is true but jr16 is "
                             f"{r.get('jr16')!r} -- run jr_badge.py")
+            score = r.get('jr_score', '')
+            if r.get('jr16') and not isinstance(r.get('jr_score'), str):
+                errs.append(f"id={r.get('id')}: jr16 is true but jr_score is "
+                            f"{r.get('jr_score')!r} -- use '' when WineBid shows none")
+            elif score and not re.fullmatch(r'(1[6-9]|20)(\.\d)?(-(1[6-9]|20)(\.\d)?)?\+?', score):
+                errs.append(f"id={r.get('id')}: jr_score {score!r} is not a 16-20 score")
     else:
         warns.append("no Jancis Robinson lookup (jr_checked) -- page ships without "
                      "JR badges and says so in the footer")

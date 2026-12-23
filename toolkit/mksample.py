@@ -143,6 +143,8 @@ for i,(n,cc,rg,sr,v,wt) in enumerate(UV):
 
 for r in deals + unval:
     r["jr16"] = r["id"] % 3 == 0
+    if r["jr16"]:
+        r["jr_score"] = ["16", "16.5", "17", "17+", "17.5", "18", "18.5+", ""][r["id"] // 3 % 8]
 
 p = {"schema":4,"sample":True,"jr_checked":True,"auction_date":"2026-08-09","premium_rate":0.17,
      "funnel":{"total":1847,"after_country":612,"after_dessert":574,"after_price":361,

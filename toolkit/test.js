@@ -129,13 +129,33 @@ if (payload.jr_checked) {
   ok('some lots carry the JR badge', jrIds.size > 0, jrIds.size + '');
   ok('badge shows on exactly the jr16 lots',
      rows().every(tr => (tr.children[JR_IDX].querySelector('.jr') !== null) === jrIds.has(rowId(tr))));
+  const jrText = d => 'JR ' + (d.jr_score || '≥16');
+  const jrById = new Map(payload.deals.map(d => [d.id, d]));
+  ok('badge prints the payload score',
+     rows().filter(tr => jrIds.has(rowId(tr))).every(tr => cellText(tr, JR_IDX) === jrText(jrById.get(rowId(tr)))));
+  $('#head th[data-col="jr"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const jrVals = rows().slice(0, jrIds.size).map(tr => {
+    const s = jrById.get(rowId(tr)).jr_score;
+    return s ? parseFloat(s) + (s.endsWith('+') ? 0.25 : 0) : 16;
+  });
+  ok('JR sorts by score, best first, unscored lots last',
+     jrVals.every((v, i) => i === 0 || jrVals[i-1] >= v) && rows().slice(0, jrIds.size).every(tr => jrIds.has(rowId(tr))),
+     jrVals.slice(0, 6).join(', '));
+  $('#head th[data-col="pct_below"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const jrLo = $('#railBody input[data-range="jr"][data-side="lo"]');
+  ok('JR score slider present', jrLo !== null);
+  jrLo.value = '17.5';
+  jrLo.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const want175 = payload.deals.filter(d => d.jr16 && parseFloat(d.jr_score || '16') >= 17.5).length;
+  ok('JR slider keeps only lots at or above the score', rows().length === want175, rows().length + ' vs ' + want175);
+  $('#btnClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const jrBox = () => $('#railBody input[data-facet="critic"][value="jr16"]');
-  ok('JR 16+ is offered as a filter', jrBox() !== null);
+  ok('JR ≥16 is offered as a filter', jrBox() !== null);
   jrBox().checked = true;
   jrBox().dispatchEvent(new window.Event('change', { bubbles: true }));
   ok('JR filter shows only badged lots',
      rows().length === jrIds.size && rows().every(tr => jrIds.has(rowId(tr))), rows().length + ' vs ' + jrIds.size);
-  ok('chip shown for the JR filter', /Jancis Robinson 16\+/.test($('#chips').textContent), $('#chips').textContent);
+  ok('chip shown for the JR filter', /Jancis Robinson ≥16/.test($('#chips').textContent), $('#chips').textContent);
   const domJr = boot('#cr=jr16');
   ok('JR filter restores from the URL hash',
      domJr.window.document.querySelectorAll('#body tr').length === jrIds.size);
@@ -390,10 +410,10 @@ function search(text) {
     if (!d) return true;
     return copied.split('\r\n').some(l => l.includes(d.pick_reason));
   })());
-  if (payload.jr_checked) ok('CSV marks the JR 16+ lots', (() => {
-    const shownJr = rows().filter(tr => jrIds.has(rowId(tr))).length;
-    return csvHead.includes('Jancis Robinson 16+') &&
-      copied.split('\r\n').slice(1).filter(l => /,Yes,/.test(l)).length === shownJr;
+  if (payload.jr_checked) ok('CSV carries the JR scores', (() => {
+    const want = rows().map(tr => payload.deals.find(d => d.id === rowId(tr))).map(d => d.jr16 ? (d.jr_score || '≥16') : '');
+    return csvHead.includes('Jancis Robinson') &&
+      copied.split('\r\n').slice(1).every((l, i) => want[i] === '' || l.includes(',' + want[i] + ','));
   })());
   ok('CSV quotes fields containing commas',
      copied.split('\r\n').slice(1).every(l => (l.match(/"/g) || []).length % 2 === 0));

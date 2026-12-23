@@ -14,7 +14,7 @@ Run the weekly WineBid analysis. Follow CLAUDE.md exactly and read known-limits.
 
 5. **Tiers and flags** (Steps 4–5), then build the payload as schema 3, run `build_dashboard.py`, and run `test.js`. Expect the four known data-shape failures documented in known-limits.md; investigate anything beyond those.
 
-6. **Jancis Robinson badge** (Step 6b). Collect the 16+ list from WineBid in Chrome with `jr_collect.js`, then run `jr_badge.py` on the payload before the final build. If the lookup is blocked, use `--missing` and carry on.
+6. **Jancis Robinson scores** (Step 6b). Collect the 16+ list from WineBid in Chrome with `jr_collect.js`, fill missing scores with `jr_pages.js`, then run `jr_badge.py` on the payload before the final build. If the lookup is blocked, use `--missing` and carry on.
 
 7. **Report** survivors → valued → deals as three distinct numbers, present the dashboard from `output/`, and archive the processed xlsx to `inbox/processed/`.
 

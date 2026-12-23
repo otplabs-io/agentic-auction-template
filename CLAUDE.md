@@ -25,7 +25,8 @@ Sourced, accurate numbers matter more than covering volume. Never fabricate a pr
 │   ├── cellar.csv              #   CellarTracker "My Cellar" export
 │   └── tasting_notes.csv       #   CellarTracker "My Tasting Notes" export
 ├── jr_collect.js              # Step 6b -- browser script: Jancis Robinson 16+ list from WineBid
-├── jr_badge.py                # Step 6b -- badges payload.json lots from that list
+├── jr_pages.js                # Step 6b -- browser script: scores the list page leaves out
+├── jr_badge.py                # Step 6b -- adds those scores to payload.json
 ├── docs/                       # Vercel project root (index.html, robots.txt, vercel.json);
 │                               #   every push to main auto-deploys it to production
 ├── toolkit/                   # dashboard renderer + tests — an ordinary subdirectory of THIS repo
@@ -252,15 +253,16 @@ This is a separate signal from Step 5's `flag` — `flag` is "objectively notabl
 
 A missed star is a minor annoyance; a false one undermines the whole feature — when in doubt, don't star it. Matching on producer identity alone is not matching on wine identity, the same discipline Step 3 already applies to pricing (never let a Riserva's price or rating stand in for the base bottling). Report the count starred (e.g. "9 of 327 lots starred") alongside the usual three numbers.
 
-## Step 6b — Jancis Robinson 16+ badge (added 2026-12-23)
+## Step 6b — Jancis Robinson scores (added 2026-12-23)
 
-Badges every lot Jancis Robinson scored 16 or higher (out of 20) and makes it a dashboard filter. The export has no scores, but WineBid's advanced search filters by critic: `https://www.winebid.com/search?status=new&ratingCritic=16_16to&adv=1` (critic 16 = Jancis Robinson, minimum 16).
+Shows Jancis Robinson's score on every lot she scored 16 or higher (out of 20), filterable and sortable. The export has no scores, but WineBid's advanced search filters by critic: `https://www.winebid.com/search?status=new&ratingCritic=16_16to&adv=1` (critic 16 = Jancis Robinson, minimum 16).
 
 1. In the signed-in WineBid tab in Chrome, run `jr_collect.js` with the page-script tool. It reads the filtered list pages one at a time (about 34 pages, a few minutes). Poll `[jr.page, jr.total, Object.keys(jr.ids).length, jr.done, jr.stop]`. When `jr.done` is true and the ID count equals `jr.total`, run `jrSave()` and move `~/Downloads/jr16.json` to `output/<auction_date>/`.
-2. After `payload.json` is written and `personal_pick.py` has run: `python3 jr_badge.py payload.json output/<auction_date>/jr16.json`. It refuses an incomplete list. Report the count badged.
-3. **If the lookup is refused, hits a bot check, or stays incomplete, stop the lookup and don't work around it.** Run `python3 jr_badge.py payload.json --missing` and publish anyway: the page ships without badges and its footer says the scores were not collected. Say so in the report.
+2. **Fill the gaps.** The list page prints at most six critics per lot, so some matches show no JR score there. After `payload.json` is written, `python3 jr_badge.py payload.json output/<auction_date>/jr16.json --need-pages` prints the deal and unvalued IDs that need their own page. Set `window.jrNeed` to that list in the WineBid tab, run `jr_pages.js`, and move `~/Downloads/jr_pages.json` to `output/<auction_date>/`. Skip this when the list is empty.
+3. After `personal_pick.py` has run: `python3 jr_badge.py payload.json output/<auction_date>/jr16.json output/<auction_date>/jr_pages.json` (leave the last file off if there isn't one). It refuses an incomplete list. Report the count, and how many have no score shown.
+4. **If a lookup is refused, hits a bot check, or stays incomplete, stop it and don't work around it.** If step 1 failed, run `python3 jr_badge.py payload.json --missing` and publish anyway: the page ships without scores and its footer says so. If only step 2 failed, those lots show "JR ≥16". Say so in the report.
 
-Badge whatever WineBid's filter returns, even where the list page shows no score. Never write the scores themselves into the payload or the page: the dashboard is public and the scores come from a subscription site.
+Some lots match WineBid's filter with no JR score printed anywhere, even on their own page. They stay in as "JR ≥16"; never fill in a guessed score. The user asked for the actual scores on the page (2026-12-23), which replaced the first version's yes/no badge.
 
 ## Step 7 — Dashboard export
 
@@ -326,7 +328,7 @@ Badge whatever WineBid's filter returns, even where the list page shows no score
 Field notes:
 - `wine_type` — required on every deal **and** every unvalued lot. Unaccented (`Rose`, never `Rosé`) so it survives a URL hash and CSV round-trip; the dashboard renders the accent. Exactly one value, no blanks, no "Unknown".
 - `personal_pick` / `pick_reason` — required on every deal and unvalued lot (Step 6). `pick_reason` is `""` when `personal_pick` is `false`, and a specific, non-empty explanation when `true` — never a generic "you might like this."
-- `jr16` (bool per lot) / `jr_checked` (bool, top level) — written by `jr_badge.py` (Step 6b). Additive to schema 4: without them the page builds with a warning and a footer note. When `jr_checked` is `true`, every lot must carry `jr16`.
+- `jr16` (bool per lot) / `jr_score` (string on `jr16` lots, e.g. `"17.5+"`, or `""` when WineBid shows none) / `jr_checked` (bool, top level) — written by `jr_badge.py` (Step 6b). Additive to schema 4: without them the page builds with a warning and a footer note. When `jr_checked` is `true`, every lot must carry `jr16`.
 - `pct_below` — decimal, measured on `buyer_price`. Schema 1 measured it on the reserve and schema 2 had no `wine_type`, which is why both are rejected outright rather than reinterpreted.
 - `region_path` — `[country, region, subregion]`. Country and region mirror the export; subregion comes from the lot's item page (see Input format). Only trim whitespace and normalize diacritic and hyphen variants (Rhone → Rhône, Gevrey Chambertin → Gevrey-Chambertin). Impose no other canonical hierarchy. `region_raw` holds the full page path.
 - `country_code` — ISO 3166-1 alpha-2 from `region_path[0]`.

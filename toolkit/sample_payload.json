@@ -40,7 +40,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16.5"
   },
   {
    "id": 10814625,
@@ -67,7 +68,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17+"
   },
   {
    "id": 10814647,
@@ -121,7 +123,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10814680,
@@ -175,7 +178,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": ""
   },
   {
    "id": 10814694,
@@ -202,7 +206,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17"
   },
   {
    "id": 10814706,
@@ -229,7 +234,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10814734,
@@ -364,7 +370,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17.5"
   },
   {
    "id": 10814822,
@@ -418,7 +425,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10814852,
@@ -499,7 +507,8 @@
    "wine_type": "Red",
    "personal_pick": true,
    "pick_reason": "You own 4 bottles of this producer in your cellar",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18"
   },
   {
    "id": 10814885,
@@ -553,7 +562,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10814926,
@@ -634,7 +644,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": ""
   },
   {
    "id": 10814976,
@@ -661,7 +672,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10815007,
@@ -742,7 +754,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10815063,
@@ -769,7 +782,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18"
   },
   {
    "id": 10815074,
@@ -850,7 +864,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10815139,
@@ -1012,7 +1027,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": ""
   },
   {
    "id": 10815234,
@@ -1039,7 +1055,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10815257,
@@ -1120,7 +1137,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10815299,
@@ -1174,7 +1192,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16.5"
   },
   {
    "id": 10815325,
@@ -1228,7 +1247,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18"
   },
   {
    "id": 10815374,
@@ -1498,7 +1518,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10815489,
@@ -1525,7 +1546,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17+"
   },
   {
    "id": 10815513,
@@ -1552,7 +1574,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17+"
   },
   {
    "id": 10815538,
@@ -1687,7 +1710,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17.5"
   },
   {
    "id": 10815615,
@@ -1714,7 +1738,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18"
   },
   {
    "id": 10815619,
@@ -1876,7 +1901,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17.5"
   },
   {
    "id": 10815755,
@@ -1984,7 +2010,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10815861,
@@ -2011,7 +2038,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": ""
   },
   {
    "id": 10815873,
@@ -2038,7 +2066,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17+"
   },
   {
    "id": 10815898,
@@ -2092,7 +2121,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17.5"
   },
   {
    "id": 10815945,
@@ -2119,7 +2149,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17+"
   },
   {
    "id": 10815972,
@@ -2146,7 +2177,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17.5"
   },
   {
    "id": 10815977,
@@ -2227,7 +2259,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "17"
   },
   {
    "id": 10816039,
@@ -2308,7 +2341,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16.5"
   },
   {
    "id": 10816099,
@@ -2740,7 +2774,8 @@
    "wine_type": "Orange",
    "personal_pick": false,
    "pick_reason": "",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10816396,
@@ -2788,7 +2823,8 @@
    "personal_pick": false,
    "pick_reason": "",
    "condition": "Bin-soiled label",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "16"
   },
   {
    "id": 10817407,
@@ -2845,7 +2881,8 @@
    "personal_pick": false,
    "pick_reason": "",
    "condition": "Bin-soiled label",
-   "jr16": true
+   "jr16": true,
+   "jr_score": ""
   },
   {
    "id": 10817428,
@@ -2902,7 +2939,8 @@
    "personal_pick": false,
    "pick_reason": "",
    "condition": "Scuffed label",
-   "jr16": true
+   "jr16": true,
+   "jr_score": "18.5+"
   },
   {
    "id": 10817449,

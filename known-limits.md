@@ -280,7 +280,8 @@ The user noticed the dashboard's Subregion column was empty or wrong, e.g. Domai
 ## Jancis Robinson 16+ badge (added 2026-12-23)
 
 - **Source:** WineBid's advanced search has a critic filter (critic 16 = Jancis Robinson). The filtered results page has no Excel download, so `jr_collect.js` reads its list pages. First run: 832 lots on 34 pages, one page every ~3-4 s, no block; 63 of 219 deals badged.
-- **No visible score is normal.** 125 of the 832 lots matched the filter but showed no JR score on the list page (8 of the 63 badged deals). WineBid's filter is the authority, so they are badged.
+- **Why some matches show no JR score (checked 2026-12-23).** 125 of the 832 lots, 8 of them deals. Two causes: (1) the list page prints at most six critics, and Jancis Robinson's 20-point score often sorts last; the lot's own page shows it (2017 Haut-Bailly 17+, 2017 Vajra Ravera 17.5), so `jr_pages.js` reads those. (2) On other lots WineBid prints no JR score even on the lot page (2003 Calon-Ségur, 2000 d'Armailhac, 2005 Gruaud-Larose, 1998 Quinault L'Enclos), yet its filter matches them at a minimum of 16.5 and not at 17. The score is in WineBid's data but not displayed; why is unknown. They show as "JR ≥16".
+- **"16+" is a real score** in this notation (a shade over 16), so the "16 or higher" label is written "≥16". WineBid's own filter seems to count a plus as half a point: a 17+ lot matches a minimum of 17.5.
 - **No price cap in the search.** The export's Reserve is the opening price, so a deal may already be bid past $150 and would drop out of a capped search.
 - **Collect it the same day as the export.** The search shows only current New This Week lots, so a lot that has closed since the export can't be badged.
 - **test.js column indexes moved up by one** from Vintage onward, because the JR column sits right after Wine.

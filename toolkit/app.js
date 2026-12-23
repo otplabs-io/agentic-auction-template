@@ -78,15 +78,27 @@ function pickBadge(r){
   return '<span class="pick" title="'+reason+'" role="img" aria-label="Personal pick: '+reason+'">★</span>';
 }
 
-/* ---------- critic badge ---------- */
-/* WineBid's own critic filter says Jancis Robinson scored this lot 16 or
-   higher (out of 20). Yes/no only: the score itself is not in the payload.
-   See jr_badge.py. P.jr_checked is false/absent when the lookup did not run,
-   which is not the same thing as "no lot qualifies" -- the footer says so. */
-var JR_LABEL = 'Jancis Robinson 16+';
+/* ---------- critic score ---------- */
+/* Jancis Robinson's score (out of 20) for lots WineBid's own critic filter puts
+   at 16 or higher -- see jr_badge.py. jr_score is the string WineBid prints
+   ("17", "17.5+"), or '' when its filter matches but it prints no score; that
+   renders as "≥16", because "16+" is itself a real score in this notation.
+   P.jr_checked is false/absent when the lookup did not run, which is not the
+   same thing as "no lot qualifies" -- the footer says so. */
+var JR_LABEL = 'Jancis Robinson ≥16';
+/* "17+" sits between 17 and 17.5; a range counts as its midpoint. */
+function jrNum(r){
+  if(!r.jr16) return null;
+  if(!r.jr_score) return 16;
+  var n = r.jr_score.match(/\d+(\.\d+)?/g).map(Number);
+  return (n.length>1 ? (n[0]+n[1])/2 : n[0]) + (/\+$/.test(r.jr_score) ? 0.25 : 0);
+}
+function jrText(r){ return r.jr_score || '≥16'; }
 function jrBadge(r){
   if(!r.jr16) return '<span class="dash">—</span>';
-  return '<span class="jr" title="Jancis Robinson scored this wine 16 or higher out of 20" role="img" aria-label="'+JR_LABEL+'">JR 16+</span>';
+  var t = r.jr_score ? 'Jancis Robinson: '+r.jr_score+' out of 20'
+                     : 'Jancis Robinson: 16 or higher out of 20. WineBid does not show the exact score.';
+  return '<span class="jr" title="'+esc(t)+'" role="img" aria-label="'+esc(t)+'">JR '+esc(jrText(r))+'</span>';
 }
 
 /* ---------- searchable text ---------- */
@@ -95,7 +107,7 @@ function jrBadge(r){
     r._country = ccName(r.country_code);
     r._search = fold([r.wine,r.region_raw,r.condition,r.flag,r.source,r._country,
                       r.vintage,r.format,wtLabel(r.wine_type),r.pick_reason,
-                      r.jr16?JR_LABEL:''].join(' '));
+                      r.jr16?'Jancis Robinson JR '+jrText(r):''].join(' '));
   });
 });
 
@@ -111,8 +123,8 @@ var COLS_DEALS = [
    render:function(r){ return wtSwatch(r.wine_type); }},
   {k:'wine',  label:'Wine',    type:'text', cls:'wine', get:function(r){return fold(r.wine);},
    render:function(r){ return '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'; }},
-  {k:'jr', label:'JR', hint:'Jancis Robinson 16+', type:'rank', cls:'jrcell',
-   get:function(r){return r.jr16?1:0;},
+  {k:'jr', label:'JR', hint:'Jancis Robinson score', type:'rank', cls:'jrcell',
+   get:function(r){return jrNum(r)||0;},
    render:function(r){ return jrBadge(r); }},
   {k:'vintage',label:'Vint',   type:'num', cls:'num', get:function(r){return r.vintage==null?-1:r.vintage;},
    render:function(r){ return r.vintage==null?'<span class="dash">NV</span>':r.vintage; }},
@@ -160,8 +172,8 @@ var COLS_UNVAL = [
    render:function(r){ return wtSwatch(r.wine_type); }},
   {k:'wine', label:'Wine', type:'text', cls:'wine', get:function(r){return fold(r.wine);},
    render:function(r){ return '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'; }},
-  {k:'jr', label:'JR', hint:'Jancis Robinson 16+', type:'rank', cls:'jrcell',
-   get:function(r){return r.jr16?1:0;},
+  {k:'jr', label:'JR', hint:'Jancis Robinson score', type:'rank', cls:'jrcell',
+   get:function(r){return jrNum(r)||0;},
    render:function(r){ return jrBadge(r); }},
   {k:'vintage',label:'Vint', type:'num', cls:'num', get:function(r){return r.vintage==null?-1:r.vintage;},
    render:function(r){ return r.vintage==null?'<span class="dash">NV</span>':r.vintage; }},
@@ -193,6 +205,8 @@ var FACETS = {
 };
 var RANGES = {
   pct:     {label:'% below market', of:function(r){return r.pct_below;}, fmt:function(v){return Math.round(v*100)+'%';}, step:0.01, hist:true},
+  jr:      {label:'Jancis Robinson score', of:jrNum, step:0.25,
+            fmt:function(v){ var b = Math.floor(v*2)/2; return b+(v>b?'+':''); }},
   reserve: {label:'Reserve bid',    of:function(r){return r.reserve;},      fmt:usd, step:1},
   buyer:   {label:'Buyer price',    of:function(r){return r.buyer_price;},  fmt:usd, step:1},
   market:  {label:'Market price',   of:function(r){return r.market;},    fmt:usd, step:1},
@@ -200,9 +214,9 @@ var RANGES = {
 };
 var VIEWS = {
   deals:   {rows:DEALS, cols:COLS_DEALS, facets:['country','region','subregion','wtype','critic','format','tag','src'],
-            ranges:['pct','buyer','reserve','market','vintage'], defaultSort:{col:'pct_below',dir:-1}},
+            ranges:['pct','jr','buyer','reserve','market','vintage'], defaultSort:{col:'pct_below',dir:-1}},
   unvalued:{rows:UNVAL, cols:COLS_UNVAL, facets:['country','region','subregion','wtype','critic','format'],
-            ranges:['reserve','vintage'], defaultSort:{col:'reserve',dir:-1}}
+            ranges:['jr','reserve','vintage'], defaultSort:{col:'reserve',dir:-1}}
 };
 
 /* ---------- state ---------- */
@@ -414,6 +428,7 @@ function buildRail(){
   });
 
   cfg.ranges.forEach(function(key){
+    if(key==='jr' && !cfg.rows.some(function(r){return r.jr16;})) return;
     var R = RANGES[key], b = bound(key), cur = rngOf(key);
     var histHtml = '';
     if(R.hist){
@@ -589,13 +604,13 @@ function csv(){
   var cfg = VIEWS[state.view];
   var cols = cfg.cols.filter(function(c){ return c.csv!==false; });
   var head = cols.map(function(c){
-    return c.k==='country' ? 'Country' : c.k==='wine_type' ? 'Type' : c.k==='pick' ? 'Personal pick' : c.k==='jr' ? JR_LABEL : c.label;
+    return c.k==='country' ? 'Country' : c.k==='wine_type' ? 'Type' : c.k==='pick' ? 'Personal pick' : c.k==='jr' ? 'Jancis Robinson' : c.label;
   }).concat(state.view==='deals' ? ['Price basis','Link'] : ['Link']);
   function cell(r,c){
     if(c.k==='country') return r._country;
     if(c.k==='wine_type') return wtLabel(r.wine_type);
     if(c.k==='pick') return r.personal_pick ? (r.pick_reason||'Yes') : '';
-    if(c.k==='jr') return r.jr16 ? 'Yes' : '';
+    if(c.k==='jr') return r.jr16 ? jrText(r) : '';
     if(c.k==='pct_below') return r.pct_below==null?'':(Math.round(r.pct_below*1000)/10)+'%';
     if(c.k==='reserve') return r.reserve==null?'':r.reserve;
     if(c.k==='buyer_price') return r.buyer_price==null?'':r.buyer_price;
