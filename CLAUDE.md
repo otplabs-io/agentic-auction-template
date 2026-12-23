@@ -22,6 +22,7 @@ Sourced, accurate numbers matter more than covering volume. Never fabricate a pr
 ├── payload.json               # current week's builder input (gitignored)
 ├── personal_pick.py           # Step 6 -- stars payload.json lots from preferences/
 ├── preferences/                # PERSISTENT, like price_cache.csv -- the user's own taste history
+│   │                           #   LOCAL ONLY, never committed (public repository)
 │   ├── cellar.csv              #   CellarTracker "My Cellar" export
 │   └── tasting_notes.csv       #   CellarTracker "My Tasting Notes" export
 ├── jr_collect.js              # Step 6b -- browser script: Jancis Robinson 16+ list from WineBid
@@ -242,7 +243,11 @@ Stars (`personal_pick: true` + a `pick_reason` string) every deal and unvalued l
 - `preferences/cellar.csv` — CellarTracker "My Cellar" export (what they already own)
 - `preferences/tasting_notes.csv` — CellarTracker "My Tasting Notes" export (how they've rated things)
 
+**These two files stay on this Mac (user's decision, 2026-12-23).** This repository is public. `/preferences/` is in `.gitignore`; never force-add it, never commit a copy elsewhere, and never paste tasting-note text into a tracked file. Only the conclusions are published: the star, its level and the `pick_reason`. Because git no longer holds them, copy the old files somewhere outside the repository before overwriting them. If they are missing, `personal_pick.py` stops: ask the user for new exports, don't publish without picks.
+
 **Refreshing these:** when the user provides a newer export of either, overwrite the matching file in `preferences/` (convert to UTF-8 first — CellarTracker exports as cp1252/Windows-1252, and reading it as UTF-8 or Latin-1 silently mangles accented producer names). There's no auto-detection of a newer file in `inbox/`/`~/Downloads` for these the way there is for the weekly xlsx — the user hands them over when they want a refresh.
+
+**Getting the exports** (worked 2026-12-23): when the user asks, use their signed-in Chrome: `list.asp?Table=List` and `list.asp?Table=Notes` on cellartracker.com, then Export, then the red Export button. Files land in `~/Downloads` as `My Cellar.csv` and `My Tasting Notes.csv`. Each file is a download, so get their OK first; a sign-in page or block is a stop. The page shows 500 rows and the export covers only that page, so check the counts against the page heading. My Cellar now has 63 columns, including prices paid: keep only the 14 already in `preferences/cellar.csv`. Then rerun `personal_pick.py` and show the user what changed.
 
 **Two levels (`pick_level`), rewritten 2026-12-23** after testing the old rules against the user's 223 ratings. The thresholds and their reasons are in the `personal_pick.py` docstring.
 - **`loved`, solid star:** the user rated this exact wine (any vintage), averaging at or above the bar. The bar is their own overall average, rounded up. A fixed 90 was meaningless: 88% of their ratings clear it.

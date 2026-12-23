@@ -5,3 +5,5 @@
 /payload.json
 .DS_Store
 .claude/settings.local.json
+# Personal CellarTracker exports: this repository is public, so these stay on this Mac.
+/preferences/

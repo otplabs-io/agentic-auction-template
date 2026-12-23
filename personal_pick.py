@@ -37,7 +37,7 @@ run's producer stars were the same mistake. See known-limits.md.
 Vintage is not required to match, but the reason names the vintage you know,
 and `pick_rank` sorts nearer vintages first.
 """
-import csv, json, math, re, sys, unicodedata
+import csv, json, math, os, re, sys, unicodedata
 from collections import defaultdict
 
 PREF_DIR = 'preferences'
@@ -90,6 +90,9 @@ def color(t):
 
 
 def load_rows(path):
+    if not os.path.exists(path):
+        sys.exit(f'{path} is missing. It is kept on the user\'s Mac and is not in git: '
+                 f'ask for a new CellarTracker export (CLAUDE.md, Step 6).')
     with open(path, encoding='utf-8', newline='') as f:
         return list(csv.DictReader(f))
 
