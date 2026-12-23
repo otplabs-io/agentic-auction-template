@@ -15,455 +15,354 @@
 <title>__TITLE__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{
   font-family:'FlagEmoji';
   src:url(data:font/woff2;base64,__FONT__) format('woff2');
   font-display:block;
 }
+/* Design notes (2026-12-23). A merchant's wine list, not a data grid: the wine
+   reads left, the money reads right. Chrome is one hue, the green of bottle
+   glass; wine colours appear only inside bottles. The bottle is the one
+   flourish and it carries data: colour = wine type, shape = region, level =
+   discount by volume, so half full means half price. Alegreya sets wine names,
+   Alegreya Sans everything else. No caps labels, no mono. */
 :root{
-  --paper:#F2F4F5;
-  --surface:#FFFFFF;
-  --ink:#14181C;
-  --slate:#5C6672;
-  --mute:#8B95A1;
-  --rule:#DDE2E6;
-  --accent:#2E4A78;
-  --accent-soft:#E8EDF5;
+  --glass:#17382B;      /* masthead, buttons, links */
+  --glass-2:#24513F;    /* fields on the masthead */
+  --ink:#1B211D;
+  --moss:#56635B;       /* secondary text */
+  --chalk:#F1F5F0;      /* page */
+  --paper:#FFFFFF;      /* list */
+  --rule:#D6DED7;
+  --leaf:#2C7748;       /* discounts */
+  --leaf-soft:#CFE6D3;
+  --foil:#94690F;       /* your star, nothing else */
 
-  /* One hue, three intensities. Every tier is a deal worth winning, so nothing
-     here is a warning colour -- the ramp encodes degree, not good vs bad. */
-  --good-bg:#D8E9D3;  --good-fg:#3F5F47;  --good-bar:#8FB795;
-  --great-bg:#8FC988; --great-fg:#224E29; --great-bar:#47955A;
-  --steal-bg:#14713C; --steal-fg:#FFFFFF; --steal-bar:#14713C;
-
-  /* Wine type. Judged from the wine, not read off a column in the export --
-     the export has no such field. Hue is the whole signal here, so the two
-     pale swatches lean on a darker ring rather than on fill alone. */
-  --wt-red:#6B1B2E;         /* burgundy  */
-  --wt-white:#EFE0B0;       /* cream     */
-  --wt-rose:#F2A5B6;        /* pink      */
-  --wt-sparkling:#FFFFFF;   /* white     */
-  --wt-dessert:#7A4A21;     /* brown     */
-  --wt-orange:#E08A2E;      /* orange    */
-
-  --jr:#5B3A78;             /* plum, for the Jancis Robinson badge */
-  --pick:#B8860B;           /* gold, for the personal-pick star */
-
-  --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --serif:'IBM Plex Serif',ui-serif,Georgia,'Times New Roman',serif;
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
-  --rail:272px;
+  --name:'Alegreya',Georgia,'Times New Roman',serif;
+  --text:'Alegreya Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{
-  background:var(--paper); color:var(--ink);
-  font-family:var(--sans); font-size:13px; line-height:1.45;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--chalk);color:var(--ink);
+  font:400 16px/1.35 var(--text);
+  font-variant-numeric:lining-nums tabular-nums;
 }
-a{color:var(--accent)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--glass)}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:2px;border-radius:3px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ---------- masthead ---------- */
 .masthead{
-  position:sticky;top:0;z-index:60;
-  background:var(--surface);border-bottom:1px solid var(--rule);
-  display:flex;align-items:center;gap:20px;
-  padding:12px 20px;
+  position:sticky;top:0;z-index:40;height:60px;
+  background:var(--glass);color:#fff;
+  display:flex;align-items:center;gap:24px;padding:0 24px;
 }
-.brand{display:flex;flex-direction:column;gap:1px;margin-right:4px}
-.brand b{
-  font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:-.01em;
-}
-.brand span{
-  font-family:var(--mono);font-size:10.5px;color:var(--mute);
-  letter-spacing:.06em;text-transform:uppercase;
-}
-.views{display:flex;gap:2px;background:var(--paper);padding:3px;border-radius:7px}
-.views button{
-  border:0;background:transparent;padding:5px 13px;border-radius:5px;
-  font-size:12.5px;font-weight:500;color:var(--slate);cursor:pointer;
-}
-.views button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,28,.10)}
-.masthead .spacer{flex:1}
-
-.search{position:relative}
+.masthead :focus-visible{outline-color:#fff}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand b{font:700 23px/1 var(--name)}
+.brand span{color:#C6D8CD}
+.views{display:flex;gap:4px}
+.views[hidden]{display:none}
+.views button{border:0;background:none;color:#C6D8CD;padding:6px 10px;border-radius:5px;cursor:pointer}
+.views button[aria-selected="true"]{background:var(--glass-2);color:#fff;font-weight:700}
+.search{position:relative;margin-left:auto}
 .search input{
-  width:260px;padding:7px 11px 7px 30px;
-  border:1px solid var(--rule);border-radius:7px;background:var(--surface);
-  font:inherit;font-size:12.5px;
+  width:300px;height:38px;padding:0 12px 0 36px;border:0;border-radius:5px;
+  background:var(--glass-2);color:#fff;
 }
-.search input::placeholder{color:var(--mute)}
-.search svg{position:absolute;left:9px;top:8px;width:13px;height:13px;stroke:var(--mute);fill:none;stroke-width:2}
-
-.ghost{
-  border:1px solid var(--rule);background:var(--surface);
-  padding:7px 12px;border-radius:7px;font-size:12.5px;font-weight:500;
-  cursor:pointer;white-space:nowrap;
-}
-.ghost:hover{border-color:var(--mute)}
-.ghost[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-#railToggle{display:none}
+.search input::placeholder{color:#C6D8CD}
+.search input::-webkit-search-cancel-button{filter:invert(1) grayscale(1)}
+.search svg{position:absolute;left:12px;top:12px;width:14px;height:14px;stroke:#C6D8CD;fill:none;stroke-width:2.5}
+#btnCsv{border:0;background:none;color:#fff;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#7FA08F}
+#btnCsv:hover{text-decoration-color:#fff}
 
 /* ---------- sample banner ---------- */
-.sample-banner{
-  background:#FFF6DA;border-bottom:1px solid #E9D89A;color:#6B5310;
-  padding:8px 20px;font-size:12.5px;display:flex;gap:8px;align-items:baseline;
-}
-.sample-banner b{font-weight:600}
+.sample-banner{background:#FFF1C9;color:#5E4708;padding:8px 24px;display:flex;gap:8px}
 /* Author-origin display:flex above otherwise beats the UA [hidden] rule --
    JSDOM's computed-style doesn't model this cascade, so it only shows up in
    a real browser. See known-limits.md. */
 .sample-banner[hidden]{display:none!important}
 
-/* ---------- summary ---------- */
-.summary{
-  background:var(--surface);border-bottom:1px solid var(--rule);
-  display:flex;flex-wrap:wrap;gap:0;padding:0 20px;
+/* ---------- opening line and quick filters ---------- */
+.lede{padding:26px 24px 0;max-width:1640px;margin:0 auto}
+.lede h1{font:700 34px/1.1 var(--name);margin:0;letter-spacing:-.01em}
+.lede p{margin:6px 0 0;color:var(--moss);font-size:17px;max-width:70ch}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px 0;max-width:1640px;margin:0 auto}
+.quick button{
+  display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;
+  border:1px solid var(--rule);border-radius:5px;background:var(--paper);
+  font-weight:700;white-space:nowrap;cursor:pointer;
 }
-.metric{padding:11px 22px 12px 0;margin-right:22px;border-right:1px solid var(--rule)}
-.metric:last-child{border-right:0}
-.metric .k{
-  font-family:var(--mono);font-size:10px;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--mute);display:block;margin-bottom:2px;
-}
-.metric .v{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:-.02em}
-.metric .v small{font-size:11.5px;color:var(--mute);font-weight:400;letter-spacing:0}
-.tierdots{display:flex;gap:10px;align-items:baseline}
-.tierdots i{font-style:normal;font-family:var(--mono);font-size:14px;font-weight:500;display:flex;gap:5px;align-items:center}
-.tierdots i::before{content:"";width:8px;height:8px;border-radius:2px;display:block}
-.tierdots .g::before{background:var(--good-bar)}
-.tierdots .r::before{background:var(--great-bar)}
-.tierdots .s::before{background:var(--steal-bar)}
-
-/* ---------- funnel ---------- */
-.funnel{background:var(--surface);border-bottom:1px solid var(--rule)}
-.funnel > summary{
-  padding:8px 20px;cursor:pointer;font-size:12px;color:var(--slate);
-  font-weight:500;list-style:none;display:flex;align-items:center;gap:7px;
-}
-.funnel > summary::-webkit-details-marker{display:none}
-.funnel > summary::before{content:"▸";color:var(--mute);font-size:10px}
-.funnel[open] > summary::before{content:"▾"}
-.funnel-body{padding:2px 20px 16px;display:flex;flex-wrap:wrap;gap:0}
-.fstep{padding-right:18px;margin-right:18px;border-right:1px solid var(--rule);min-width:88px}
-.fstep:last-child{border-right:0}
-.fstep .k{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:block}
-.fstep .v{font-family:var(--mono);font-size:15px}
-.fstep .d{font-size:11px;color:#B4342A}
+.quick button .n{font-weight:400;color:var(--moss)}
+.quick button:hover{border-color:var(--moss)}
+.quick button[aria-pressed="true"]{background:var(--glass);border-color:var(--glass);color:#fff}
+.quick button[aria-pressed="true"] .n{color:#C6D8CD}
+.quick button[aria-pressed="true"] .pick{color:#EBC76B}
+.quick .key{width:12px;height:12px;border-radius:3px;flex:none}
+.key.Steal{background:var(--leaf)}
+.key.Great{background:var(--leaf-soft);box-shadow:inset 0 0 0 1px #9CC5A5}
+.key.Good{background:#fff;box-shadow:inset 0 0 0 1px #9AA79E}
 
 /* ---------- layout ---------- */
-.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:16px;padding:16px 20px 40px;align-items:start}
-
-/* ---------- filter rail ---------- */
-.rail{position:sticky;top:65px;max-height:calc(100vh - 82px);overflow-y:auto;padding-right:2px}
-.rail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.rail-head h2{font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0;font-weight:500}
-.railCloseBtn{display:none}
-.railBackdrop{display:none}
-.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-size:12px;cursor:pointer;text-decoration:underline}
-.linkbtn[disabled]{color:var(--mute);cursor:default;text-decoration:none}
-
-.fgroup{background:var(--surface);border:1px solid var(--rule);border-radius:8px;margin-bottom:8px;overflow:hidden}
-.fgroup > summary{
-  padding:9px 11px;cursor:pointer;font-weight:600;font-size:12.5px;
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;
+.shell{
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px;
+  padding:20px 24px 32px;align-items:start;max-width:1640px;margin:0 auto;
 }
+.resultsBar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.resultsBar label{color:var(--moss);margin-left:auto}
+.mobileSort{
+  height:38px;border:1px solid var(--rule);border-radius:5px;background:var(--paper);
+  padding:0 8px;font-weight:500;min-width:0;
+}
+.solid,.ghost{height:38px;padding:0 14px;border-radius:5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.solid{border:0;background:var(--glass);color:#fff}
+.ghost{border:1px solid var(--rule);background:var(--paper)}
+.ghost:hover{border-color:var(--moss)}
+.railToggleBtn{display:none}
+
+/* ---------- filters ---------- */
+.rail{position:sticky;top:60px;max-height:calc(100vh - 60px);overflow-y:auto;padding:4px 6px 24px 0}
+.rail-head{display:flex;align-items:baseline;gap:12px;padding-bottom:6px}
+.rail-head h2{font:700 20px/1.2 var(--name);margin:0}
+.rail-head .linkbtn{margin-left:auto}
+.railCloseBtn,.railBackdrop,.railDone{display:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--glass);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkbtn[disabled]{visibility:hidden}
+
+.fgroup{border-top:1px solid var(--rule)}
+.fgroup > summary{padding:10px 0;cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
 .fgroup > summary::-webkit-details-marker{display:none}
-.fgroup > summary .caret{color:var(--mute);font-size:9px;transition:transform .15s}
-.fgroup[open] > summary .caret{transform:rotate(90deg)}
-.fgroup .count{
-  font-family:var(--mono);font-size:10px;background:var(--accent);color:#fff;
-  border-radius:9px;padding:1px 6px;margin-left:auto;
+.fgroup > summary .caret{
+  order:9;margin-left:auto;width:7px;height:7px;margin-right:4px;
+  border-right:2px solid var(--moss);border-bottom:2px solid var(--moss);
+  transform:rotate(45deg) translate(-2px,-2px);
 }
-.fbody{padding:2px 11px 11px}
-.opt{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer;font-size:12.5px}
-.opt input{margin:0;accent-color:var(--accent);width:14px;height:14px;flex:none}
+.fgroup[open] > summary .caret{transform:rotate(225deg) translate(-2px,-2px)}
+.fgroup .count{background:var(--glass);color:#fff;border-radius:3px;padding:0 6px;font-size:14px}
+.fbody{padding:0 0 12px}
+.opt{display:flex;align-items:center;gap:9px;padding:4px 0;cursor:pointer}
+.opt input{margin:0;accent-color:var(--glass);width:17px;height:17px;flex:none}
 .opt .lab{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.opt .n{font-family:var(--mono);font-size:10.5px;color:var(--mute);flex:none}
-.opt.off{opacity:.4}
-.subtle{font-size:11.5px;color:var(--mute);padding:3px 0}
-.scrolly{max-height:196px;overflow-y:auto}
+.opt .n{color:var(--moss);flex:none;padding-right:4px}
+.opt.off{opacity:.45}
+.scrolly{max-height:232px;overflow-y:auto}
 
-/* dual range */
-.range{padding:4px 2px 2px}
-.range .vals{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--slate);margin-bottom:5px}
-.track{position:relative;height:26px}
-.track .hist{position:absolute;inset:0 0 11px 0;display:flex;align-items:flex-end;gap:1px}
-.track .hist span{flex:1;background:var(--rule);border-radius:1px 1px 0 0;min-height:1px}
-.track .hist span.on{background:#B9C6D8}
-.track .rail-line{position:absolute;left:0;right:0;bottom:8px;height:3px;background:var(--rule);border-radius:2px}
-.track .fill{position:absolute;bottom:8px;height:3px;background:var(--accent);border-radius:2px}
+.range .vals{display:flex;justify-content:space-between;color:var(--moss);margin-bottom:4px}
+.track{position:relative;height:30px}
+.track .hist{position:absolute;inset:0 0 13px 0;display:flex;align-items:flex-end;gap:1px}
+.track .hist span{flex:1;background:var(--rule);min-height:1px}
+.track .hist span.on{background:#A9C9B0}
+.track .rail-line{position:absolute;left:0;right:0;bottom:9px;height:3px;background:var(--rule)}
+.track .fill{position:absolute;bottom:9px;height:3px;background:var(--glass)}
 .track input[type=range]{
-  position:absolute;left:0;right:0;bottom:0;width:100%;height:20px;margin:0;
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:21px;margin:0;
   -webkit-appearance:none;appearance:none;background:none;pointer-events:none;
 }
 .track input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;pointer-events:auto;width:14px;height:14px;border-radius:50%;
-  background:var(--surface);border:2px solid var(--accent);cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.2);
+  -webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--glass);cursor:grab;
 }
-.track input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:2px}
-.note{font-size:11px;color:var(--mute);margin-top:5px;line-height:1.35}
+.track input[type=range]::-moz-range-thumb{
+  pointer-events:auto;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--glass);cursor:grab;
+}
+.track input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--leaf);outline-offset:2px}
+.note{color:var(--moss);font-size:14px;margin-top:4px}
 
-/* ---------- chips ---------- */
+/* ---------- active filters without a quick button ---------- */
 .chips:empty{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);
-  color:var(--accent);border:1px solid #C9D6E8;border-radius:20px;
-  padding:3px 5px 3px 10px;font-size:11.5px;font-weight:500;
-}
-.chip b{font-weight:600}
-.chip button{border:0;background:none;cursor:pointer;color:var(--accent);opacity:.65;font-size:13px;line-height:1;padding:0 3px}
-.chip button:hover{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#DFE9E1;border-radius:4px;padding:3px 4px 3px 10px}
+.chip b{font-weight:700}
+.chip button{border:0;background:none;cursor:pointer;font-size:19px;line-height:1;padding:2px 7px}
 
-/* ---------- table ---------- */
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
-.tablewrap{overflow:auto;max-height:calc(100vh - 262px);min-height:240px;overscroll-behavior:contain}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+/* ---------- the bottle ---------- */
+.wt-Red{--wine:#74182F}
+.wt-Rose{--wine:#EE94A8}
+.wt-Orange{--wine:#DD8427}
+.wt-White{--wine:#E6CF7C}
+.wt-Sparkling{--wine:#F2E3A6}
+.wt-Dessert{--wine:#8A541F}
+.bottle{display:inline-block;width:15px;height:45px;flex:none}
+.bottle svg{display:block;width:100%;height:100%;overflow:visible}
+.bottle .glass{fill:#E9EFEA}
+.bottle .juice{fill:var(--wine)}
+.bottle .line{fill:none;stroke:#3C4F45;stroke-width:1.1}
+.bottle .foil{fill:#3C4F45}
+.mini{width:13px;height:13px;border-radius:50%;background:var(--wine);box-shadow:inset 0 0 0 1px rgba(27,33,29,.35);flex:none}
+@media (forced-colors:active){.bottle,.mini{forced-color-adjust:none}}
+
+/* ---------- the list ---------- */
+.panel{background:var(--paper);border-top:2px solid var(--glass)}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
 thead th{
-  position:sticky;top:0;z-index:20;background:var(--surface);
-  border-bottom:1px solid var(--rule);text-align:left;
-  padding:9px 10px;white-space:nowrap;font-weight:600;font-size:11px;
-  letter-spacing:.03em;text-transform:uppercase;color:var(--slate);cursor:pointer;
-  user-select:none;
+  position:sticky;top:60px;z-index:20;background:var(--paper);
+  border-bottom:1px solid var(--rule);text-align:left;padding:0 8px;font-weight:400;
 }
-thead th:hover{color:var(--ink)}
-thead th .arrow{color:var(--accent);font-size:9px;margin-left:3px}
-thead th[aria-sort="none"] .arrow{visibility:hidden}
-tbody td{padding:7px 10px;border-bottom:1px solid #EEF1F3;vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#F7F9FB}
+thead th button{border:0;background:none;padding:10px 0;color:var(--moss);cursor:pointer;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th:not([aria-sort="none"]) button{color:var(--ink);font-weight:700}
+thead th .arrow{font-size:11px;margin-left:4px}
+thead th[aria-sort="none"] .arrow{display:none}
+th[data-col="pct_below"]{width:112px} th[data-col="wine_type"]{width:44px}
+th[data-col="jr"]{width:70px} th[data-col="buyer_price"]{width:78px}
+th[data-col="market"]{width:94px} th[data-col="reserve"]{width:110px}
+th[data-col="qty"]{width:50px} th[data-col="condition"]{width:13%} th[data-col="source"]{width:19%}
+tbody td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+tbody tr:hover{background:#F8FAF7}
+.num{text-align:right}
+thead th.num{text-align:right}
 
-.num{font-family:var(--mono);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.wine{font-family:var(--serif);font-size:13.5px;font-weight:500;min-width:250px;max-width:340px}
-.wine a{text-decoration:none;color:var(--ink);border-bottom:1px solid transparent}
-.wine a:hover{border-bottom-color:var(--accent);color:var(--accent)}
-.wine a::after{content:"↗";font-family:var(--sans);font-size:9px;color:var(--mute);margin-left:4px;vertical-align:2px}
-.cflag{font-family:'FlagEmoji',var(--sans);font-size:15px;line-height:1;cursor:default}
-.cflag.fallback{font-family:var(--mono);font-size:10.5px;color:var(--slate);letter-spacing:.04em}
-/* ---------- wine-type swatch ---------- */
-.wt{
-  display:inline-block;width:13px;height:13px;border-radius:3px;
-  vertical-align:-2px;flex:none;cursor:default;
-  box-shadow:inset 0 0 0 1px rgba(20,24,28,.20);
-}
-.wt-Red{background:var(--wt-red)}
-.wt-White{background:var(--wt-white)}
-.wt-Rose{background:var(--wt-rose)}
-.wt-Sparkling{background:var(--wt-sparkling)}
-.wt-Dessert{background:var(--wt-dessert)}
-.wt-Orange{background:var(--wt-orange)}
-/* cream and white read as "empty cell" against a white row without this */
-.wt-White,.wt-Sparkling{box-shadow:inset 0 0 0 1px rgba(20,24,28,.42)}
-.wtcell{width:22px;text-align:center}
-/* in the filter rail the swatch sits ahead of the type name */
-.opt .wt{margin-right:-2px}
-@media (forced-colors:active){
-  .wt{forced-color-adjust:none;border:1px solid CanvasText}
-}
+.cut{display:flex;align-items:center;gap:9px}
+.cut .v{font-weight:800;font-size:18px;line-height:1.25;border-radius:4px;padding:0 5px}
+.cut.Steal .v{background:var(--leaf);color:#fff}
+.cut.Great .v{background:var(--leaf-soft)}
+.wine .name{display:block;font:500 18px/1.2 var(--name)}
+.wine .yr{font-weight:700}
+.wine a{color:var(--ink);text-decoration:none}
+.wine a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.wine .place{display:block;color:var(--moss);margin-top:2px}
+.wine .standout{display:block;font:italic 500 16px/1.25 var(--name);margin-top:2px}
+.cflag{font-family:'FlagEmoji',var(--text);font-size:14px;margin-right:3px;cursor:default}
+.cflag.fallback{font-family:var(--text);font-size:13px}
+.pick{color:var(--foil);font-family:var(--text);cursor:default}
+.jr{font-weight:700;white-space:nowrap}
+.pay{display:block;font-weight:800;font-size:19px;line-height:1.2}
+.bid{display:block;color:var(--moss);font-size:14px;white-space:nowrap}
+.pre{display:none}
+.est{color:var(--moss);cursor:help;white-space:nowrap}
+.est i{font-style:normal;font-size:14px}
+.small{font-size:14.5px;line-height:1.25;color:var(--moss)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dash{color:#A9B4AC}
+.morecell,th[data-col="more"]{display:none}
 
-/* ---------- personal pick ---------- */
-.est{color:var(--accent);font-style:italic;cursor:help}
-.est i{font-size:10px;font-style:normal;text-transform:uppercase;letter-spacing:.04em;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-left:2px}
-.pick{color:var(--pick);font-size:15px;line-height:1;cursor:default;vertical-align:-1px}
-.pickcell{width:20px;text-align:center}
-@media (forced-colors:active){
-  .pick{forced-color-adjust:none}
-}
+.empty{padding:48px 24px;text-align:center}
+.empty h3{margin:0 0 4px;font:700 22px/1.2 var(--name)}
+.empty p{margin:0 0 16px;color:var(--moss)}
+.tfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;color:var(--moss)}
 
-/* ---------- critic badge ---------- */
-.jr{
-  display:inline-block;padding:1px 6px;border-radius:4px;white-space:nowrap;
-  font-size:10.5px;font-weight:600;letter-spacing:.02em;cursor:default;
-  color:var(--jr);box-shadow:inset 0 0 0 1px var(--jr);
-}
-.jrcell{width:58px;text-align:center}
-
-.trunc{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--slate)}
-.dash{color:#C3CAD1}
-.soft{color:var(--mute)}
-
-.pctcell{min-width:104px}
-.pctrow{display:flex;align-items:center;gap:7px}
-.pctrow .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;width:38px;text-align:right;flex:none}
-.bar{flex:1;height:5px;background:#EEF1F3;border-radius:3px;overflow:hidden;min-width:34px}
-.bar i{display:block;height:100%;border-radius:3px}
-
-.tag{
-  display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;
-  font-weight:600;letter-spacing:.02em;
-}
-.tag.Good{background:var(--good-bg);color:var(--good-fg);box-shadow:inset 0 0 0 1px #BFD9B9}
-.tag.Great{background:var(--great-bg);color:var(--great-fg);box-shadow:inset 0 0 0 1px #77B870}
-.tag.Steal{background:var(--steal-bg);color:var(--steal-fg)}
-.standout{color:var(--accent);font-size:11.5px;font-style:italic;max-width:150px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
-
-.tfoot{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:9px 12px;border-top:1px solid var(--rule);background:#FAFBFC;
-  font-size:11.5px;color:var(--slate);
-}
-.empty{padding:46px 24px;text-align:center}
-.empty h3{margin:0 0 6px;font-family:var(--serif);font-size:16px;font-weight:500}
-.empty p{margin:0 0 14px;color:var(--slate)}
+/* ---------- how the list was made ---------- */
+.funnel{max-width:1640px;margin:0 auto;padding:0 24px 40px}
+.funnel > summary{cursor:pointer;color:var(--glass);text-decoration:underline;text-underline-offset:3px;width:fit-content}
+.funnel-body{display:flex;flex-wrap:wrap;gap:14px 34px;padding-top:14px}
+.fstep .k{display:block;color:var(--moss)}
+.fstep .v{font-weight:700;font-size:20px}
+.fstep .d{color:var(--moss);margin-left:7px}
 
 .toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(70px);
-  background:var(--ink);color:#fff;padding:9px 15px;border-radius:7px;font-size:12.5px;
-  opacity:0;transition:transform .22s,opacity .22s;pointer-events:none;z-index:99;
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);
+  background:var(--glass);color:#fff;padding:10px 16px;border-radius:5px;
+  opacity:0;transition:transform .2s,opacity .2s;pointer-events:none;z-index:99;
 }
-.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.on{transform:translate(-50%,0);opacity:1}
 
-.mobileSort{display:none}
-.resultsBar{display:none}
-
-@media (max-width:1000px){
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .rail{position:static;max-height:none;display:none}
-  .rail.open{display:block}
-  #railToggle{display:inline-block}
-  .tablewrap{max-height:none}
-  .search input{width:150px}
-}
-
-/* ---------- phone layout ----------
-   Desktop/tablet keep the data table as-is above this point. Below 640px the
-   grid can't work as a table -- there's no room for a dozen columns -- so
-   rows become stacked cards instead: a compact header line (flag, type
-   swatch, wine name, deal tag) followed by labelled detail rows built from
-   each <td>'s data-label (see app.js buildTable()). Column order in the
-   markup is unchanged; the per-column "order" rules below only re-flow the
-   *visual* order via flexbox, so this stays a pure presentation layer over
-   the same DOM. The masthead's Filters button is hidden here in favour of
-   #railToggleMobile in .resultsBar -- a search-results-page placement,
-   right above the list it filters, instead of a header button. */
-@media (max-width:640px){
-  body{font-size:13.5px}
-  .masthead{flex-wrap:wrap;gap:10px;padding:10px 14px;row-gap:8px}
-  .brand{margin-right:0}
-  .views{order:3}
-  .masthead .spacer{display:none}
-  .search{order:4;flex:1 1 100%}
-  .search input{width:100%}
-  #railToggle{display:none}
-  #btnCsv{padding:7px 10px}
-  .funnel-body{padding:0 14px}
-  .funnel-body{gap:0}
-  .shell{padding:12px 14px 32px}
-
-  /* summary metrics: never wrap to a second line -- scroll horizontally
-     instead, with a trailing fade as the affordance for that gesture */
-  .summary{
-    flex-wrap:nowrap;overflow-x:auto;padding:0 14px;
-    -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
-    mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
-    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
+/* ---------- list layout: phones, tablets, narrow windows ----------
+   Same DOM as the table. Each <tr> becomes a three-part line -- discount, wine,
+   money -- and everything else waits in .sheet, which app.js fills when the
+   line is tapped. The wine link ignores taps here so that a tap anywhere on
+   the line opens the details; the sheet has its own link to the lot. */
+@media (max-width:1180px){
+  .masthead{position:static;height:auto;flex-wrap:wrap;gap:10px 16px;padding:12px 16px}
+  .brand{margin-right:auto;gap:10px}
+  .views{order:2}
+  .search{order:3;flex:1 1 100%;margin:0}
+  .search input{width:100%;height:42px;font-size:16px}
+  .search svg{top:14px}
+  .sample-banner{padding:8px 16px}
+  .lede{padding:18px 16px 0}
+  .lede h1{font-size:28px}
+  .lede p{font-size:16px;margin-top:4px}
+  .quick{
+    flex-wrap:nowrap;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
   }
-  .metric{padding:9px 16px 10px 0;margin-right:16px;flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+  .quick::-webkit-scrollbar{display:none}
+  .quick button{height:42px;flex:none}
+  .shell{display:block;padding:0 0 24px}
 
-  .resultsBar{display:flex;gap:8px;margin-bottom:10px}
-  #railToggleMobile{flex:none}
-  .mobileSort{
-    display:block;flex:1;min-width:0;
-    border:1px solid var(--rule);border-radius:7px;background:var(--surface);
-    padding:8px 11px;font:inherit;font-size:12.5px;color:var(--ink);
+  .resultsBar{
+    position:sticky;top:0;z-index:30;margin:0;padding:8px 16px;gap:8px;
+    background:var(--chalk);
   }
+  .resultsBar label{display:none}
+  .railToggleBtn{display:block}
+  .resultsBar .ghost,.mobileSort{height:44px}
+  .mobileSort{flex:1;font-size:16px}
+  .chips{padding:0 16px}
 
-  /* ---------- filter tray ----------
-     Filters no longer insert inline (that pushed the whole page down). Below
-     640px .rail is a fixed bottom sheet: hidden off-screen via transform so
-     it can still transition, shown by adding .open (toggleRail() in app.js
-     flips this the same way it always has -- only the CSS changed). A
-     backdrop dims the page behind it and doubles as a tap-to-close target;
-     body scroll is locked via the .no-scroll class while it's open. */
+  #grid,#grid tbody{display:block}
+  #grid thead{display:none}
+  #grid tbody tr{
+    display:grid;grid-template-columns:44px minmax(0,1fr) auto 12px;
+    grid-template-rows:auto auto 1fr;column-gap:12px;
+    padding:12px 16px;border-bottom:1px solid var(--rule);cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #grid tbody tr:hover{background:none}
+  #grid tbody tr.open{background:#F6F9F5}
+  #grid td{display:none;padding:0;border:0}
+  #grid td[data-col="pct_below"],#grid td[data-col="wine_type"]{display:block;grid-area:1/1/4/2}
+  #grid td.wine{display:block;grid-area:1/2/4/3}
+  #grid td[data-col="buyer_price"],#grid td[data-col="reserve"]{display:block;grid-area:1/3}
+  #grid td[data-col="market"]{display:block;grid-area:2/3;color:var(--moss)}
+  #grid td.jrcell:has(.jr){display:block;grid-area:3/3;text-align:right}
+  #grid td.morecell{display:contents}
+  .cut{flex-direction:column;gap:3px}
+  .cut .v{font-size:16px}
+  .tagword,.bid{display:none}
+  .pre{display:inline}
+  .pay{font-size:21px;line-height:1.1}
+  .wine a{pointer-events:none}
+  .wine .standout{font-size:15px}
+
+  .more{grid-area:1/4/4/5;align-self:center;border:0;background:none;padding:12px 2px;margin:-12px 0;cursor:pointer}
+  .more::before{
+    content:"";display:block;width:7px;height:7px;
+    border-right:2px solid var(--moss);border-bottom:2px solid var(--moss);transform:rotate(45deg);
+  }
+  tr.open .more::before{transform:rotate(225deg)}
+  .sheet{grid-area:4/2/5/5;padding-top:12px;cursor:auto}
+  .sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px}
+  .sheet dt{color:var(--moss)}
+  .sheet dd{margin:0}
+  .sheet .solid{display:inline-flex;align-items:center;height:44px;margin-top:14px;text-decoration:none}
+  .empty{padding:40px 16px}
+  .tfoot{padding:14px 16px 0}
+  .funnel{padding:0 16px 32px}
+
+  /* filters: a bottom sheet with a backdrop, closed by the backdrop, ×,
+     Escape, or the button that says how many lots are left */
   .rail{
-    display:block;position:fixed;left:0;right:0;bottom:0;top:auto;
-    max-height:85vh;overflow-y:auto;
-    background:var(--surface);border-radius:16px 16px 0 0;
-    box-shadow:0 -12px 32px rgba(20,24,28,.22);
-    z-index:70;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));
+    position:fixed;inset:auto 0 0 0;top:auto;max-height:88vh;z-index:70;
+    background:var(--paper);border-radius:12px 12px 0 0;padding:0 16px;
     transform:translateY(100%);visibility:hidden;pointer-events:none;
     transition:transform .25s ease,visibility 0s linear .25s;
   }
-  .rail::before{
-    content:"";display:block;width:36px;height:4px;border-radius:2px;
-    background:var(--rule);margin:0 auto 12px;
+  .rail.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .25s ease}
+  .rail-head{position:sticky;top:0;background:var(--paper);z-index:2;padding:14px 0 10px;align-items:center}
+  .railCloseBtn{display:block;width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;font-size:28px;line-height:1;cursor:pointer}
+  .fgroup > summary{padding:13px 0}
+  .opt{padding:8px 0}
+  .opt input{width:20px;height:20px}
+  .scrolly{max-height:none}
+  .railDone{
+    display:block;position:sticky;bottom:0;background:var(--paper);
+    padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);
   }
-  .rail.open{
-    transform:translateY(0);visibility:visible;pointer-events:auto;
-    transition:transform .25s ease;
-  }
-  .railCloseBtn{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:26px;height:26px;margin-left:8px;border:0;background:none;
-    color:var(--slate);font-size:20px;line-height:1;cursor:pointer;border-radius:6px;
-  }
-  .railCloseBtn:hover{background:var(--paper);color:var(--ink)}
-  .railBackdrop{
-    display:block;position:fixed;inset:0;background:rgba(20,24,28,.45);
-    z-index:65;opacity:0;pointer-events:none;transition:opacity .25s ease;
-  }
+  .railDone .solid{width:100%;height:48px}
+  .railBackdrop{display:block;position:fixed;inset:0;background:rgba(18,32,25,.5);z-index:65;opacity:0;pointer-events:none;transition:opacity .25s}
   .railBackdrop.open{opacity:1;pointer-events:auto}
   body.no-scroll{overflow:hidden}
-
-  .panel{border-radius:10px}
-  .tablewrap{overflow:visible;max-height:none}
-  #grid thead{display:none}
-  #grid,#grid tbody{display:block;width:100%}
-  #grid tbody tr{
-    display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;
-    padding:10px 12px;border-bottom:1px solid var(--rule);
-  }
-  #grid tbody tr:last-child{border-bottom:0}
-  #grid td{
-    border-bottom:0;padding:3px 0;vertical-align:baseline;
-  }
-  /* card-header cells: sit inline, no label, fixed order */
-  #grid td[data-col="pick"]{order:1}
-  #grid td[data-col="country"]{order:2}
-  #grid td[data-col="wine_type"]{order:3}
-  #grid td[data-col="wine"]{
-    order:4;flex:1 1 auto;min-width:0;max-width:none;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  }
-  #grid td[data-col="jr"]{order:5;flex:none}
-  #grid td[data-col="jr"]:not(:has(.jr)){display:none}
-  #grid td[data-col="tag"]{order:5;flex:none}
-  /* everything else: full-width "label value" detail row, in a fixed
-     reading order (most decision-relevant first) regardless of the
-     underlying <td> order in the markup */
-  #grid td[data-label]{
-    order:20;flex:1 1 100%;display:flex;justify-content:space-between;
-    align-items:center;gap:10px;padding:5px 0;border-top:1px dashed var(--rule);
-  }
-  #grid td[data-label]::before{
-    content:attr(data-label);font-family:var(--mono);font-size:10px;
-    letter-spacing:.05em;text-transform:uppercase;color:var(--mute);flex:none;
-  }
-  #grid td[data-col="pct_below"]{order:6}
-  #grid td[data-col="buyer_price"]{order:7}
-  #grid td[data-col="market"]{order:8}
-  #grid td[data-col="reserve"]{order:9}
-  #grid td[data-col="vintage"]{order:10}
-  #grid td[data-col="format"]{order:11}
-  #grid td[data-col="region"]{order:12}
-  #grid td[data-col="subregion"]{order:13}
-  #grid td[data-col="qty"]{order:14}
-  #grid td[data-col="condition"]{order:15}
-  #grid td[data-col="flag"]{order:16}
-  #grid td[data-col="source"]{order:17}
-
-  .wine{min-width:0;max-width:none;font-size:14px}
-  .trunc,.standout{max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
-  .pctcell{min-width:0}
-  .tfoot{padding:10px 14px}
 }
-
+@media (min-width:700px) and (max-width:1180px){
+  #grid tbody tr{padding-left:24px;padding-right:24px;column-gap:18px}
+  .masthead,.lede,.quick,.resultsBar{padding-left:24px;padding-right:24px}
+}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -471,35 +370,40 @@ tbody tr:hover{background:#F7F9FB}
 </head>
 <body>
 
+<svg class="defs" aria-hidden="true"><defs>
+  <path id="b-bdx" d="M5.6 1.5h4.8V13c0 3.2 4.1 3.2 4.1 7.500V44a2.500 2.500 0 0 1-2.500 2.500H4A2.500 2.500 0 0 1 1.500 44V20.500c0-4.300 4.100-4.300 4.100-7.500z"/>
+  <path id="b-bgy" d="M5.900 1.500h4.200V12c0 6 4.600 8.500 4.600 15.500V44a2.500 2.500 0 0 1-2.500 2.500H3.800A2.500 2.500 0 0 1 1.300 44V27.500C1.300 20.500 5.900 18 5.900 12z"/>
+  <path id="b-alz" d="M6.200 1.500h3.600V10c0 8 3.700 12 3.700 20v14a2.500 2.500 0 0 1-2.500 2.500H5A2.500 2.500 0 0 1 2.500 44V30c0-8 3.700-12 3.700-20z"/>
+  <path id="b-chp" d="M5.500 1.500h5v3h-.500V13c0 5.500 4.900 8 4.900 15v16a2.500 2.500 0 0 1-2.500 2.500H3.600A2.500 2.500 0 0 1 1.100 44V28C1.100 21 6 18.500 6 13V4.500h-.500z"/>
+  <clipPath id="c-bdx"><use href="#b-bdx"/></clipPath>
+  <clipPath id="c-bgy"><use href="#b-bgy"/></clipPath>
+  <clipPath id="c-alz"><use href="#b-alz"/></clipPath>
+  <clipPath id="c-chp"><use href="#b-chp"/></clipPath>
+</defs></svg>
+
 <header class="masthead">
   <div class="brand">
     <b>WineBid Scout</b>
     <span id="auctionLabel"></span>
   </div>
-  <div class="views" role="tablist" aria-label="Views">
+  <div class="views" id="views" role="tablist" aria-label="Views">
     <button role="tab" id="tabDeals" aria-selected="true" data-view="deals">Deals</button>
-    <button role="tab" id="tabUnvalued" aria-selected="false" data-view="unvalued">Unvalued</button>
+    <button role="tab" id="tabUnvalued" aria-selected="false" data-view="unvalued">No price found</button>
   </div>
-  <div class="spacer"></div>
   <div class="search">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M22 22l-5-5"/></svg>
     <input id="q" type="search" placeholder="Search wines, regions, notes" aria-label="Search">
   </div>
-  <button class="ghost railToggleBtn" id="railToggle" aria-pressed="false">Filters</button>
-  <button class="ghost" id="btnCsv">Copy CSV</button>
+  <button id="btnCsv">Copy CSV</button>
 </header>
 
 <div id="sampleBanner" hidden class="sample-banner">
   <b>Sample data.</b>
-  <span>Every price in this file is invented for layout testing. Nothing here is a real valuation — do not bid from it.</span>
+  <span>Every price in this file is invented for layout testing. Do not bid from it.</span>
 </div>
 
-<div class="summary" id="summary"></div>
-
-<details class="funnel" id="funnelPanel">
-  <summary>Screening funnel</summary>
-  <div class="funnel-body" id="funnelBody"></div>
-</details>
+<section class="lede" id="summary" aria-live="polite"></section>
+<div class="quick" id="quick" role="group" aria-label="Quick filters"></div>
 
 <div class="railBackdrop" id="railBackdrop"></div>
 <div class="shell">
@@ -510,33 +414,38 @@ tbody tr:hover{background:#F7F9FB}
       <button class="railCloseBtn" id="railClose" aria-label="Close filters">×</button>
     </div>
     <div id="railBody"></div>
+    <div class="railDone"><button class="solid" id="railDone">Show lots</button></div>
   </aside>
 
   <main>
     <div class="resultsBar">
-      <button class="ghost railToggleBtn" id="railToggleMobile" aria-pressed="false">Filters</button>
+      <button class="ghost railToggleBtn" id="railToggleMobile" aria-expanded="false" aria-controls="rail">Filters</button>
+      <label for="mobileSort">Sort by</label>
       <select id="mobileSort" class="mobileSort" aria-label="Sort by"></select>
     </div>
     <div class="chips" id="chips"></div>
     <div class="panel">
-      <div class="tablewrap">
-        <table id="grid">
-          <thead><tr id="head"></tr></thead>
-          <tbody id="body"></tbody>
-        </table>
-      </div>
+      <table id="grid">
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
       <div id="emptyState" hidden class="empty">
         <h3>No lots match</h3>
         <p id="emptyWhy"></p>
         <button class="ghost" id="btnClear2">Clear all filters</button>
       </div>
-      <div class="tfoot">
-        <span id="footCount"></span>
-        <span id="footNote"></span>
-      </div>
+    </div>
+    <div class="tfoot">
+      <span id="footCount"></span>
+      <span id="footNote"></span>
     </div>
   </main>
 </div>
+
+<details class="funnel" id="funnelPanel">
+  <summary id="funnelTitle">How this list was made</summary>
+  <div class="funnel-body" id="funnelBody"></div>
+</details>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

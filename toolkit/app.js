@@ -60,10 +60,43 @@ var WT_LABEL = {Red:'Red',Rose:'Rosé',Orange:'Orange',White:'White',
 var WT_RANK = {};
 WT_ORDER.forEach(function(t,i){ WT_RANK[t] = i+1; });
 function wtLabel(t){ return WT_LABEL[t] || t || ''; }
-function wtSwatch(t){
-  if(!t) return '<span class="dash">—</span>';
-  var n = esc(wtLabel(t));
-  return '<span class="wt wt-'+esc(t)+'" title="'+n+'" role="img" aria-label="'+n+'"></span>';
+function wtDot(t){ return '<span class="wt mini wt-'+esc(t)+'" aria-hidden="true"></span>'; }
+
+/* The bottle: colour is the wine type, shape is the region's traditional
+   bottle, and the level is the discount by volume, so half full = half price.
+   35 is how many units of height hold a full bottle's volume at body width
+   (the neck holds little). Lots with no market price are drawn full. */
+function bottleShape(r){
+  if(r.wine_type==='Sparkling') return 'chp';
+  var g = lvl(r,1);
+  if(/^(Burgundy|Beaujolais|Rh|Loire|Piedmont|Jura)/.test(g)) return 'bgy';
+  if(/^Alsace/.test(g) || (r.country_code==='AT' && r.wine_type==='White')) return 'alz';
+  return 'bdx';
+}
+function bottle(r){
+  var t = r.wine_type, b = bottleShape(r), n = esc(wtLabel(t));
+  var h = r.pct_below==null ? 46 : Math.max(1.5, Math.min(1,r.pct_below)*35);
+  return '<span class="wt bottle wt-'+esc(t)+'" title="'+n+'" role="img" aria-label="'+n+'">'+
+    '<svg viewBox="0 0 16 48" aria-hidden="true"><use class="glass" href="#b-'+b+'"/>'+
+    '<rect class="juice" clip-path="url(#c-'+b+')" x="0" y="'+(46.5-h).toFixed(1)+'" width="16" height="'+h.toFixed(1)+'"/>'+
+    (b==='chp'?'<path class="foil" d="M5.5 1.5h5v3h-.5v6H6v-6h-.5z"/>':'')+
+    '<use class="line" href="#b-'+b+'"/></svg></span>';
+}
+var FORMAT_LABEL = {'1.5ltr':'1.5\u00a0L magnum','375ml':'375\u00a0ml half','500ml':'500\u00a0ml'};
+function formatLabel(f){
+  return !f || f==='750ml' ? '' : (FORMAT_LABEL[f] || String(f).replace(/\s*ltr$/,'\u00a0L'));
+}
+/* "St.-Émilion, Bordeaux, 1.5 L magnum". The standard 750ml goes unsaid. */
+function placeLine(r){
+  var a = [lvl(r,2), lvl(r,1)!==lvl(r,2)?lvl(r,1):'', formatLabel(r.format)].filter(Boolean);
+  return flagCell(r.country_code)+esc(a.join(', '));
+}
+function wineCell(r){
+  return '<span class="name"><span class="yr">'+(r.vintage==null?'NV':r.vintage)+'</span> '+
+    '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'+
+    (r.personal_pick?' '+pickBadge(r):'')+'</span>'+
+    '<span class="place">'+placeLine(r)+'</span>'+
+    (r.flag?'<span class="standout">'+esc(r.flag)+'</span>':'');
 }
 
 /* ---------- personal pick ---------- */
@@ -73,7 +106,6 @@ function wtSwatch(t){
    notable," and the two are independent -- a lot can carry either, both, or
    neither. */
 function pickBadge(r){
-  if(!r.personal_pick) return '<span class="dash">—</span>';
   var reason = esc(r.pick_reason||'Matches your taste profile');
   return '<span class="pick" title="'+reason+'" role="img" aria-label="Personal pick: '+reason+'">★</span>';
 }
@@ -95,7 +127,7 @@ function jrNum(r){
 }
 function jrText(r){ return r.jr_score || '≥16'; }
 function jrBadge(r){
-  if(!r.jr16) return '<span class="dash">—</span>';
+  if(!r.jr16) return '';
   var t = r.jr_score ? 'Jancis Robinson: '+r.jr_score+' out of 20'
                      : 'Jancis Robinson: 16 or higher out of 20. WineBid does not show the exact score.';
   return '<span class="jr" title="'+esc(t)+'" role="img" aria-label="'+esc(t)+'">JR '+esc(jrText(r))+'</span>';
@@ -112,6 +144,12 @@ function jrBadge(r){
 });
 
 /* ---------- view definitions ---------- */
+/* `cols` holds every column a view can sort by and export; `show` (in VIEWS)
+   is what the table prints, in order. Vintage, region, format, star, standout
+   and opening bid are printed inside the wine and price cells. */
+var MORE_COL = {k:'more', label:'', type:'text', cls:'morecell', csv:false, sortable:false,
+  get:function(){return '';},
+  render:function(r){ return '<button class="more" aria-expanded="false" aria-label="Details for '+esc(r.wine)+'"></button>'; }};
 var COLS_DEALS = [
   {k:'pick', label:'', hint:'personal pick', type:'rank', cls:'pickcell',
    get:function(r){return r.personal_pick?1:0;},
@@ -120,9 +158,8 @@ var COLS_DEALS = [
    render:function(r){ return flagCell(r.country_code); }},
   {k:'wine_type', label:'', hint:'wine type', type:'rank', cls:'wtcell',
    get:function(r){return WT_RANK[r.wine_type]||0;},
-   render:function(r){ return wtSwatch(r.wine_type); }},
-  {k:'wine',  label:'Wine',    type:'text', cls:'wine', get:function(r){return fold(r.wine);},
-   render:function(r){ return '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'; }},
+   render:bottle},
+  {k:'wine', label:'Wine', type:'text', cls:'wine', get:function(r){return fold(r.wine);}, render:wineCell},
   {k:'jr', label:'JR', hint:'Jancis Robinson score', type:'rank', cls:'jrcell',
    get:function(r){return jrNum(r)||0;},
    render:function(r){ return jrBadge(r); }},
@@ -137,28 +174,25 @@ var COLS_DEALS = [
   {k:'qty',   label:'Qty',     type:'num', cls:'num', get:function(r){return r.qty||0;},
    render:function(r){ return r.qty==null?'':r.qty; }},
   {k:'reserve',label:'Reserve',type:'num', cls:'num', get:function(r){return r.reserve;},
-   render:function(r){ return '<span class="soft">'+usd(r.reserve)+'</span>'; }},
-  {k:'buyer_price',label:'Buyer price', type:'num', cls:'num', get:function(r){return r.buyer_price;},
-   render:function(r){ return usd(r.buyer_price); }},
+   render:function(r){ return usd(r.reserve); }},
+  {k:'buyer_price',label:'Buyer price', th:'You pay', type:'num', cls:'num', get:function(r){return r.buyer_price;},
+   render:function(r){ return '<span class="pay">'+usd(r.buyer_price)+'</span><span class="bid">'+usd(r.reserve)+' bid</span>'; }},
   {k:'market',label:'Market',  type:'num', cls:'num', get:function(r){return r.market;},
-   render:function(r){ return isEst(r) ? '<span class="est" title="Estimated from general knowledge of collector-grade wine prices, not a sourced market price">≈'+usd(r.market)+' <i>est.</i></span>' : usd(r.market); }},
-  {k:'pct_below',label:'% Below', type:'num', cls:'pctcell', get:function(r){return r.pct_below;},
+   render:function(r){ return '<span class="pre">worth </span>'+(isEst(r) ? '<span class="est" title="Estimated from general knowledge of collector-grade wine prices, not a sourced market price">≈'+usd(r.market)+' <i>est.</i></span>' : usd(r.market)); }},
+  {k:'pct_below',label:'% Below', th:'Discount', type:'num', get:function(r){return r.pct_below;},
    render:function(r){
-     var w = Math.max(2,Math.min(100,Math.round(r.pct_below*100)));
-     var c = r.tag==='Steal'?'var(--steal-bar)':r.tag==='Great'?'var(--great-bar)':'var(--good-bar)';
-     return '<span class="pctrow"><span class="v">'+pct(r.pct_below)+'</span>'+
-            '<span class="bar"><i style="width:'+w+'%;background:'+c+'"></i></span></span>';
+     return '<span class="cut '+esc(r.tag)+'">'+bottle(r)+'<span class="v" title="'+esc(r.tag)+': '+pct(r.pct_below)+' below market">'+pct(r.pct_below)+'</span></span>';
    }},
   {k:'tag',   label:'Tag',     type:'rank', get:function(r){return {Good:1,Great:2,Steal:3}[r.tag]||0;},
    render:function(r){ return '<span class="tag '+esc(r.tag)+'">'+esc(r.tag)+'</span>'; }},
   {k:'condition',label:'Condition', type:'text', get:function(r){return fold(r.condition);},
-   render:function(r){ return r.condition ? '<span class="trunc" title="'+esc(r.condition)+'">'+esc(r.condition)+'</span>'
-                                          : '<span class="dash">—</span>'; }},
+   render:function(r){ return r.condition ? '<span class="small clamp" title="'+esc(r.condition)+'">'+esc(r.condition)+'</span>' : ''; }},
   {k:'flag',  label:'Standout',type:'text', get:function(r){return fold(r.flag);},
    render:function(r){ return r.flag ? '<span class="standout" title="'+esc(r.flag)+'">'+esc(r.flag)+'</span>'
                                      : '<span class="dash">—</span>'; }},
-  {k:'source',label:'Market source', type:'text', get:function(r){return fold(r.source);},
-   render:function(r){ return '<span class="trunc" title="'+esc(r.source)+'">'+esc(r.source)+'</span>'; }}
+  {k:'source',label:'Market source', th:'Where the market price is from', type:'text', get:function(r){return fold(r.source);},
+   render:function(r){ return '<span class="small clamp" title="'+esc(r.source)+'">'+esc(r.source)+'</span>'; }},
+  MORE_COL
 ];
 
 var COLS_UNVAL = [
@@ -169,9 +203,8 @@ var COLS_UNVAL = [
    render:function(r){ return flagCell(r.country_code); }},
   {k:'wine_type', label:'', hint:'wine type', type:'rank', cls:'wtcell',
    get:function(r){return WT_RANK[r.wine_type]||0;},
-   render:function(r){ return wtSwatch(r.wine_type); }},
-  {k:'wine', label:'Wine', type:'text', cls:'wine', get:function(r){return fold(r.wine);},
-   render:function(r){ return '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'; }},
+   render:bottle},
+  {k:'wine', label:'Wine', type:'text', cls:'wine', get:function(r){return fold(r.wine);}, render:wineCell},
   {k:'jr', label:'JR', hint:'Jancis Robinson score', type:'rank', cls:'jrcell',
    get:function(r){return jrNum(r)||0;},
    render:function(r){ return jrBadge(r); }},
@@ -183,11 +216,11 @@ var COLS_UNVAL = [
    render:function(r){ return esc(lvl(r,1))||'<span class="dash">—</span>'; }},
   {k:'subregion',label:'Subregion', type:'text', get:function(r){return fold(lvl(r,2));},
    render:function(r){ return esc(lvl(r,2))||'<span class="dash">—</span>'; }},
-  {k:'reserve',label:'Reserve', type:'num', cls:'num', get:function(r){return r.reserve;},
-   render:function(r){ return usd(r.reserve); }},
+  {k:'reserve',label:'Reserve', th:'Opening bid', type:'num', cls:'num', get:function(r){return r.reserve;},
+   render:function(r){ return '<span class="pay">'+usd(r.reserve)+'</span>'; }},
   {k:'condition',label:'Condition', type:'text', get:function(r){return fold(r.condition);},
-   render:function(r){ return r.condition ? '<span class="trunc" title="'+esc(r.condition)+'">'+esc(r.condition)+'</span>'
-                                          : '<span class="dash">—</span>'; }}
+   render:function(r){ return r.condition ? '<span class="small clamp" title="'+esc(r.condition)+'">'+esc(r.condition)+'</span>' : ''; }},
+  MORE_COL
 ];
 
 /* facet + range definitions per view */
@@ -197,7 +230,7 @@ var FACETS = {
   subregion:{label:'Subregion',  of:function(r){return lvl(r,2);},       disp:function(v){return v;},         cascade:2},
   format:   {label:'Format',     of:function(r){return r.format;},       disp:function(v){return v;}},
   wtype:    {label:'Wine type',  of:function(r){return r.wine_type;},    disp:function(v){return wtLabel(v);},
-             mark:function(v){return '<span class="wt wt-'+esc(v)+'" aria-hidden="true"></span>';},
+             mark:wtDot,
              order:WT_ORDER},
   critic:   {label:'Critic score', of:function(r){return r.jr16?'jr16':null;}, disp:function(v){return v==='jr16'?JR_LABEL:v;}},
   tag:      {label:'Deal tag',   of:function(r){return r.tag;},          disp:function(v){return v;}, order:['Steal','Great','Good']},
@@ -207,15 +240,15 @@ var RANGES = {
   pct:     {label:'% below market', of:function(r){return r.pct_below;}, fmt:function(v){return Math.round(v*100)+'%';}, step:0.01, hist:true},
   jr:      {label:'Jancis Robinson score', of:jrNum, step:0.25,
             fmt:function(v){ var b = Math.floor(v*2)/2; return b+(v>b?'+':''); }},
-  reserve: {label:'Reserve bid',    of:function(r){return r.reserve;},      fmt:usd, step:1},
-  buyer:   {label:'Buyer price',    of:function(r){return r.buyer_price;},  fmt:usd, step:1},
+  reserve: {label:'Opening bid',    of:function(r){return r.reserve;},      fmt:usd, step:1},
+  buyer:   {label:'You pay, with premium', of:function(r){return r.buyer_price;},  fmt:usd, step:1},
   market:  {label:'Market price',   of:function(r){return r.market;},    fmt:usd, step:1},
   vintage: {label:'Vintage',        of:function(r){return r.vintage;},   fmt:function(v){return String(Math.round(v));}, step:1}
 };
 var VIEWS = {
-  deals:   {rows:DEALS, cols:COLS_DEALS, facets:['country','region','subregion','wtype','critic','format','tag','src'],
+  deals:   {rows:DEALS, cols:COLS_DEALS, show:['pct_below','wine','jr','buyer_price','market','qty','condition','source','more'], facets:['country','region','subregion','wtype','critic','format','tag','src'],
             ranges:['pct','jr','buyer','reserve','market','vintage'], defaultSort:{col:'pct_below',dir:-1}},
-  unvalued:{rows:UNVAL, cols:COLS_UNVAL, facets:['country','region','subregion','wtype','critic','format'],
+  unvalued:{rows:UNVAL, cols:COLS_UNVAL, show:['wine_type','wine','jr','reserve','condition','more'], facets:['country','region','subregion','wtype','critic','format'],
             ranges:['jr','reserve','vintage'], defaultSort:{col:'reserve',dir:-1}}
 };
 
@@ -308,31 +341,26 @@ function sorted(rows){
   });
 }
 
-/* ---------- mobile sort select ----------
-   The phone layout (<=640px, see template CSS) hides <thead>, so clicking a
-   column header to sort isn't reachable there. This <select> drives the same
-   state.sort/buildTable()/writeHash() path the desktop header click does --
-   it's a second control on the same state, not a parallel implementation. */
-var SORT_DIR_WORD = {
-  text: {1:'A→Z', '-1':'Z→A'},
-  num:  {1:'Low→High', '-1':'High→Low'},
-  rank: {1:'Low→High', '-1':'High→Low'}
-};
+/* ---------- sort menu ----------
+   The one sort control that works at every width: the list layout has no
+   column headers, and several sortable fields have no column of their own.
+   Header clicks drive the same state. A sort reached only by a header click
+   is added to the menu while it is active. */
+var SORTS = [
+  ['pct_below',-1,'Biggest discount'], ['buyer_price',1,'Lowest price'], ['buyer_price',-1,'Highest price'],
+  ['reserve',-1,'Highest opening bid'], ['reserve',1,'Lowest opening bid'],
+  ['market',-1,'Highest market price'], ['jr',-1,'Highest Jancis Robinson score'], ['pick',-1,'My picks first'],
+  ['vintage',1,'Oldest vintage'], ['vintage',-1,'Youngest vintage'],
+  ['region',1,'Region, A to Z'], ['wine',1,'Wine name, A to Z'], ['wine_type',1,'Wine type, reds first']
+];
 function buildMobileSort(){
-  var sel = document.getElementById('mobileSort');
-  if(!sel) return;
-  var cfg = VIEWS[state.view];
-  var opts = [];
-  cfg.cols.forEach(function(c){
-    if(c.sortable===false) return;
-    var lbl = c.label || (c.hint ? c.hint.charAt(0).toUpperCase()+c.hint.slice(1) : c.k);
-    var words = SORT_DIR_WORD[c.type] || SORT_DIR_WORD.num;
-    var first = c.type==='text' ? 1 : -1;
-    [first, -first].forEach(function(dir){
-      opts.push('<option value="'+c.k+':'+dir+'">'+esc(lbl)+' ('+words[dir]+')</option>');
-    });
-  });
-  sel.innerHTML = opts.join('');
+  var sel = document.getElementById('mobileSort'), cfg = VIEWS[state.view];
+  var list = SORTS.filter(function(s){ return cfg.cols.some(function(c){ return c.k===s[0]; }); });
+  if(!list.some(function(s){ return s[0]===state.sort.col && s[1]===state.sort.dir; })){
+    var c = cfg.cols.filter(function(c){ return c.k===state.sort.col; })[0];
+    if(c) list = list.concat([[c.k, state.sort.dir, (c.th||c.label||c.hint)+(state.sort.dir>0?', ascending':', descending')]]);
+  }
+  sel.innerHTML = list.map(function(s){ return '<option value="'+s[0]+':'+s[1]+'">'+esc(s[2])+'</option>'; }).join('');
   sel.value = state.sort.col+':'+state.sort.dir;
 }
 
@@ -407,14 +435,16 @@ function facetOptions(key){
   return keys.map(function(v){ return {v:v, n:counts[v], label:f.disp(v)}; });
 }
 
+/* Sections the reader opened or closed stay that way when the rail rebuilds. */
+var OPEN = {country:true, wtype:true, pct:true, jr:true, buyer:true, shortlists:true};
 function buildRail(){
   var cfg = VIEWS[state.view], html = '';
   cfg.facets.forEach(function(key){
     var opts = facetOptions(key), sel = state.sel[key];
     if(!opts.length) return;
-    var open = sel.length>0 || key==='country' || key==='tag' || key==='wtype' || key==='critic';
+    var open = sel.length>0 || OPEN[key];
     html += '<details class="fgroup"'+(open?' open':'')+' data-facet="'+key+'">'+
-      '<summary><span class="caret">▶</span>'+esc(FACETS[key].label)+
+      '<summary><span class="caret"></span>'+esc(FACETS[key].label)+
       (sel.length?'<span class="count">'+sel.length+'</span>':'')+'</summary>'+
       '<div class="fbody'+(opts.length>8?' scrolly':'')+'">';
     opts.forEach(function(o){
@@ -447,8 +477,8 @@ function buildRail(){
     }
     var span = (b[1]-b[0])||1;
     var fl = (cur[0]-b[0])/span*100, fr = (cur[1]-b[0])/span*100;
-    html += '<details class="fgroup" open data-range="'+key+'">'+
-      '<summary><span class="caret">▶</span>'+esc(R.label)+
+    html += '<details class="fgroup"'+(OPEN[key]||rngTouched(key)?' open':'')+' data-range="'+key+'">'+
+      '<summary><span class="caret"></span>'+esc(R.label)+
       (rngTouched(key)?'<span class="count">on</span>':'')+'</summary>'+
       '<div class="fbody"><div class="range">'+
         '<div class="vals"><span>'+esc(R.fmt(cur[0]))+'</span><span>'+esc(R.fmt(cur[1]))+'</span></div>'+
@@ -457,13 +487,13 @@ function buildRail(){
           '<input type="range" data-range="'+key+'" data-side="lo" min="'+b[0]+'" max="'+b[1]+'" step="'+R.step+'" value="'+cur[0]+'" aria-label="'+esc(R.label)+' minimum">'+
           '<input type="range" data-range="'+key+'" data-side="hi" min="'+b[0]+'" max="'+b[1]+'" step="'+R.step+'" value="'+cur[1]+'" aria-label="'+esc(R.label)+' maximum">'+
         '</div>'+
-        (key==='pct' ? '<div class="note">Floors at '+Math.round(b[0]*100)+'% — lots below the deal cutoff are not in this file.</div>' : '')+
+        (key==='pct' ? '<div class="note">Lots less than '+Math.round(b[0]*100)+'% below market are not listed.</div>' : '')+
       '</div></div></details>';
   });
 
   {
     var shortlistRows = VIEWS[state.view].rows;
-    html += '<details class="fgroup" open><summary><span class="caret">▶</span>Shortlists</summary><div class="fbody">'+
+    html += '<details class="fgroup"'+(OPEN.shortlists?' open':'')+' data-list="shortlists"><summary><span class="caret"></span>Shortlists</summary><div class="fbody">'+
       '<label class="opt"><input type="checkbox" id="fPicks"'+(state.picks?' checked':'')+'>'+
       '<span class="lab">Personal picks only</span><span class="n">'+shortlistRows.filter(function(r){return r.personal_pick;}).length+'</span></label>';
     if(state.view==='deals'){
@@ -482,7 +512,9 @@ function buildRail(){
 function buildChips(){
   var out = [], cfg = VIEWS[state.view];
   if(state.q) out.push(chip('Search','“'+state.q+'”','q',''));
+  /* tag, critic and picks show as pressed quick filters instead */
   cfg.facets.forEach(function(k){
+    if(k==='tag' || k==='critic') return;
     state.sel[k].forEach(function(v){ out.push(chip(FACETS[k].label, FACETS[k].disp(v), 'facet', k+'|'+v)); });
   });
   cfg.ranges.forEach(function(k){
@@ -493,7 +525,6 @@ function buildChips(){
   });
   if(state.view==='deals' && state.standouts) out.push(chip('','Standouts only','standouts',''));
   if(state.view==='deals' && state.noEst) out.push(chip('','Hiding estimated prices','noest',''));
-  if(state.picks) out.push(chip('','Personal picks only','picks',''));
   document.getElementById('chips').innerHTML = out.join('');
 }
 function chip(label,val,kind,arg){
@@ -502,23 +533,19 @@ function chip(label,val,kind,arg){
 }
 
 /* ---------- rendering: table ---------- */
-/* Columns in this set form the compact "card header" line on the narrow
-   (phone) layout -- flag, type swatch, wine name, deal tag -- instead of
-   stacking as a labelled row like everything else. Desktop ignores this
-   entirely; it only feeds the mobile CSS via data-label. */
-var MOBILE_HEADER_COLS = {pick:1, country:1, wine_type:1, wine:1, jr:1, tag:1};
 var lastRows = [];
 function buildTable(){
   var cfg = VIEWS[state.view];
   var rows = sorted(filtered());
   lastRows = rows;
 
-  document.getElementById('head').innerHTML = cfg.cols.map(function(c){
-    if(c.sortable===false) return '<th style="width:26px"></th>';
+  var shown = cfg.show.map(function(k){ return cfg.cols.filter(function(c){return c.k===k;})[0]; });
+  document.getElementById('head').innerHTML = shown.map(function(c){
+    if(c.sortable===false) return '<th data-col="'+c.k+'"></th>';
     var on = state.sort.col===c.k;
     var ar = on ? (state.sort.dir>0?'ascending':'descending') : 'none';
-    return '<th data-col="'+c.k+'" aria-sort="'+ar+'" title="Sort by '+esc(c.label||c.hint||c.k)+'">'+
-      esc(c.label)+'<span class="arrow">'+(on&&state.sort.dir>0?'▲':'▼')+'</span></th>';
+    return '<th data-col="'+c.k+'"'+(c.cls==='num'?' class="num"':'')+' aria-sort="'+ar+'"><button title="Sort by '+esc(c.label||c.hint||c.k)+'">'+
+      esc(c.th||c.label)+'<span class="arrow">'+(on&&state.sort.dir>0?'▲':'▼')+'</span></button></th>';
   }).join('');
 
   var body = document.getElementById('body');
@@ -534,12 +561,11 @@ function buildTable(){
     var html = new Array(rows.length);
     for(var i=0;i<rows.length;i++){
       var r = rows[i], tds = '';
-      for(var j=0;j<cfg.cols.length;j++){
-        var c = cfg.cols[j];
-        var lbl = (c.label && !MOBILE_HEADER_COLS[c.k]) ? ' data-label="'+esc(c.label)+'"' : '';
-        tds += '<td data-col="'+esc(c.k)+'"'+lbl+(c.cls?' class="'+c.cls+'"':'')+'>'+c.render(r)+'</td>';
+      for(var j=0;j<shown.length;j++){
+        var c = shown[j];
+        tds += '<td data-col="'+esc(c.k)+'"'+(c.cls?' class="'+c.cls+'"':'')+'>'+c.render(r)+'</td>';
       }
-      html[i] = '<tr>'+tds+'</tr>';
+      html[i] = '<tr data-id="'+r.id+'">'+tds+'</tr>';
     }
     body.innerHTML = html.join('');
   }
@@ -549,52 +575,66 @@ function buildTable(){
   document.getElementById('footCount').textContent =
     rows.length===total ? total+' lots' : rows.length+' of '+total+' lots';
   document.getElementById('footNote').textContent =
-    state.view==='deals' ? ('Buyer price = reserve + '+Math.round((P.premium_rate||0)*100)+'% premium. Discount measured on buyer price; tax and shipping excluded.')
-                         : 'No reliable market price found — excluded from deal ranking.';
+    state.view==='deals' ? ('You pay = opening bid + '+Math.round((P.premium_rate||0)*100)+'% premium. Discounts are measured on that; tax and shipping are extra.')
+                         : 'No reliable market price was found for these lots, so they are not ranked.';
   if(!P.jr_checked) document.getElementById('footNote').textContent +=
     ' Jancis Robinson scores were not collected for this auction.';
 }
 
-/* ---------- rendering: summary ---------- */
+/* ---------- rendering: opening line and quick filters ---------- */
 function buildSummary(){
-  var el = document.getElementById('summary');
+  var el = document.getElementById('summary'), all = VIEWS[state.view].rows.length;
+  var rows = filtered(), n = rows.length;
+  var count = n===all ? all.toLocaleString('en-US') : n+' of '+all.toLocaleString('en-US');
+  document.getElementById('railDone').textContent = 'Show '+n+(n===1?' lot':' lots');
+  document.getElementById('railToggleMobile').textContent = activeCount() ? 'Filters ('+activeCount()+')' : 'Filters';
   if(state.view!=='deals'){
-    var n = filtered().length;
-    el.innerHTML = metric('Unvalued lots', n+' <small>of '+UNVAL.length+'</small>')+
-      metric('Total reserve', usd(filtered().reduce(function(s,r){return s+(r.reserve||0);},0)));
+    el.innerHTML = '<h1>'+count+(all===1?' lot':' lots')+' with no price found</h1>'+
+      '<p>They passed the screen, but no reliable market price turned up.</p>';
     return;
   }
-  var rows = filtered();
-  var by = {Good:0,Great:0,Steal:0};
-  rows.forEach(function(r){ if(by[r.tag]!=null) by[r.tag]++; });
-  var ps = rows.map(function(r){return r.pct_below;}).filter(function(x){return x!=null;}).sort(function(a,b){return a-b;});
-  var med = ps.length ? (ps.length%2 ? ps[(ps.length-1)/2] : (ps[ps.length/2-1]+ps[ps.length/2])/2) : null;
-  var best = ps.length ? ps[ps.length-1] : null;
-
-  el.innerHTML =
-    metric('Lots shown', rows.length+' <small>of '+DEALS.length+'</small>')+
-    '<div class="metric"><span class="k">By tier</span><span class="v tierdots">'+
-      '<i class="s">'+by.Steal+'</i><i class="r">'+by.Great+'</i><i class="g">'+by.Good+'</i></span></div>'+
-    metric('Median discount', med==null?'—':pct(med))+
-    metric('Best discount', best==null?'—':pct(best));
+  var ps = rows.map(function(r){return r.pct_below;}).sort(function(a,b){return a-b;});
+  var med = n ? (n%2 ? ps[(n-1)/2] : (ps[n/2-1]+ps[n/2])/2) : null;
+  el.innerHTML = '<h1>'+count+(all===1?' lot':' lots')+' below market</h1>'+
+    '<p>'+(n>2 ? 'Half are at least '+pct(med)+' below. The best is '+pct(ps[n-1])+'. ' : '')+
+    'A half-full bottle means half price.</p>';
 }
-function metric(k,v){ return '<div class="metric"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>'; }
+var TIER_NOTE = {Steal:'55% or more below market', Great:'40% to 55% below market', Good:'25% to 40% below market'};
+function buildQuick(){
+  var out = [], rows = VIEWS[state.view].rows;
+  function btn(id, on, mark, label, n, title){
+    out.push('<button data-quick="'+id+'" aria-pressed="'+on+'"'+(title?' title="'+title+'"':'')+'>'+mark+label+' <span class="n">'+n+'</span></button>');
+  }
+  if(state.view==='deals') FACETS.tag.order.forEach(function(t){
+    btn('tag|'+t, state.sel.tag.indexOf(t)>=0, '<span class="key '+t+'"></span>', t,
+        rows.filter(function(r){ return r.tag===t && matches(r,'tag'); }).length, TIER_NOTE[t]);
+  });
+  if(rows.some(function(r){return r.jr16;}))
+    btn('critic|jr16', state.sel.critic.length>0, '', 'JR ≥16',
+        rows.filter(function(r){ return r.jr16 && matches(r,'critic'); }).length, 'Jancis Robinson scored it 16 or higher out of 20');
+  if(rows.some(function(r){return r.personal_pick;}))
+    btn('picks', state.picks, '<span class="pick">★</span>', 'My picks',
+        rows.filter(function(r){ return r.personal_pick && matches(r,null); }).length, 'Matches your cellar and tasting notes');
+  document.getElementById('quick').innerHTML = out.join('');
+}
 
 /* ---------- funnel ---------- */
 function buildFunnel(){
   var f = P.funnel;
   var host = document.getElementById('funnelPanel');
   if(!f){ host.hidden = true; return; }
+  document.getElementById('funnelTitle').textContent =
+    'How '+Number(f.total||0).toLocaleString('en-US')+' lots became '+DEALS.length;
   var steps = [
-    ['In file','total'],['After country','after_country'],['After dessert','after_dessert'],
-    ['After price','after_price'],['After condition','after_condition'],
-    ['Valued','valued'],['Unvalued','unvalued'],['Deals','deals']
+    ['In this week’s auction','total'],['From the five countries','after_country'],['Dry wines','after_dessert'],
+    ['Opening at $150 or less','after_price'],['In sound condition','after_condition'],
+    ['Priced','valued'],['No price found','unvalued'],['Deals','deals']
   ].filter(function(s){ return f[s[1]]!=null; });
   var prev = null;
   document.getElementById('funnelBody').innerHTML = steps.map(function(s){
-    var v = f[s[1]], drop = (prev!=null && v<prev && s[1]!=='unvalued' && s[1]!=='deals') ? ('−'+(prev-v)) : '';
+    var v = f[s[1]], drop = (prev!=null && v<prev && s[1]!=='unvalued' && s[1]!=='deals') ? ((prev-v).toLocaleString('en-US')+' dropped') : '';
     if(['total','after_country','after_dessert','after_price','after_condition'].indexOf(s[1])>=0) prev = v;
-    return '<div class="fstep"><span class="k">'+s[0]+'</span><span class="v">'+v+'</span>'+
+    return '<div class="fstep"><span class="k">'+s[0]+'</span><span class="v">'+v.toLocaleString('en-US')+'</span>'+
            (drop?'<span class="d">'+drop+'</span>':'')+'</div>';
   }).join('');
 }
@@ -657,7 +697,7 @@ function render(opts){
     buildRail();
     document.getElementById('rail').scrollTop = railScroll;
   }
-  buildChips(); buildSummary(); buildTable(); writeHash();
+  buildQuick(); buildChips(); buildSummary(); buildTable(); writeHash();
 }
 
 /* ---------- events ---------- */
@@ -704,10 +744,55 @@ document.getElementById('railBody').addEventListener('input', function(e){
       hist[i].classList.toggle('on', hi>=cur[0] && lo<=cur[1]);
     }
   }
-  buildChips(); buildSummary(); buildTable(); writeHash();
+  buildQuick(); buildChips(); buildSummary(); buildTable(); writeHash();
 });
 document.getElementById('railBody').addEventListener('change', function(e){
   if(e.target.dataset.range) render();
+});
+
+document.getElementById('railBody').addEventListener('toggle', function(e){
+  var d = e.target.dataset, k = d.facet || d.range || d.list;
+  if(k) OPEN[k] = e.target.open;
+}, true);
+
+document.getElementById('quick').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-quick]'); if(!b) return;
+  var p = b.dataset.quick.split('|');
+  if(p[0]==='picks') state.picks = !state.picks;
+  else {
+    var arr = state.sel[p[0]], i = arr.indexOf(p[1]);
+    if(i>=0) arr.splice(i,1); else arr.push(p[1]);
+  }
+  render();
+  var again = document.querySelector('[data-quick="'+b.dataset.quick+'"]');
+  if(again) again.focus({preventScroll:true});
+});
+
+/* ---------- lot details (list layout) ---------- */
+function sheetHtml(r){
+  var rows = [];
+  function add(k,v){ if(v) rows.push('<dt>'+k+'</dt><dd>'+v+'</dd>'); }
+  add('Opening bid', usd(r.reserve)+(r.buyer_price!=null ? ', '+usd(r.buyer_price)+' with premium' : ''));
+  add('Quantity', r.qty>1 ? r.qty+' available' : '');
+  add('Condition', esc(r.condition) || 'No issues listed');
+  if(r.market!=null) add('Market price', usd(r.market)+(isEst(r)?', estimated':'')+'<br><span class="small">'+esc(r.source)+'</span>');
+  if(r.jr16) add('Critic', 'Jancis Robinson, '+(r.jr_score ? esc(r.jr_score)+' out of 20' : '16 or higher'));
+  if(r.personal_pick) add('Your star', esc(r.pick_reason));
+  return '<div class="sheet"><dl>'+rows.join('')+'</dl>'+
+    '<a class="solid" href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">Open lot on WineBid</a></div>';
+}
+document.getElementById('body').addEventListener('click', function(e){
+  if(e.target.closest('a,.sheet')) return;
+  var tr = e.target.closest('tr'), btn = tr && tr.querySelector('.more');
+  if(!btn || (e.target!==btn && btn.offsetParent===null)) return;   /* table layout: nothing to open */
+  var on = tr.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(on));
+  var sheet = tr.querySelector('.sheet');
+  if(sheet) sheet.remove();
+  if(on){
+    var r = lastRows.filter(function(x){ return String(x.id)===tr.dataset.id; })[0];
+    btn.insertAdjacentHTML('afterend', sheetHtml(r));
+  }
 });
 
 document.getElementById('head').addEventListener('click', function(e){
@@ -733,7 +818,6 @@ document.getElementById('chips').addEventListener('click', function(e){
     state.sel[k] = state.sel[k].filter(function(x){return x!==v;}); }
   else if(kind==='range') delete state.rng[arg];
   else if(kind==='standouts') state.standouts=false;
-  else if(kind==='picks') state.picks=false;
   else if(kind==='noest') state.noEst=false;
   render();
 });
@@ -766,26 +850,17 @@ document.getElementById('btnClear').addEventListener('click', clearAll);
 document.getElementById('btnClear2').addEventListener('click', clearAll);
 document.getElementById('btnCsv').addEventListener('click', copyCsv);
 
-/* Two buttons open the same filter rail: #railToggle lives in the masthead
-   (tablet width) and #railToggleMobile sits above the results list (phone
-   width, see template CSS) -- a search-results-page placement rather than a
-   header button. Both drive the same .rail.open toggle.
-
-   On phone width the CSS turns .rail into a bottom-sheet tray instead of an
-   inline block (see template.html's @media max-width:640px), so opening it
-   also needs a backdrop and a scroll lock. Those are harmless no-ops at
-   tablet/desktop width -- .railBackdrop stays display:none there via CSS,
-   and locking body scroll while an *inline* rail is open would be wrong, so
-   the lock only takes effect under the same 640px query (body.no-scroll is
-   inert outside it). setRail() is the one place that changes the open
-   state; everything else (buttons, backdrop, Escape) calls into it. */
+/* Below 1180px the rail is a bottom sheet (see template.html); above it the
+   rail is always on the page and none of this shows. setRail() is the one
+   place that opens or closes it. */
 function setRail(on){
   document.getElementById('rail').classList.toggle('open', on);
   document.getElementById('railBackdrop').classList.toggle('open', on);
   document.body.classList.toggle('no-scroll', on);
   document.querySelectorAll('.railToggleBtn').forEach(function(b){
-    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-expanded', String(on));
   });
+  if(on) document.getElementById('railClose').focus({preventScroll:true});
 }
 function toggleRail(){
   setRail(!document.getElementById('rail').classList.contains('open'));
@@ -794,6 +869,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.railToggleBtn'), functi
   btn.addEventListener('click', toggleRail);
 });
 document.getElementById('railClose').addEventListener('click', function(){ setRail(false); });
+document.getElementById('railDone').addEventListener('click', function(){ setRail(false); });
 document.getElementById('railBackdrop').addEventListener('click', function(){ setRail(false); });
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape' && document.getElementById('rail').classList.contains('open')) setRail(false);
@@ -803,7 +879,8 @@ document.addEventListener('keydown', function(e){
 computeBounds();
 readHash();
 document.getElementById('auctionLabel').textContent =
-  (P.auction_date ? 'Auction ending '+P.auction_date : '') + (P.sample ? ' · sample' : '');
+  P.auction_date ? 'Ends '+new Date(P.auction_date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}) : '';
+document.getElementById('views').hidden = !UNVAL.length;
 document.title = 'WineBid Scout'+(P.auction_date?' — '+P.auction_date:'');
 if(P.sample) document.getElementById('sampleBanner').hidden = false;
 document.getElementById('q').value = state.q;

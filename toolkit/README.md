@@ -37,7 +37,7 @@ classification was skipped ship a column of blanks that looks like data.
 `Rose` is stored unaccented so it survives a URL hash and a CSV round-trip
 intact; the dashboard renders it as *Rosé*.
 
-The dashboard shows it as a colour swatch beside the country flag, with the
+The dashboard shows it as the colour of the wine in each lot’s bottle, with the
 type name on hover and as the screen-reader label:
 
 | Type | Swatch | Hex |
@@ -52,7 +52,7 @@ type name on hover and as the screen-reader label:
 Cream and white would read as an empty cell against a white row, so both carry
 a darker ring. The column sorts in shelf order — Red, Rosé, Orange, White,
 Sparkling, Dessert — rather than alphabetically, and the filter rail lists the
-types in that same order with a swatch beside each name.
+types in that same order with a colour dot beside each name.
 
 Dessert is a legal value even though dessert wines are screened out upstream:
 the screen is heuristic, and a survivor that turns out to be dessert should be

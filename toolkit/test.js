@@ -25,7 +25,15 @@ const D = window.document;
 const $ = s => D.querySelector(s);
 const $$ = s => Array.from(D.querySelectorAll(s));
 const rows = () => $$('#body tr');
-const cellText = (tr, i) => tr.children[i].textContent.trim();
+const cell = (tr, k) => tr.querySelector('td[data-col="' + k + '"]');
+const cellText = (tr, k) => cell(tr, k).textContent.trim();
+const money = el => Number(el.textContent.replace(/[^\d.]/g, ''));
+const rowDeal = tr => payload.deals.find(d => String(d.id) === tr.dataset.id);
+function sortBy(v) {
+  const m = $('#mobileSort');
+  m.value = v;
+  m.dispatchEvent(new window.Event('change', { bubbles: true }));
+}
 const payload = JSON.parse($('#payload').textContent);
 
 console.log('\n— boot —');
@@ -34,12 +42,10 @@ ok('all deals shown initially', rows().length === payload.deals.length,
    rows().length + ' vs ' + payload.deals.length);
 ok('sample banner visible', !$('#sampleBanner').hidden);
 ok('funnel populated', $('#funnelBody').children.length >= 6);
-ok('summary metrics rendered', $$('#summary .metric').length >= 4);
+ok('opening line states the count', $('#summary h1').textContent.startsWith(payload.deals.length + ' lots'), $('#summary').textContent);
 
 console.log('\n— default sort: % below market, descending —');
-const pctIdx = 13;   // pick,country,type,wine,jr,vint,format,region,subregion,qty,reserve,buyer,market,pct
-const WINE_IDX = 3, TYPE_IDX = 2, PICK_IDX = 0, JR_IDX = 4, RES_IDX = 10, BUY_IDX = 11;
-const pcts = rows().map(tr => parseInt(cellText(tr, pctIdx)));
+const pcts = rows().map(tr => parseInt(cellText(tr, 'pct_below')));
 ok('sorted descending', pcts.every((v, i) => i === 0 || pcts[i-1] >= v),
    pcts.slice(0, 5).join(', '));
 ok('top row is the biggest discount', pcts[0] === Math.max(...pcts));
@@ -66,7 +72,7 @@ ok('no remote font file reference', !/fonts\.gstatic\.com\/s\//.test(html));
 console.log('\n— wine-type swatch —');
 const TYPES = ['Red','Rose','Orange','White','Sparkling','Dessert'];
 const swatchClass = tr => {
-  const el = tr.children[TYPE_IDX].querySelector('.wt');
+  const el = tr.querySelector('.wt');
   return el ? (el.className.match(/wt-(\w+)/) || [])[1] : null;
 };
 ok('every row carries a swatch', rows().every(tr => swatchClass(tr) !== null));
@@ -90,19 +96,21 @@ ok('Rose renders accented but is stored unaccented', (() => {
   return el && el.title === 'Rosé';
 })());
 ok('the six colours are defined in CSS',
-   TYPES.every(t => new RegExp('\\.wt-' + t + '\\{background:').test(html)));
-ok('pale swatches carry a darker ring so they are not invisible',
-   /\.wt-White,\.wt-Sparkling\{box-shadow:/.test(html));
-ok('swatch column has no text content', cellText(rows()[0], TYPE_IDX) === '',
-   JSON.stringify(cellText(rows()[0], TYPE_IDX)));
+   TYPES.every(t => new RegExp('\\.wt-' + t + '\\{--wine:').test(html)));
+ok('every bottle has an outline, so pale wines stay visible', rows().every(tr => tr.querySelector('.bottle .line') !== null));
+ok('bottle level rises with the discount', (() => {
+  const lv = rows().map(tr => [rowDeal(tr).pct_below, Number(tr.querySelector('.juice').getAttribute('height'))])
+    .sort((a, b) => a[0] - b[0]);
+  return lv.every((v, i) => i === 0 || lv[i-1][1] <= v[1]) && lv.every(v => Math.abs(v[1] - v[0] * 35) < 0.06);
+})());
 
 console.log('\n— personal pick —');
-const pickCell = tr => tr.children[PICK_IDX].querySelector('.pick');
+const pickCell = tr => tr.querySelector('.pick');
 const pickedIds = new Set(payload.deals.filter(d => d.personal_pick).map(d => d.id));
 ok('sample has some personal picks to test against', pickedIds.size > 0, pickedIds.size + '');
-ok('starred rows show the star, unstarred show a dash', rows().every(tr => {
+ok('only starred rows show the star', rows().every(tr => {
   const id = Number(tr.querySelector('.wine a').href.split('/').pop());
-  return pickedIds.has(id) ? pickCell(tr) !== null : (pickCell(tr) === null && tr.children[PICK_IDX].querySelector('.dash') !== null);
+  return pickedIds.has(id) ? pickCell(tr) !== null : pickCell(tr) === null;
 }));
 ok('star carries its reason as a tooltip', (() => {
   const d = payload.deals.find(x => x.personal_pick);
@@ -113,7 +121,7 @@ ok('"Personal picks only" checkbox present', $('#railBody #fPicks') !== null);
 $('#railBody #fPicks').checked = true;
 $('#railBody #fPicks').dispatchEvent(new window.Event('change', { bubbles: true }));
 ok('personal-picks filter applied', rows().length === pickedIds.size, rows().length + ' vs ' + pickedIds.size);
-ok('chip shown for personal picks', /Personal picks only/.test($('#chips').textContent));
+ok('quick filter shows personal picks as on', $('[data-quick="picks"]').getAttribute('aria-pressed') === 'true');
 // buildRail() rebuilds #railBody's innerHTML on every render(), so the checkbox
 // element above is now detached -- re-query it fresh rather than reuse the
 // stale reference, or this uncheck silently does nothing (bubbles nowhere)
@@ -128,11 +136,11 @@ const jrIds = new Set(payload.deals.filter(d => d.jr16).map(d => d.id));
 if (payload.jr_checked) {
   ok('some lots carry the JR badge', jrIds.size > 0, jrIds.size + '');
   ok('badge shows on exactly the jr16 lots',
-     rows().every(tr => (tr.children[JR_IDX].querySelector('.jr') !== null) === jrIds.has(rowId(tr))));
+     rows().every(tr => (cell(tr, 'jr').querySelector('.jr') !== null) === jrIds.has(rowId(tr))));
   const jrText = d => 'JR ' + (d.jr_score || '≥16');
   const jrById = new Map(payload.deals.map(d => [d.id, d]));
   ok('badge prints the payload score',
-     rows().filter(tr => jrIds.has(rowId(tr))).every(tr => cellText(tr, JR_IDX) === jrText(jrById.get(rowId(tr)))));
+     rows().filter(tr => jrIds.has(rowId(tr))).every(tr => cellText(tr, 'jr') === jrText(jrById.get(rowId(tr)))));
   $('#head th[data-col="jr"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const jrVals = rows().slice(0, jrIds.size).map(tr => {
     const s = jrById.get(rowId(tr)).jr_score;
@@ -155,7 +163,7 @@ if (payload.jr_checked) {
   jrBox().dispatchEvent(new window.Event('change', { bubbles: true }));
   ok('JR filter shows only badged lots',
      rows().length === jrIds.size && rows().every(tr => jrIds.has(rowId(tr))), rows().length + ' vs ' + jrIds.size);
-  ok('chip shown for the JR filter', /Jancis Robinson ≥16/.test($('#chips').textContent), $('#chips').textContent);
+  ok('quick filter shows JR as on', $('[data-quick="critic|jr16"]').getAttribute('aria-pressed') === 'true');
   const domJr = boot('#cr=jr16');
   ok('JR filter restores from the URL hash',
      domJr.window.document.querySelectorAll('#body tr').length === jrIds.size);
@@ -168,6 +176,25 @@ if (payload.jr_checked) {
   ok('footer says the JR scores are missing', /Jancis Robinson scores were not collected/.test($('#footNote').textContent));
 }
 
+console.log('\n— quick filters and lot details —');
+$('[data-quick="tag|Great"]').click();
+ok('quick filter narrows to one tier', rows().length === payload.deals.filter(d => d.tag === 'Great').length &&
+   rows().every(tr => rowDeal(tr).tag === 'Great'), rows().length + '');
+$('[data-quick="tag|Great"]').click();
+ok('second tap restores every lot', rows().length === payload.deals.length);
+(() => {
+  const tr = rows()[0], d = rowDeal(tr), btn = tr.querySelector('.more');
+  btn.click();
+  const sheet = tr.querySelector('.sheet');
+  ok('details open with the price source and a link to the lot', sheet !== null &&
+     sheet.textContent.includes(d.source) && sheet.querySelector('a').href.endsWith('/' + d.id) &&
+     btn.getAttribute('aria-expanded') === 'true');
+  btn.click();
+  ok('details close again', tr.querySelector('.sheet') === null && btn.getAttribute('aria-expanded') === 'false');
+})();
+ok('columns that moved into cells are still sortable', ['vintage','region','pick','reserve'].every(k =>
+   $$('#mobileSort option').some(o => o.value.startsWith(k + ':'))));
+
 console.log('\n— region decomposition —');
 const sample = payload.deals[0];
 ok('region_path has 3 levels', sample.region_path.length === 3, JSON.stringify(sample.region_path));
@@ -179,19 +206,19 @@ ok('wine type is its own filter group', railFacets.includes('wtype'), railFacets
 console.log('\n— sorting by a text column —');
 const wineTh = $('#head th[data-col="wine"]');
 wineTh.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-const names = rows().map(tr => cellText(tr, WINE_IDX));
+const names = rows().map(tr => tr.querySelector('.wine a').textContent);
 ok('wine sorts A→Z on first click',
    names.every((v, i) => i === 0 || names[i-1].localeCompare(names[i]) <= 0),
    names.slice(0, 3).join(' | '));
 $('#head th[data-col="wine"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-const names2 = rows().map(tr => cellText(tr, WINE_IDX));
+const names2 = rows().map(tr => tr.querySelector('.wine a').textContent);
 ok('second click reverses', names2[0] === names[names.length - 1],
    names2[0] + ' vs ' + names[names.length - 1]);
 ok('aria-sort is set', $('#head th[data-col="wine"]').getAttribute('aria-sort') === 'descending');
 
 console.log('\n— numeric sort is numeric, not lexical —');
-$('#head th[data-col="reserve"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-const res = rows().map(tr => Number(cellText(tr, RES_IDX).replace(/[$,]/g, '')));
+sortBy('reserve:-1');
+const res = rows().map(tr => money(tr.querySelector('.bid')));
 ok('reserve sorts numerically', res.every((v, i) => i === 0 || res[i-1] >= v),
    res.slice(0, 5).join(', '));
 
@@ -285,10 +312,10 @@ function search(text) {
     await search('');
   }
 
-  $('#head th[data-col="wine_type"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  sortBy('wine_type:1');
   const ranks = rows().map(tr => TYPES.indexOf(swatchClass(tr)));
   ok('type sorts by shelf order, not by name',
-     ranks.every((v, i) => i === 0 || ranks[i-1] >= v),
+     ranks.every((v, i) => i === 0 || ranks[i-1] <= v),
      rows().slice(0, 6).map(swatchClass).join(' > '));
   ok('sorting by type does not drop rows', rows().length === payload.deals.length);
   $('#btnClear').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
@@ -325,14 +352,14 @@ function search(text) {
   ok('no deal would qualify only on reserve terms',
      payload.deals.every(d => d.pct_below >= 0.25));
   const bcol = $$('#head th').map(th => th.textContent.replace(/[▲▼]/g,'').trim());
-  ok('Buyer price column present', bcol.includes('Buyer price'), bcol.join(' | '));
+  ok('You pay column present', bcol.includes('You pay'), bcol.join(' | '));
   const r0 = rows()[0];
-  const shownRes = Number(cellText(r0, RES_IDX).replace(/[$,]/g,''));
-  const shownBuy = Number(cellText(r0, BUY_IDX).replace(/[$,]/g,''));
+  const shownRes = money(r0.querySelector('.bid'));
+  const shownBuy = money(r0.querySelector('.pay'));
   ok('buyer price rendered above reserve in the row',
      shownBuy > shownRes && Math.abs(shownBuy - shownRes*(1+rate)) <= 1.5,
      shownRes + ' -> ' + shownBuy);
-  ok('footer states the basis', /Buyer price = reserve \+ 17% premium/.test($('#footNote').textContent),
+  ok('footer states the basis', /You pay = opening bid \+ 17% premium/.test($('#footNote').textContent),
      $('#footNote').textContent);
 
   console.log('\n— range filter —');
@@ -340,7 +367,7 @@ function search(text) {
   ok('% slider floors at the payload minimum',
      Math.abs(Number(pctLo.min) - Math.min(...payload.deals.map(d => d.pct_below))) < 1e-9,
      'min=' + pctLo.min);
-  ok('cutoff note present', /Floors at/.test($('#railBody').textContent));
+  ok('cutoff note present', /below market are not listed/.test($('#railBody').textContent));
   pctLo.value = '0.5';
   pctLo.dispatchEvent(new window.Event('input', { bubbles: true }));
   const n50 = rows().length;
