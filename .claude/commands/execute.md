@@ -14,8 +14,10 @@ Run the weekly WineBid analysis. Follow CLAUDE.md exactly and read known-limits.
 
 5. **Tiers and flags** (Steps 4–5), then build the payload as schema 3, run `build_dashboard.py`, and run `test.js`. Expect the four known data-shape failures documented in known-limits.md; investigate anything beyond those.
 
-6. **Report** survivors → valued → deals as three distinct numbers, present the dashboard from `output/`, and archive the processed xlsx to `inbox/processed/`.
+6. **Jancis Robinson badge** (Step 6b). Collect the 16+ list from WineBid in Chrome with `jr_collect.js`, then run `jr_badge.py` on the payload before the final build. If the lookup is blocked, use `--missing` and carry on.
 
-7. **Publish.** Copy the dashboard to `docs/index.html` (repo root), then `git add -A && git commit && git push origin main` from the repo root. The push to `main` triggers the Vercel production deploy (see CLAUDE.md "Publishing" for the URL). Automatic every run — see CLAUDE.md's "Publishing" section for the exposure caveat already settled with the user. Do not commit or push the raw xlsx.
+7. **Report** survivors → valued → deals as three distinct numbers, present the dashboard from `output/`, and archive the processed xlsx to `inbox/processed/`.
+
+8. **Publish.** Copy the dashboard to `docs/index.html` (repo root), then `git add -A && git commit && git push origin main` from the repo root. The push to `main` triggers the Vercel production deploy (see CLAUDE.md "Publishing" for the URL). Automatic every run — see CLAUDE.md's "Publishing" section for the exposure caveat already settled with the user. Do not commit or push the raw xlsx.
 
 $ARGUMENTS

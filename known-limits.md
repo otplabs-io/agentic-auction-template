@@ -276,3 +276,11 @@ The user noticed the dashboard's Subregion column was empty or wrong, e.g. Domai
 - **Do not scale a 750ml average to a magnum when the magnum is listed.** 2015 Sizeranne 1.5L was $155, not the scaled $323.
 - **Region lookups:** 45 deal pages at one every ~2.5 s finished with no block. Deals only, after the merge, is the right scope.
 - **Bot check:** it appeared on the first page load and was gone about three hours later on a normal reload. Nothing was done to clear it.
+
+## Jancis Robinson 16+ badge (added 2026-12-23)
+
+- **Source:** WineBid's advanced search has a critic filter (critic 16 = Jancis Robinson). The filtered results page has no Excel download, so `jr_collect.js` reads its list pages. First run: 832 lots on 34 pages, one page every ~3-4 s, no block; 63 of 219 deals badged.
+- **No visible score is normal.** 125 of the 832 lots matched the filter but showed no JR score on the list page (8 of the 63 badged deals). WineBid's filter is the authority, so they are badged.
+- **No price cap in the search.** The export's Reserve is the opening price, so a deal may already be bid past $150 and would drop out of a capped search.
+- **Collect it the same day as the export.** The search shows only current New This Week lots, so a lot that has closed since the export can't be badged.
+- **test.js column indexes moved up by one** from Vintage onward, because the JR column sits right after Wine.

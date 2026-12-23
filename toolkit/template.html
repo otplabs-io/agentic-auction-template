@@ -48,6 +48,7 @@
   --wt-dessert:#7A4A21;     /* brown     */
   --wt-orange:#E08A2E;      /* orange    */
 
+  --jr:#5B3A78;             /* plum, for the Jancis Robinson badge */
   --pick:#B8860B;           /* gold, for the personal-pick star */
 
   --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -275,6 +276,14 @@ tbody tr:hover{background:#F7F9FB}
   .pick{forced-color-adjust:none}
 }
 
+/* ---------- critic badge ---------- */
+.jr{
+  display:inline-block;padding:1px 6px;border-radius:4px;white-space:nowrap;
+  font-size:10.5px;font-weight:600;letter-spacing:.02em;cursor:default;
+  color:var(--jr);box-shadow:inset 0 0 0 1px var(--jr);
+}
+.jrcell{width:58px;text-align:center}
+
 .trunc{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--slate)}
 .dash{color:#C3CAD1}
 .soft{color:var(--mute)}
@@ -422,6 +431,8 @@ tbody tr:hover{background:#F7F9FB}
     order:4;flex:1 1 auto;min-width:0;max-width:none;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
+  #grid td[data-col="jr"]{order:5;flex:none}
+  #grid td[data-col="jr"]:not(:has(.jr)){display:none}
   #grid td[data-col="tag"]{order:5;flex:none}
   /* everything else: full-width "label value" detail row, in a fixed
      reading order (most decision-relevant first) regardless of the

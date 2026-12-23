@@ -141,7 +141,10 @@ for i,(n,cc,rg,sr,v,wt) in enumerate(UV):
       "personal_pick": picked, "pick_reason": random.choice(PICK_REASONS) if picked else "",
       "condition": random.choice(["","Scuffed label","Bin-soiled label"])})
 
-p = {"schema":4,"sample":True,"auction_date":"2026-08-09","premium_rate":0.17,
+for r in deals + unval:
+    r["jr16"] = r["id"] % 3 == 0
+
+p = {"schema":4,"sample":True,"jr_checked":True,"auction_date":"2026-08-09","premium_rate":0.17,
      "funnel":{"total":1847,"after_country":612,"after_dessert":574,"after_price":361,
                "after_condition":329,"valued":301,"unvalued":len(unval),"deals":len(deals)},
      "deals":deals,"unvalued":unval}

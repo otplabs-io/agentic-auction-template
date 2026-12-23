@@ -1,6 +1,7 @@
 {
  "schema": 4,
  "sample": true,
+ "jr_checked": true,
  "auction_date": "2026-08-09",
  "premium_rate": 0.17,
  "funnel": {
@@ -38,7 +39,8 @@
    "source_type": "auction",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814625,
@@ -64,7 +66,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814647,
@@ -90,7 +93,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings"
+   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings",
+   "jr16": false
   },
   {
    "id": 10814664,
@@ -116,7 +120,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814680,
@@ -142,7 +147,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814685,
@@ -168,7 +174,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814694,
@@ -194,7 +201,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814706,
@@ -220,7 +228,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814734,
@@ -246,7 +255,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814750,
@@ -272,7 +282,8 @@
    "source_type": "auction",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814759,
@@ -298,7 +309,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "You've rated this producer 3x averaging 93/100"
+   "pick_reason": "You've rated this producer 3x averaging 93/100",
+   "jr16": false
   },
   {
    "id": 10814774,
@@ -324,7 +336,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814796,
@@ -350,7 +363,8 @@
    "source_type": "auction",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814822,
@@ -376,7 +390,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814826,
@@ -402,7 +417,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814852,
@@ -428,7 +444,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814863,
@@ -454,7 +471,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "You've rated this producer 3x averaging 93/100"
+   "pick_reason": "You've rated this producer 3x averaging 93/100",
+   "jr16": false
   },
   {
    "id": 10814871,
@@ -480,7 +498,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "You own 4 bottles of this producer in your cellar"
+   "pick_reason": "You own 4 bottles of this producer in your cellar",
+   "jr16": true
   },
   {
    "id": 10814885,
@@ -506,7 +525,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814898,
@@ -532,7 +552,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814926,
@@ -558,7 +579,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10814947,
@@ -584,7 +606,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings"
+   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings",
+   "jr16": false
   },
   {
    "id": 10814973,
@@ -610,7 +633,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10814976,
@@ -636,7 +660,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815007,
@@ -662,7 +687,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815023,
@@ -688,7 +714,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815048,
@@ -714,7 +741,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815063,
@@ -740,7 +768,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815074,
@@ -766,7 +795,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815097,
@@ -792,7 +822,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815114,
@@ -818,7 +849,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815139,
@@ -844,7 +876,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "You own 4 bottles of this producer in your cellar"
+   "pick_reason": "You own 4 bottles of this producer in your cellar",
+   "jr16": false
   },
   {
    "id": 10815154,
@@ -870,7 +903,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815169,
@@ -896,7 +930,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815178,
@@ -922,7 +957,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815197,
@@ -948,7 +984,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815213,
@@ -974,7 +1011,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815234,
@@ -1000,7 +1038,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815257,
@@ -1026,7 +1065,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815278,
@@ -1052,7 +1092,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815282,
@@ -1078,7 +1119,8 @@
    "source_type": "auction",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815299,
@@ -1104,7 +1146,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815315,
@@ -1130,7 +1173,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815325,
@@ -1156,7 +1200,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815351,
@@ -1182,7 +1227,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815374,
@@ -1208,7 +1254,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815400,
@@ -1234,7 +1281,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815406,
@@ -1260,7 +1308,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "You own 4 bottles of this producer in your cellar"
+   "pick_reason": "You own 4 bottles of this producer in your cellar",
+   "jr16": false
   },
   {
    "id": 10815415,
@@ -1286,7 +1335,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815434,
@@ -1312,7 +1362,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "This producer averages 92.5/100 and you already collect it"
+   "pick_reason": "This producer averages 92.5/100 and you already collect it",
+   "jr16": false
   },
   {
    "id": 10815442,
@@ -1338,7 +1389,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815455,
@@ -1364,7 +1416,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815464,
@@ -1390,7 +1443,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815469,
@@ -1416,7 +1470,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815480,
@@ -1442,7 +1497,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815489,
@@ -1468,7 +1524,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815513,
@@ -1494,7 +1551,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815538,
@@ -1520,7 +1578,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "This producer averages 92.5/100 and you already collect it"
+   "pick_reason": "This producer averages 92.5/100 and you already collect it",
+   "jr16": false
   },
   {
    "id": 10815553,
@@ -1546,7 +1605,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "This producer averages 92.5/100 and you already collect it"
+   "pick_reason": "This producer averages 92.5/100 and you already collect it",
+   "jr16": false
   },
   {
    "id": 10815581,
@@ -1572,7 +1632,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815596,
@@ -1598,7 +1659,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815612,
@@ -1624,7 +1686,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815615,
@@ -1650,7 +1713,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815619,
@@ -1676,7 +1740,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815646,
@@ -1702,7 +1767,8 @@
    "source_type": "auction",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815668,
@@ -1728,7 +1794,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815682,
@@ -1754,7 +1821,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815709,
@@ -1780,7 +1848,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings"
+   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings",
+   "jr16": false
   },
   {
    "id": 10815732,
@@ -1806,7 +1875,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815755,
@@ -1832,7 +1902,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": true,
-   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings"
+   "pick_reason": "Your Barolo wines have averaged 94/100 across 6 tastings",
+   "jr16": false
   },
   {
    "id": 10815779,
@@ -1858,7 +1929,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815824,
@@ -1884,7 +1956,8 @@
    "source_type": "auction",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815840,
@@ -1910,7 +1983,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815861,
@@ -1936,7 +2010,8 @@
    "source_type": "auction",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815873,
@@ -1962,7 +2037,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815898,
@@ -1988,7 +2064,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10815924,
@@ -2014,7 +2091,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815945,
@@ -2040,7 +2118,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815972,
@@ -2066,7 +2145,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10815977,
@@ -2092,7 +2172,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816000,
@@ -2118,7 +2199,8 @@
    "source_type": "auction",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816014,
@@ -2144,7 +2226,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10816039,
@@ -2170,7 +2253,8 @@
    "source_type": "auction",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816067,
@@ -2196,7 +2280,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816083,
@@ -2222,7 +2307,8 @@
    "source_type": "ws_vintage",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10816099,
@@ -2248,7 +2334,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "White",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816126,
@@ -2274,7 +2361,8 @@
    "source_type": "auction",
    "wine_type": "White",
    "personal_pick": true,
-   "pick_reason": "You own 4 bottles of this producer in your cellar"
+   "pick_reason": "You own 4 bottles of this producer in your cellar",
+   "jr16": false
   },
   {
    "id": 10816148,
@@ -2300,7 +2388,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816177,
@@ -2326,7 +2415,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Red",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816192,
@@ -2352,7 +2442,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Sparkling",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816210,
@@ -2378,7 +2469,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Sparkling",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816238,
@@ -2404,7 +2496,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Sparkling",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816241,
@@ -2430,7 +2523,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Sparkling",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816267,
@@ -2456,7 +2550,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Rose",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816295,
@@ -2482,7 +2577,8 @@
    "source_type": "ws_allvintage",
    "wine_type": "Rose",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816300,
@@ -2508,7 +2604,8 @@
    "source_type": "ws_single_retailer",
    "wine_type": "Rose",
    "personal_pick": true,
-   "pick_reason": "This producer averages 92.5/100 and you already collect it"
+   "pick_reason": "This producer averages 92.5/100 and you already collect it",
+   "jr16": false
   },
   {
    "id": 10816324,
@@ -2534,7 +2631,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Rose",
    "personal_pick": true,
-   "pick_reason": "You own 4 bottles of this producer in your cellar"
+   "pick_reason": "You own 4 bottles of this producer in your cellar",
+   "jr16": false
   },
   {
    "id": 10816351,
@@ -2560,7 +2658,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Orange",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816364,
@@ -2586,7 +2685,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Orange",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816385,
@@ -2612,7 +2712,8 @@
    "source_type": "auction",
    "wine_type": "Orange",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   },
   {
    "id": 10816392,
@@ -2638,7 +2739,8 @@
    "source_type": "ws_vintage",
    "wine_type": "Orange",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": true
   },
   {
    "id": 10816396,
@@ -2664,7 +2766,8 @@
    "source_type": "ws_adjacent",
    "wine_type": "Dessert",
    "personal_pick": false,
-   "pick_reason": ""
+   "pick_reason": "",
+   "jr16": false
   }
  ],
  "unvalued": [
@@ -2684,7 +2787,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Bin-soiled label"
+   "condition": "Bin-soiled label",
+   "jr16": true
   },
   {
    "id": 10817407,
@@ -2702,7 +2806,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Bin-soiled label"
+   "condition": "Bin-soiled label",
+   "jr16": false
   },
   {
    "id": 10817414,
@@ -2720,7 +2825,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Scuffed label"
+   "condition": "Scuffed label",
+   "jr16": false
   },
   {
    "id": 10817421,
@@ -2738,7 +2844,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Bin-soiled label"
+   "condition": "Bin-soiled label",
+   "jr16": true
   },
   {
    "id": 10817428,
@@ -2756,7 +2863,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Bin-soiled label"
+   "condition": "Bin-soiled label",
+   "jr16": false
   },
   {
    "id": 10817435,
@@ -2774,7 +2882,8 @@
    "wine_type": "White",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Scuffed label"
+   "condition": "Scuffed label",
+   "jr16": false
   },
   {
    "id": 10817442,
@@ -2792,7 +2901,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Scuffed label"
+   "condition": "Scuffed label",
+   "jr16": true
   },
   {
    "id": 10817449,
@@ -2810,7 +2920,8 @@
    "wine_type": "Red",
    "personal_pick": false,
    "pick_reason": "",
-   "condition": "Bin-soiled label"
+   "condition": "Bin-soiled label",
+   "jr16": false
   }
  ]
 }

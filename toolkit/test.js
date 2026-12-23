@@ -37,8 +37,8 @@ ok('funnel populated', $('#funnelBody').children.length >= 6);
 ok('summary metrics rendered', $$('#summary .metric').length >= 4);
 
 console.log('\n— default sort: % below market, descending —');
-const pctIdx = 12;   // pick,country,type,wine,vint,format,region,subregion,qty,reserve,buyer,market,pct
-const WINE_IDX = 3, TYPE_IDX = 2, PICK_IDX = 0, RES_IDX = 9, BUY_IDX = 10;
+const pctIdx = 13;   // pick,country,type,wine,jr,vint,format,region,subregion,qty,reserve,buyer,market,pct
+const WINE_IDX = 3, TYPE_IDX = 2, PICK_IDX = 0, JR_IDX = 4, RES_IDX = 10, BUY_IDX = 11;
 const pcts = rows().map(tr => parseInt(cellText(tr, pctIdx)));
 ok('sorted descending', pcts.every((v, i) => i === 0 || pcts[i-1] >= v),
    pcts.slice(0, 5).join(', '));
@@ -121,6 +121,32 @@ ok('chip shown for personal picks', /Personal picks only/.test($('#chips').textC
 $('#railBody #fPicks').checked = false;
 $('#railBody #fPicks').dispatchEvent(new window.Event('change', { bubbles: true }));
 ok('un-checking restores all rows', rows().length === payload.deals.length);
+
+console.log('\n— Jancis Robinson badge —');
+const rowId = tr => Number(tr.querySelector('.wine a').href.split('/').pop());
+const jrIds = new Set(payload.deals.filter(d => d.jr16).map(d => d.id));
+if (payload.jr_checked) {
+  ok('some lots carry the JR badge', jrIds.size > 0, jrIds.size + '');
+  ok('badge shows on exactly the jr16 lots',
+     rows().every(tr => (tr.children[JR_IDX].querySelector('.jr') !== null) === jrIds.has(rowId(tr))));
+  const jrBox = () => $('#railBody input[data-facet="critic"][value="jr16"]');
+  ok('JR 16+ is offered as a filter', jrBox() !== null);
+  jrBox().checked = true;
+  jrBox().dispatchEvent(new window.Event('change', { bubbles: true }));
+  ok('JR filter shows only badged lots',
+     rows().length === jrIds.size && rows().every(tr => jrIds.has(rowId(tr))), rows().length + ' vs ' + jrIds.size);
+  ok('chip shown for the JR filter', /Jancis Robinson 16\+/.test($('#chips').textContent), $('#chips').textContent);
+  const domJr = boot('#cr=jr16');
+  ok('JR filter restores from the URL hash',
+     domJr.window.document.querySelectorAll('#body tr').length === jrIds.size);
+  jrBox().checked = false;
+  jrBox().dispatchEvent(new window.Event('change', { bubbles: true }));
+  ok('un-checking JR restores all rows', rows().length === payload.deals.length);
+  ok('footer has no missing-scores note', !/not collected/.test($('#footNote').textContent));
+} else {
+  ok('no JR badges without a lookup', $$('#body .jr').length === 0);
+  ok('footer says the JR scores are missing', /Jancis Robinson scores were not collected/.test($('#footNote').textContent));
+}
 
 console.log('\n— region decomposition —');
 const sample = payload.deals[0];
@@ -363,6 +389,11 @@ function search(text) {
     const d = payload.deals.find(x => x.personal_pick && shownIds.has(x.id));
     if (!d) return true;
     return copied.split('\r\n').some(l => l.includes(d.pick_reason));
+  })());
+  if (payload.jr_checked) ok('CSV marks the JR 16+ lots', (() => {
+    const shownJr = rows().filter(tr => jrIds.has(rowId(tr))).length;
+    return csvHead.includes('Jancis Robinson 16+') &&
+      copied.split('\r\n').slice(1).filter(l => /,Yes,/.test(l)).length === shownJr;
   })());
   ok('CSV quotes fields containing commas',
      copied.split('\r\n').slice(1).every(l => (l.match(/"/g) || []).length % 2 === 0));

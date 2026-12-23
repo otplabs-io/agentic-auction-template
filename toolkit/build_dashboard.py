@@ -18,6 +18,11 @@ and `pick_reason` (string, required and non-empty when personal_pick is true)
 -- see personal_pick.py and CLAUDE.md's "Personalized picks" step. A schema-3
 payload has neither field, so it's rejected rather than treated as "no picks."
 
+`jr16` (bool per lot) and the top-level `jr_checked` are additive to schema 4:
+jr_badge.py writes both. A payload without them still builds, with a warning
+and a line in the page footer, because a blocked critic lookup must not hold
+up the weekly publish. If jr_checked is true, every lot has to carry jr16.
+
     python3 build_dashboard.py payload.json [-o output.html]
 
 Reads a schema-3 payload, injects it plus the app JS and the flag font subset
@@ -110,6 +115,17 @@ def validate(p):
             errs.append(f"{where}: personal_pick must be true/false, got {r.get('personal_pick')!r}")
         if r.get('personal_pick') and not str(r.get('pick_reason', '')).strip():
             errs.append(f"{where}: personal_pick is true but pick_reason is blank")
+
+    if p.get('jr_checked') is True:
+        for r in p.get('deals', []) + p.get('unvalued', []):
+            if not isinstance(r.get('jr16'), bool):
+                errs.append(f"id={r.get('id')}: jr_checked is true but jr16 is "
+                            f"{r.get('jr16')!r} -- run jr_badge.py")
+    else:
+        warns.append("no Jancis Robinson lookup (jr_checked) -- page ships without "
+                     "JR badges and says so in the footer")
+        if any(r.get('jr16') for r in p.get('deals', []) + p.get('unvalued', [])):
+            errs.append("jr16 badges present but jr_checked is not true")
 
     ids = [r['id'] for r in p.get('deals', []) + p.get('unvalued', []) if 'id' in r]
     dupes = {i for i in ids if ids.count(i) > 1}

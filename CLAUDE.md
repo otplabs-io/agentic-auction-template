@@ -24,6 +24,8 @@ Sourced, accurate numbers matter more than covering volume. Never fabricate a pr
 ├── preferences/                # PERSISTENT, like price_cache.csv -- the user's own taste history
 │   ├── cellar.csv              #   CellarTracker "My Cellar" export
 │   └── tasting_notes.csv       #   CellarTracker "My Tasting Notes" export
+├── jr_collect.js              # Step 6b -- browser script: Jancis Robinson 16+ list from WineBid
+├── jr_badge.py                # Step 6b -- badges payload.json lots from that list
 ├── docs/                       # Vercel project root (index.html, robots.txt, vercel.json);
 │                               #   every push to main auto-deploys it to production
 ├── toolkit/                   # dashboard renderer + tests — an ordinary subdirectory of THIS repo
@@ -76,7 +78,7 @@ One sheet named **`List View`**. Rows 1–2 are titles; header is on **row 3**; 
 | `Reserve` | USD, used for the cap and all deal math |
 | `Condition Issue` | blank = excellent |
 
-No critic-score column and no wine-type column. If the file doesn't match this shape, say so and ask for the correct export rather than guessing.
+No critic-score column (Step 6b gets the Jancis Robinson 16+ list from the website) and no wine-type column. If the file doesn't match this shape, say so and ask for the correct export rather than guessing.
 
 **Subregion comes from the lot's own page, not the export.** The export's `Region` (and the listing's region facets) stop at about three levels, and for Burgundy the third is just "Côte d'Or", so the dashboard's Subregion column comes out blank or useless. Each lot's page, `https://www.winebid.com/BuyWine/Item/<Item ID>`, shows the full REGION path (2 to 6 levels, e.g. `France, Burgundy, Côte d'Or, Côte de Nuits, Gevrey-Chambertin`). It opens with a plain `WebFetch`, no sign-in and no bot check. After deals are chosen, fetch the page for every deal and unvalued lot (one page at a time; the site rate-limits parallel fetches) and rebuild `region_path` as `[country, region, subregion]`:
 - Subregion is the leaf of the page path, except for `Burgundy, Côte d'Or` paths, where it is the village (5th level), since the leaf can be a single vineyard.
@@ -250,6 +252,16 @@ This is a separate signal from Step 5's `flag` — `flag` is "objectively notabl
 
 A missed star is a minor annoyance; a false one undermines the whole feature — when in doubt, don't star it. Matching on producer identity alone is not matching on wine identity, the same discipline Step 3 already applies to pricing (never let a Riserva's price or rating stand in for the base bottling). Report the count starred (e.g. "9 of 327 lots starred") alongside the usual three numbers.
 
+## Step 6b — Jancis Robinson 16+ badge (added 2026-12-23)
+
+Badges every lot Jancis Robinson scored 16 or higher (out of 20) and makes it a dashboard filter. The export has no scores, but WineBid's advanced search filters by critic: `https://www.winebid.com/search?status=new&ratingCritic=16_16to&adv=1` (critic 16 = Jancis Robinson, minimum 16).
+
+1. In the signed-in WineBid tab in Chrome, run `jr_collect.js` with the page-script tool. It reads the filtered list pages one at a time (about 34 pages, a few minutes). Poll `[jr.page, jr.total, Object.keys(jr.ids).length, jr.done, jr.stop]`. When `jr.done` is true and the ID count equals `jr.total`, run `jrSave()` and move `~/Downloads/jr16.json` to `output/<auction_date>/`.
+2. After `payload.json` is written and `personal_pick.py` has run: `python3 jr_badge.py payload.json output/<auction_date>/jr16.json`. It refuses an incomplete list. Report the count badged.
+3. **If the lookup is refused, hits a bot check, or stays incomplete, stop the lookup and don't work around it.** Run `python3 jr_badge.py payload.json --missing` and publish anyway: the page ships without badges and its footer says the scores were not collected. Say so in the report.
+
+Badge whatever WineBid's filter returns, even where the list page shows no score. Never write the scores themselves into the payload or the page: the dashboard is public and the scores come from a subscription site.
+
 ## Step 7 — Dashboard export
 
 1. Write `payload.json` conforming to schema 4.
@@ -314,6 +326,7 @@ A missed star is a minor annoyance; a false one undermines the whole feature —
 Field notes:
 - `wine_type` — required on every deal **and** every unvalued lot. Unaccented (`Rose`, never `Rosé`) so it survives a URL hash and CSV round-trip; the dashboard renders the accent. Exactly one value, no blanks, no "Unknown".
 - `personal_pick` / `pick_reason` — required on every deal and unvalued lot (Step 6). `pick_reason` is `""` when `personal_pick` is `false`, and a specific, non-empty explanation when `true` — never a generic "you might like this."
+- `jr16` (bool per lot) / `jr_checked` (bool, top level) — written by `jr_badge.py` (Step 6b). Additive to schema 4: without them the page builds with a warning and a footer note. When `jr_checked` is `true`, every lot must carry `jr16`.
 - `pct_below` — decimal, measured on `buyer_price`. Schema 1 measured it on the reserve and schema 2 had no `wine_type`, which is why both are rejected outright rather than reinterpreted.
 - `region_path` — `[country, region, subregion]`. Country and region mirror the export; subregion comes from the lot's item page (see Input format). Only trim whitespace and normalize diacritic and hyphen variants (Rhone → Rhône, Gevrey Chambertin → Gevrey-Chambertin). Impose no other canonical hierarchy. `region_raw` holds the full page path.
 - `country_code` — ISO 3166-1 alpha-2 from `region_path[0]`.
