@@ -103,12 +103,22 @@ function bottleShape(r){
   if(/^Alsace/.test(g) || (r.country_code==='AT' && r.wine_type==='White')) return 'alz';
   return 'bdx';
 }
+/* Sparkling and white are both pale yellow, so sparkling also gets bubbles:
+   [x, y, radius] from the bottom up, drawn only where there is wine. */
+var FIZZ = [[4.8,43.5,1.25],[10.8,42.8,1.4],[7.7,40.6,1.15],[3.9,39.5,1.1],[12.1,39.4,1.1],
+  [8.9,36.9,1.2],[5,35.6,1.2],[12,34.6,1.1],[8.2,32.6,1.1],[4.3,31.2,1.1],[11.4,29.6,1.1],
+  [7.2,27.8,1],[9.6,24.4,1],[6.6,20.8,.9],[9,17,.8]];
+function fizz(top){
+  return FIZZ.filter(function(b){ return b[1]-b[2] > top+.4; }).map(function(b){
+    return '<circle class="fizz" cx="'+b[0]+'" cy="'+b[1]+'" r="'+b[2]+'"/>'; }).join('');
+}
 function bottle(r){
   var t = r.wine_type, b = bottleShape(r), n = esc(wtLabel(t));
   var h = r.pct_below==null ? 46 : Math.max(1.5, Math.min(1,r.pct_below)*35);
   return '<span class="wt bottle wt-'+esc(t)+'" title="'+n+'" role="img" aria-label="'+n+'">'+
     '<svg viewBox="0 0 16 48" aria-hidden="true"><use class="glass" href="#b-'+b+'"/>'+
     '<rect class="juice" clip-path="url(#c-'+b+')" x="0" y="'+(46.5-h).toFixed(1)+'" width="16" height="'+h.toFixed(1)+'"/>'+
+    (t==='Sparkling'?fizz(46.5-h):'')+
     (b==='chp'?'<path class="foil" d="M5.5 1.5h5v3h-.5v6H6v-6h-.5z"/>':'')+
     '<use class="line" href="#b-'+b+'"/></svg></span>';
 }

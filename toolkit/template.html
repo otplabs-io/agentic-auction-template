@@ -193,7 +193,14 @@ a{color:var(--glass)}
 .bottle .juice{fill:var(--wine)}
 .bottle .line{fill:none;stroke:#3C4F45;stroke-width:1.1}
 .bottle .foil{fill:#3C4F45}
+.bottle .fizz{fill:#fff;stroke:#6B4E0C;stroke-width:.55}
 .mini{width:13px;height:13px;border-radius:50%;background:var(--wine);box-shadow:inset 0 0 0 1px rgba(27,33,29,.35);flex:none}
+/* the same bubbles, for the dot beside "Sparkling" in the filters */
+.mini.wt-Sparkling{background:
+  radial-gradient(circle at 4.5px 8.5px,#fff 1.1px,#6B4E0C 1.3px 1.7px,transparent 1.9px),
+  radial-gradient(circle at 8.7px 6.7px,#fff .9px,#6B4E0C 1.1px 1.5px,transparent 1.7px),
+  radial-gradient(circle at 5.5px 4px,#fff .7px,#6B4E0C .9px 1.3px,transparent 1.5px),
+  var(--wine)}
 @media (forced-colors:active){.bottle,.mini{forced-color-adjust:none}}
 
 /* ---------- the list ---------- */

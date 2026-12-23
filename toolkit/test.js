@@ -98,6 +98,16 @@ ok('Rose renders accented but is stored unaccented', (() => {
 ok('the six colours are defined in CSS',
    TYPES.every(t => new RegExp('\\.wt-' + t + '\\{--wine:').test(html)));
 ok('every bottle has an outline, so pale wines stay visible', rows().every(tr => tr.querySelector('.bottle .line') !== null));
+ok('only sparkling bottles have bubbles, all of them below the wine level', (() => {
+  const n = {yes: 0, no: 0};
+  const good = rows().every(tr => {
+    const f = [...tr.querySelectorAll('.bottle .fizz')], top = Number(tr.querySelector('.juice').getAttribute('y'));
+    if (rowDeal(tr).wine_type !== 'Sparkling') { n.no++; return f.length === 0; }
+    n.yes++;
+    return f.length >= 3 && f.every(c => c.getAttribute('cy') - c.getAttribute('r') > top);
+  });
+  return good && n.yes > 0 && n.no > 0;
+})());
 ok('bottle level rises with the discount', (() => {
   const lv = rows().map(tr => [rowDeal(tr).pct_below, Number(tr.querySelector('.juice').getAttribute('height'))])
     .sort((a, b) => a[0] - b[0]);
