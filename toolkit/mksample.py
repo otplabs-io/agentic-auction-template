@@ -73,10 +73,10 @@ W = [
 FORMATS = ["750ml"]*17 + ["1.5L","375ml","3.0L"]
 COND = [""]*13 + ["Scuffed label","Bin-soiled label","Nicked capsule","Torn label, wine unaffected","Faded label"]
 PICK_REASONS = [
-    "You've rated this producer 3x averaging 93/100",
-    "You own 4 bottles of this producer in your cellar",
-    "Your Barolo wines have averaged 94/100 across 6 tastings",
-    "This producer averages 92.5/100 and you already collect it",
+    "You gave the 2016 a 94; this one is another vintage.",
+    "You own 4 bottles of the 2015 in your cellar. You haven't rated it yet.",
+    "You average 94 across 6 Barolo ratings, against 92 overall.",
+    "You gave the 2012 a 95 and the 2008 a 98; this one is another vintage.",
 ]
 SRC = [("ws_vintage","Wine-Searcher average retail, vintage-specific"),
        ("ws_vintage","Wine-Searcher average retail, vintage-specific"),
@@ -142,6 +142,8 @@ for i,(n,cc,rg,sr,v,wt) in enumerate(UV):
       "condition": random.choice(["","Scuffed label","Bin-soiled label"])})
 
 for r in deals + unval:
+    r["pick_level"] = ("loved" if r["pick_reason"].startswith("You gave") else "similar") if r["personal_pick"] else ""
+    r["pick_rank"] = {"loved": 190, "similar": 60, "": 0}[r["pick_level"]]
     r["jr16"] = r["id"] % 3 == 0
     if r["jr16"]:
         r["jr_score"] = ["16", "16.5", "17", "17+", "17.5", "18", "18.5+", ""][r["id"] // 3 % 8]

@@ -117,6 +117,16 @@ ok('star carries its reason as a tooltip', (() => {
   const tr = rows().find(t => Number(t.querySelector('.wine a').href.split('/').pop()) === d.id);
   return pickCell(tr).title === d.pick_reason;
 })());
+ok('solid star for loved wines, outlined for similar ones', (() => {
+  const by = new Map(payload.deals.map(d => [d.id, d]));
+  const seen = new Set();
+  return rows().every(tr => {
+    const d = by.get(Number(tr.querySelector('.wine a').href.split('/').pop()));
+    if (!d.personal_pick) return true;
+    seen.add(d.pick_level);
+    return pickCell(tr).querySelector('.star').classList.contains(d.pick_level);
+  }) && seen.size === 2;
+})());
 ok('"Personal picks only" checkbox present', $('#railBody #fPicks') !== null);
 $('#railBody #fPicks').checked = true;
 $('#railBody #fPicks').dispatchEvent(new window.Event('change', { bubbles: true }));
@@ -192,6 +202,13 @@ ok('second tap restores every lot', rows().length === payload.deals.length);
   btn.click();
   ok('details close again', tr.querySelector('.sheet') === null && btn.getAttribute('aria-expanded') === 'false');
 })();
+sortBy('pick:-1');
+ok('"My picks first" puts loved wines ahead of similar ones', (() => {
+  const rank = { loved: 2, similar: 1, '': 0 };
+  const lv = rows().map(tr => rank[payload.deals.find(d => d.id === Number(tr.querySelector('.wine a').href.split('/').pop())).pick_level]);
+  return lv[0] === 2 && lv.every((v, i) => i === 0 || lv[i-1] >= v);
+})());
+sortBy('pct_below:-1');
 ok('columns that moved into cells are still sortable', ['vintage','region','pick','reserve'].every(k =>
    $$('#mobileSort option').some(o => o.value.startsWith(k + ':'))));
 

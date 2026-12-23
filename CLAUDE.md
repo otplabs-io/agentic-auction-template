@@ -244,14 +244,18 @@ Stars (`personal_pick: true` + a `pick_reason` string) every deal and unvalued l
 
 **Refreshing these:** when the user provides a newer export of either, overwrite the matching file in `preferences/` (convert to UTF-8 first — CellarTracker exports as cp1252/Windows-1252, and reading it as UTF-8 or Latin-1 silently mangles accented producer names). There's no auto-detection of a newer file in `inbox/`/`~/Downloads` for these the way there is for the weekly xlsx — the user hands them over when they want a refresh.
 
-Three independent signals, any one of which stars a lot (see `personal_pick.py` docstring for the exact thresholds):
-1. **Producer + cuvee match** — you've rated *this specific bottling* highly, already own multiple bottles of it, or own it and it's well-reviewed generally. **Producer name alone is not enough** — matching on producer only starred a $25, poorly-rated Bibi Graetz bottling off a 93-point rating for Bibi Graetz's unrelated flagship "Testamatta," caught by the user 2026-09-24; 7 of that run's 12 producer-based stars turned out to be the same mistake (a Riserva, a different vineyard, a different color, a different village, all standing in for what the user actually rated). `match_producer` now requires the specific cuvee — the wine's name minus the producer — to actually be the same wine, not just from the same house. See `known-limits.md` for exactly how that's checked and the traps in checking it.
-2. **Region match** — you've repeatedly rated wines from the same appellation highly. Deliberately narrow: matching only broad region ("France > Burgundy") starred nearly the entire catalog on a first pass, since this user's tastes already skew toward exactly the countries/regions this auction screens to — see `known-limits.md`.
-3. **Varietal match** — the varietal name literally appears in the wine's name, and you've repeatedly rated that varietal highly.
+**Two levels (`pick_level`), rewritten 2026-12-23** after testing the old rules against the user's 223 ratings. The thresholds and their reasons are in the `personal_pick.py` docstring.
+- **`loved`, solid star:** the user rated this exact wine (any vintage), averaging at or above the bar. The bar is their own overall average, rounded up. A fixed 90 was meaningless: 88% of their ratings clear it.
+- **`similar`, outlined star:** they own the wine but haven't rated it (2+ bottles, or a 93+ CellarTracker score), or they rate its village, or its grape in the same country and style, clearly above their own average (3+ ratings of 2+ wines).
+- A wine they rated below the bar gets no star at all.
+
+`pick_reason` always names the vintage they know ("You gave the 2016 a 93; this is the 2000."), and `pick_rank` puts loved wines first, then nearer vintages.
+
+**Same wine means same bottling, never just same producer.** Producer-only matching starred a $25 Bibi Graetz off a 93 for the flagship "Testamatta" (caught by the user 2026-09-24). `toolkit/test_personal_pick.py` holds that case and the others that have gone wrong; run it after any change to the matching, and add a case for each new mistake.
 
 This is a separate signal from Step 5's `flag` — `flag` is "objectively notable," `personal_pick` is "matches your taste specifically." A lot can carry either, both, or neither. Don't fold one into the other.
 
-A missed star is a minor annoyance; a false one undermines the whole feature — when in doubt, don't star it. Matching on producer identity alone is not matching on wine identity, the same discipline Step 3 already applies to pricing (never let a Riserva's price or rating stand in for the base bottling). Report the count starred (e.g. "9 of 327 lots starred") alongside the usual three numbers.
+A missed star is a minor annoyance; a false one undermines the whole feature — when in doubt, don't star it. Matching on producer identity alone is not matching on wine identity, the same discipline Step 3 already applies to pricing (never let a Riserva's price or rating stand in for the base bottling). Report both counts (e.g. "13 loved, 9 similar, of 219 lots") alongside the usual three numbers.
 
 ## Step 6b — Jancis Robinson scores (added 2026-12-23)
 
@@ -307,7 +311,8 @@ Some lots match WineBid's filter with no JR score printed anywhere, even on thei
       "tag": "Good",
       "flag": "Benchmark producer",
       "personal_pick": true,
-      "pick_reason": "You've rated Domaine X 3x averaging 93/100",
+      "pick_reason": "You gave the 2016 a 94; this is the 2012.",
+      "pick_level": "loved", "pick_rank": 196,
       "condition": "",
       "source": "Wine-Searcher average retail, vintage-specific",
       "source_type": "ws_vintage"
@@ -319,7 +324,7 @@ Some lots match WineBid's filter with no JR score printed anywhere, even on thei
       "format": "750ml", "region_raw": "France, Loire, Chinon",
       "region_path": ["France", "Loire", "Chinon"], "country_code": "FR",
       "wine_type": "Red", "reserve": 55.0, "condition": "Scuffed label",
-      "personal_pick": false, "pick_reason": ""
+      "personal_pick": false, "pick_reason": "", "pick_level": "", "pick_rank": 0
     }
   ]
 }
@@ -327,6 +332,7 @@ Some lots match WineBid's filter with no JR score printed anywhere, even on thei
 
 Field notes:
 - `wine_type` — required on every deal **and** every unvalued lot. Unaccented (`Rose`, never `Rosé`) so it survives a URL hash and CSV round-trip; the dashboard renders the accent. Exactly one value, no blanks, no "Unknown".
+- `pick_level` (`"loved"`, `"similar"` or `""`) / `pick_rank` (sort order) — written by `personal_pick.py`. The builder rejects a starred lot without a level.
 - `personal_pick` / `pick_reason` — required on every deal and unvalued lot (Step 6). `pick_reason` is `""` when `personal_pick` is `false`, and a specific, non-empty explanation when `true` — never a generic "you might like this."
 - `jr16` (bool per lot) / `jr_score` (string on `jr16` lots, e.g. `"17.5+"`, or `""` when WineBid shows none) / `jr_checked` (bool, top level) — written by `jr_badge.py` (Step 6b). Additive to schema 4: without them the page builds with a warning and a footer note. When `jr_checked` is `true`, every lot must carry `jr16`.
 - `pct_below` — decimal, measured on `buyer_price`. Schema 1 measured it on the reserve and schema 2 had no `wine_type`, which is why both are rejected outright rather than reinterpreted.

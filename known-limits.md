@@ -176,6 +176,17 @@ Checking the rest of that run's producer-based stars (not just the one the user 
 
 Lesson for any future personalization heuristic here: **matching on producer identity alone is not matching on wine identity.** A producer match is only as trustworthy as the check that it's actually the same bottling -- the way `CLAUDE.md`'s pricing "extraction discipline" already treats a Riserva-for-base or second-label-for-grand-vin substitution as a rejection, not a cheerful approximation.
 
+## Personal picks rewrite (2026-12-23): what checking against the ratings showed
+
+The two sections above describe the older code. Their lessons still hold, but `match_producer`, `match_region` and `region_words_of` are gone; see `same_wine` and `score`.
+
+- **Fixed thresholds said nothing.** The user averages 92.2, and 88% of ratings are 90+. "Riesling averages 92" was just average, and those three ratings were Austrian while the starred lots were Alsace. The bar is now relative to the user's own average, and grapes stay within one country and style.
+- **The region rule had almost never fired.** CellarTracker puts the village at level 4 (`France, Rhône, Northern Rhône, Côte-Rôtie`) and WineBid at level 3, so the triples didn't line up. Any level from the third down is now compared by name.
+- **"1er Cru" inside a CellarTracker place name** made a village Beaune match a Beaune 1er Cru, because words from a wine's own place are forgiven. In Burgundy those words are a tier, so they are never forgiven there; in Bordeaux (Saint-Émilion Grand Cru) they are a place.
+- **Owner names:** WineBid writes `Duhart-Milon-Rothschild`, CellarTracker `Duhart-Milon`. `rothschild` is ignored.
+- **Champagne is excluded from the area rule** (`BROAD_AREAS`): the whole region is one appellation, so it would star every Champagne in the auction.
+- **Near-miss check:** list unstarred lots that share a producer's first word with the history and read them. On this run every one was a different wine or one rated below the bar.
+
 ## CellarTracker CSV exports are cp1252, not UTF-8
 
 Both `My Cellar` and `My Tasting Notes` exports came in as Windows-1252 (`chardet` reports ISO-8859-1 with low confidence, but cp1252 is what CellarTracker's Windows-side export actually uses, and it round-trips the accented producer names correctly -- e.g. "Bodegas y Viñedos Alión", "Domaine Jean-Marc / Thomas Bouley Bourgogne-Aligoté"). Reading them as UTF-8 raises a decode error; reading as plain Latin-1 works for the common accented Latin characters in this data but is the wrong encoding in general (would mangle curly quotes/em-dashes if the free-text tasting notes ever contain them). `preferences/cellar.csv` and `preferences/tasting_notes.csv` are stored as UTF-8 in the repo -- when refreshing either from a new CellarTracker export, decode the incoming file as cp1252 and re-save as UTF-8 rather than copying it verbatim.

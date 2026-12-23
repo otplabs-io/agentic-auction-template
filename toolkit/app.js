@@ -94,20 +94,26 @@ function placeLine(r){
 function wineCell(r){
   return '<span class="name"><span class="yr">'+(r.vintage==null?'NV':r.vintage)+'</span> '+
     '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'+
-    (r.personal_pick?' '+pickBadge(r):'')+'</span>'+
+    (r.personal_pick?'\u00a0'+pickBadge(r):'')+'</span>'+
     '<span class="place">'+placeLine(r)+'</span>'+
     (r.flag?'<span class="standout">'+esc(r.flag)+'</span>':'');
 }
 
 /* ---------- personal pick ---------- */
 /* Starred from the user's own cellar contents and tasting history -- see
-   personal_pick.py. Distinct from `flag` (Step 5's general benchmark/rarity
+   personal_pick.py. Solid star: a wine they rated above their own average.
+   Outlined: one they own but haven't rated, or a place or grape they rate highly. Distinct from `flag` (Step 5's general benchmark/rarity
    judgment): this is specifically "matches your taste," not "objectively
    notable," and the two are independent -- a lot can carry either, both, or
    neither. */
+function starSvg(level){
+  return '<svg class="star '+(level==='similar'?'similar':'loved')+'" viewBox="0 0 20 20" aria-hidden="true">'+
+    '<path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg>';
+}
 function pickBadge(r){
   var reason = esc(r.pick_reason||'Matches your taste profile');
-  return '<span class="pick" title="'+reason+'" role="img" aria-label="Personal pick: '+reason+'">★</span>';
+  return '<span class="pick" title="'+reason+'" role="img" aria-label="'+
+    (r.pick_level==='similar'?'Similar to wines you love: ':'A wine you love: ')+reason+'">'+starSvg(r.pick_level)+'</span>';
 }
 
 /* ---------- critic score ---------- */
@@ -152,7 +158,7 @@ var MORE_COL = {k:'more', label:'', type:'text', cls:'morecell', csv:false, sort
   render:function(r){ return '<button class="more" aria-expanded="false" aria-label="Details for '+esc(r.wine)+'"></button>'; }};
 var COLS_DEALS = [
   {k:'pick', label:'', hint:'personal pick', type:'rank', cls:'pickcell',
-   get:function(r){return r.personal_pick?1:0;},
+   get:function(r){return r.personal_pick?(r.pick_rank||1):0;},
    render:function(r){ return pickBadge(r); }},
   {k:'country', label:'', hint:'country', type:'text', get:function(r){return r._country;},
    render:function(r){ return flagCell(r.country_code); }},
@@ -197,7 +203,7 @@ var COLS_DEALS = [
 
 var COLS_UNVAL = [
   {k:'pick', label:'', hint:'personal pick', type:'rank', cls:'pickcell',
-   get:function(r){return r.personal_pick?1:0;},
+   get:function(r){return r.personal_pick?(r.pick_rank||1):0;},
    render:function(r){ return pickBadge(r); }},
   {k:'country', label:'', hint:'country', type:'text', get:function(r){return r._country;},
    render:function(r){ return flagCell(r.country_code); }},
@@ -613,8 +619,8 @@ function buildQuick(){
     btn('critic|jr16', state.sel.critic.length>0, '', 'JR ≥16',
         rows.filter(function(r){ return r.jr16 && matches(r,'critic'); }).length, 'Jancis Robinson scored it 16 or higher out of 20');
   if(rows.some(function(r){return r.personal_pick;}))
-    btn('picks', state.picks, '<span class="pick">★</span>', 'My picks',
-        rows.filter(function(r){ return r.personal_pick && matches(r,null); }).length, 'Matches your cellar and tasting notes');
+    btn('picks', state.picks, '<span class="pick">'+starSvg('loved')+'</span>', 'My picks',
+        rows.filter(function(r){ return r.personal_pick && matches(r,null); }).length, 'Solid star: a wine you rated above your average. Outlined star: one you own, or a place or grape you rate highly.');
   document.getElementById('quick').innerHTML = out.join('');
 }
 
@@ -649,7 +655,7 @@ function csv(){
   function cell(r,c){
     if(c.k==='country') return r._country;
     if(c.k==='wine_type') return wtLabel(r.wine_type);
-    if(c.k==='pick') return r.personal_pick ? (r.pick_reason||'Yes') : '';
+    if(c.k==='pick') return r.personal_pick ? (r.pick_level==='similar'?'Similar: ':'Loved: ')+r.pick_reason : '';
     if(c.k==='jr') return r.jr16 ? jrText(r) : '';
     if(c.k==='pct_below') return r.pct_below==null?'':(Math.round(r.pct_below*1000)/10)+'%';
     if(c.k==='reserve') return r.reserve==null?'':r.reserve;

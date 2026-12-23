@@ -20,6 +20,7 @@ self-contained file. Override with `-o path.html`.
 | `sample_payload.json` | Synthetic data for layout work — invented prices, `"sample": true` |
 | `mksample.py` | Regenerates the synthetic payload |
 | `price_cache.py` | Dedupe + the persistent price cache (`../price_cache.csv`, one directory up — the repo root) |
+| `test_personal_pick.py` | Wine-matching and star-level cases for `../personal_pick.py` |
 | `test_price_cache.py` | 48 assertions covering key normalisation, TTL, dedupe |
 
 ## Schema 3 — wine type

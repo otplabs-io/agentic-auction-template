@@ -103,6 +103,9 @@ def validate(p):
             errs.append(f"{where}: personal_pick must be true/false, got {r.get('personal_pick')!r}")
         if r.get('personal_pick') and not str(r.get('pick_reason', '')).strip():
             errs.append(f"{where}: personal_pick is true but pick_reason is blank")
+        if r.get('personal_pick') and r.get('pick_level') not in ('loved', 'similar'):
+            errs.append(f"{where}: personal_pick is true but pick_level is {r.get('pick_level')!r} "
+                        f"-- rerun personal_pick.py")
 
     for i, r in enumerate(p.get('unvalued', [])):
         where = f"unvalued[{i}] (id={r.get('id')})"
@@ -116,6 +119,9 @@ def validate(p):
             errs.append(f"{where}: personal_pick must be true/false, got {r.get('personal_pick')!r}")
         if r.get('personal_pick') and not str(r.get('pick_reason', '')).strip():
             errs.append(f"{where}: personal_pick is true but pick_reason is blank")
+        if r.get('personal_pick') and r.get('pick_level') not in ('loved', 'similar'):
+            errs.append(f"{where}: personal_pick is true but pick_level is {r.get('pick_level')!r} "
+                        f"-- rerun personal_pick.py")
 
     if p.get('jr_checked') is True:
         for r in p.get('deals', []) + p.get('unvalued', []):
