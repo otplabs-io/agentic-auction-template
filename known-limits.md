@@ -318,3 +318,9 @@ The user noticed the dashboard's Subregion column was empty or wrong, e.g. Domai
 - **test.js:** "region list cascades to France only" fails when a deal's region_path is just `["France"]` (export and lot page both stop at country, e.g. Bretaudeau Ornaté Vin de France). Data shape, same class as the undefined-subregion failure.
 - **Personal picks:** the Rioja area rule starred a Rioja **Blanco** (Remelluri) off ratings that are probably mostly red. Worth checking whether the area rule should be style-aware.
 - **Searches:** 4 agents x 47 + 2 x 16-17 + 2 review searches = ~223 WebSearch calls, cap unset, no cap error.
+
+### 2027-01-03 follow-up: WineBid Première lots carry a 25% premium
+
+- The user pointed out that Première lots charge 25%, not 17%. The export has no column, header or styling that marks them (checked: same 8 columns, one "Auction Ending January 03, 2027" header, only alternating row fills). The sale's collection page (`/collection/winebid-premi-re-the-final-f-te`, linked from the site banner) lists all 285 lots behind a "Load More Wines" button, and every card reads "with 25% premium". `sale_collect.js` reads it in about 30 s; no block.
+- 58 of the 93 published deals were Première lots. At 25%, 10 fell below 25% (e.g. Chave Saint-Joseph 2022, Occhipinti SP68, Perrier-Jouët Grand Brut) and 6 went from Great to Good. Republished with 83 deals, 48 of them Première. The Première item IDs (11000382-11000666) are interleaved with weekly lots, so an ID range is not a usable test.
+- Only deals need the check: a higher fee can only shrink a discount.

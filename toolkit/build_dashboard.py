@@ -47,6 +47,24 @@ SRC_TYPES = {'ws_vintage','ws_adjacent','ws_allvintage','ws_single_retailer','au
 WINE_TYPES = {'Red','White','Rose','Sparkling','Dessert','Orange'}
 
 
+def sale_errors(r, rate):
+    """A lot from a special sale (e.g. WineBid Première, added 2027-01-03) carries
+    its own premium_rate, an auction name and an ends date (YYYY-MM-DD); its
+    buyer_price is checked against its own rate. Weekly lots carry none of them."""
+    e = []
+    lr = r.get('premium_rate')
+    if lr is not None and not (isinstance(lr, (int, float)) and 0 <= lr < 1):
+        e.append(f"premium_rate must be a fraction such as 0.25, got {lr!r}")
+    if lr is not None and lr != rate and not str(r.get('auction', '')).strip():
+        e.append(f"has its own premium_rate {lr} but no auction name -- say which sale charges it")
+    if r.get('auction') is not None and not str(r.get('auction')).strip():
+        e.append("auction is blank -- leave it out for weekly lots")
+    ends = r.get('ends')
+    if ends is not None and not re.match(r'^\d{4}-\d\d-\d\d', str(ends)):
+        e.append(f"ends must be a YYYY-MM-DD date, got {ends!r}")
+    return e
+
+
 def validate(p):
     errs, warns = [], []
     if p.get('schema') != 4:
@@ -75,15 +93,18 @@ def validate(p):
         rp = r.get('region_path')
         if not isinstance(rp, list) or not rp:
             errs.append(f"{where}: region_path must be a non-empty list")
+        errs.extend(f"{where}: {e}" for e in sale_errors(r, rate))
+        lot_rate = r.get('premium_rate', rate)
+        if not isinstance(lot_rate, (int, float)): lot_rate = rate
         res, buy = r.get('reserve'), r.get('buyer_price')
         mkt, pb = r.get('market'), r.get('pct_below')
         if isinstance(res, (int, float)) and res > 150:
             errs.append(f"{where}: reserve {res} exceeds the $150 cap")
         if all(isinstance(x, (int, float)) for x in (res, buy)):
-            expect = res * (1 + rate)
+            expect = res * (1 + lot_rate)
             if abs(expect - buy) > 0.01:
                 errs.append(f"{where}: buyer_price {buy} != reserve {res} "
-                            f"+ {rate:.0%} premium ({expect:.2f})")
+                            f"+ {lot_rate:.0%} premium ({expect:.2f})")
         if all(isinstance(x, (int, float)) for x in (buy, mkt, pb)) and mkt:
             calc = (mkt - buy) / mkt
             if abs(calc - pb) > 0.005:
@@ -109,6 +130,7 @@ def validate(p):
 
     for i, r in enumerate(p.get('unvalued', [])):
         where = f"unvalued[{i}] (id={r.get('id')})"
+        errs.extend(f"{where}: {e}" for e in sale_errors(r, rate))
         for k in UNVAL_REQ:
             if k not in r:
                 errs.append(f"{where}: missing {k}")

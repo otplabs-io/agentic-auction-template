@@ -28,6 +28,7 @@ Sourced, accurate numbers matter more than covering volume. Never fabricate a pr
 ├── jr_collect.js              # Step 6b -- browser script: Jancis Robinson 16+ list from WineBid
 ├── jr_pages.js                # Step 6b -- browser script: scores the list page leaves out
 ├── jr_badge.py                # Step 6b -- adds those scores to payload.json
+├── sale_collect.js            # Step 6c -- browser script: lots of a special sale (e.g. Première) and its fee
 ├── docs/                       # Vercel project root (index.html, robots.txt, vercel.json);
 │                               #   every push to main auto-deploys it to production
 ├── toolkit/                   # dashboard renderer + tests — an ordinary subdirectory of THIS repo
@@ -273,6 +274,19 @@ Shows Jancis Robinson's score on every lot she scored 16 or higher (out of 20), 
 
 Some lots match WineBid's filter with no JR score printed anywhere, even on their own page. They stay in as "JR ≥16"; never fill in a guessed score. The user asked for the actual scores on the page (2026-12-23), which replaced the first version's yes/no badge.
 
+## Step 6c — Special sales inside the weekly export (added 2027-01-03)
+
+The weekly export can include lots from a special sale such as **WineBid Première**. The export doesn't mark them: they sit on the same sheet under the same "Auction Ending <Sunday>" header. But they **close earlier** (Première: Wednesday 5pm PT) and charge a **higher buyer's premium** (Première: **25%**, not 17%). Using 17% overstates every one of their discounts. On 2027-01-03, 58 of 93 deals were Première lots; at 25%, 10 fell below the cutoff and 6 more dropped a tier.
+
+1. On the WineBid home page in the signed-in Chrome tab, look for a sale banner other than the weekly one (e.g. "WineBid Première: The Final Fête ends in 2 days (Wednesday, 5pm Pacific)"). If there isn't one, skip this step.
+2. Open the banner's `/collection/...` link and run `sale_collect.js` there. It presses the page's own "Load More Wines" button until every lot is listed. Poll `[sale && sale.ids.length, sale && sale.total, sale && sale.premium_rate, sale && sale.ends]`; it downloads `sale.json`. Move it to `output/<auction_date>/sale.json`. Check that the ID count equals the total, that `premium_rate` is set, and that `ends` is a date.
+3. When building the payload, give each lot whose ID is in the list its own `premium_rate` (from the file), `auction` (e.g. `"WineBid Première"`) and `ends` (`YYYY-MM-DD`). Compute its `buyer_price`, `pct_below` and tag with that rate. Weekly lots carry none of these fields and use the top-level `premium_rate`. A higher fee can only shrink a discount, so only lots that are deals at 17% need the check.
+4. In the report, say how many deals are in the special sale, when it closes, and what the higher fee removed or retagged.
+
+If the collection page is refused, shows a bot check, or the count doesn't match, stop there and don't work around it. Publish without the split, and say in the report that special-sale lots may be priced at 17% and may close early.
+
+The dashboard shows a "<sale> · closes <day>" badge on those lots, a quick filter for the sale, the sale's fee in the lot details and the footer, and Auction / Closes / Premium columns in the CSV.
+
 ## Step 7 — Dashboard export
 
 1. Write `payload.json` conforming to schema 4.
@@ -339,6 +353,7 @@ Field notes:
 - `wine_type` — required on every deal **and** every unvalued lot. Unaccented (`Rose`, never `Rosé`) so it survives a URL hash and CSV round-trip; the dashboard renders the accent. Exactly one value, no blanks, no "Unknown".
 - `pick_level` (`"loved"`, `"similar"` or `""`) / `pick_rank` (sort order) — written by `personal_pick.py`. The builder rejects a starred lot without a level.
 - `personal_pick` / `pick_reason` — required on every deal and unvalued lot (Step 6). `pick_reason` is `""` when `personal_pick` is `false`, and a specific, non-empty explanation when `true` — never a generic "you might like this."
+- `premium_rate` / `auction` / `ends` on a lot (Step 6c) — present only on special-sale lots: that lot's own buyer's premium, the sale's name and its closing date (`YYYY-MM-DD`). The builder checks `buyer_price` against the lot's own rate and rejects a lot with its own rate but no `auction`. Additive to schema 4.
 - `jr16` (bool per lot) / `jr_score` (string on `jr16` lots, e.g. `"17.5+"`, or `""` when WineBid shows none) / `jr_checked` (bool, top level) — written by `jr_badge.py` (Step 6b). Additive to schema 4: without them the page builds with a warning and a footer note. When `jr_checked` is `true`, every lot must carry `jr16`.
 - `pct_below` — decimal, measured on `buyer_price`. Schema 1 measured it on the reserve and schema 2 had no `wine_type`, which is why both are rejected outright rather than reinterpreted.
 - `region_path` — `[country, region, subregion]`. Country and region mirror the export; subregion comes from the lot's item page (see Input format). Only trim whitespace and normalize diacritic and hyphen variants (Rhone → Rhône, Gevrey Chambertin → Gevrey-Chambertin). Impose no other canonical hierarchy. `region_raw` holds the full page path.

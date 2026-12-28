@@ -400,8 +400,9 @@ function search(text) {
   console.log('\n— buyer premium —');
   const rate = payload.premium_rate;
   ok('premium_rate present', typeof rate === 'number' && rate > 0, String(rate));
-  ok('buyer_price = reserve x (1+rate)',
-     payload.deals.every(d => Math.abs(d.buyer_price - d.reserve * (1 + rate)) < 0.011));
+  const lotRate = d => d.premium_rate != null ? d.premium_rate : rate;
+  ok('buyer_price = reserve x (1+rate), using the lot\'s own rate when it has one',
+     payload.deals.every(d => Math.abs(d.buyer_price - d.reserve * (1 + lotRate(d))) < 0.011));
   ok('pct_below measured on buyer price, not reserve',
      payload.deals.every(d => Math.abs(d.pct_below - (d.market - d.buyer_price) / d.market) < 0.005));
   ok('no deal would qualify only on reserve terms',
@@ -412,10 +413,28 @@ function search(text) {
   const shownRes = money(r0.querySelector('.bid'));
   const shownBuy = money(r0.querySelector('.pay'));
   ok('buyer price rendered above reserve in the row',
-     shownBuy > shownRes && Math.abs(shownBuy - shownRes*(1+rate)) <= 1.5,
+     shownBuy > shownRes && Math.abs(shownBuy - shownRes*(1+lotRate(payload.deals.find(d => String(d.id) === r0.dataset.id)))) <= 1.5,
      shownRes + ' -> ' + shownBuy);
   ok('footer states the basis', /You pay = opening bid \+ 17% premium/.test($('#footNote').textContent),
      $('#footNote').textContent);
+
+  const saleLots = payload.deals.filter(d => d.auction);
+  if (saleLots.length) {
+    console.log('\n— special sale (own premium, early close) —');
+    ok('every sale lot names its premium and close',
+       saleLots.every(d => typeof d.premium_rate === 'number' && /^\d{4}-\d\d-\d\d/.test(d.ends || '')));
+    ok('footer names the sale premium', /% on .* lots/.test($('#footNote').textContent), $('#footNote').textContent);
+    const sb = $$('#quick button[data-quick^="sale|"]');
+    ok('sale quick filter offered', sb.length === new Set(saleLots.map(d => d.auction)).size, String(sb.length));
+    sb[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    const want = payload.deals.filter(d => d.auction === saleLots[0].auction).length;
+    ok('sale quick filter keeps only that sale', rows().length === want && rows().every(tr => tr.querySelector('.wine .sale')),
+       rows().length + ' vs ' + want);
+    $$('#quick button[data-quick^="sale|"]')[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    ok('sale filter clears', rows().length === payload.deals.length, String(rows().length));
+    ok('weekly lots carry no sale badge',
+       rows().filter(tr => !payload.deals.find(d => String(d.id) === tr.dataset.id).auction).every(tr => !tr.querySelector('.wine .sale')));
+  }
 
   console.log('\n— range filter —');
   const pctLo = $('#railBody input[data-range="pct"][data-side="lo"]');

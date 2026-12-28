@@ -131,10 +131,32 @@ function placeLine(r){
   var a = [lvl(r,2), lvl(r,1)!==lvl(r,2)?lvl(r,1):'', formatLabel(r.format)].filter(Boolean);
   return flagCell(r.country_code)+esc(a.join(', '));
 }
+/* ---------- sale (weekly auction vs a special sale such as WineBid Première) ----------
+   A lot may carry its own premium_rate, auction and ends (added 2027-01-03):
+   a special sale closes earlier and charges a higher buyer's premium. Lots
+   without them belong to the weekly auction at the payload's premium_rate. */
+var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dayLabel(iso){
+  var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso||''); if(!m) return '';
+  var d = new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  return WD[d.getUTCDay()]+' '+MO[d.getUTCMonth()]+' '+d.getUTCDate();
+}
+function rateOf(r){ return r.premium_rate!=null ? r.premium_rate : (P.premium_rate||0); }
+function saleOf(r){ return r.auction || 'Weekly auction'; }
+function saleNote(r){
+  if(!r.auction) return '';
+  return r.auction+(r.ends?', closes '+dayLabel(r.ends):'')+', '+Math.round(rateOf(r)*100)+'% premium';
+}
+function saleBadge(r){
+  if(!r.auction) return '';
+  var short = r.auction.replace(/^WineBid\s+/,'');
+  return '<span class="sale" title="'+esc(saleNote(r))+'">'+esc(short)+(r.ends?' · closes '+esc(dayLabel(r.ends).split(' ')[0]):'')+'</span>';
+}
 function wineCell(r){
   return '<span class="name"><span class="yr">'+(r.vintage==null?'NV':r.vintage)+'</span> '+
     '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'+
     (r.personal_pick?'\u00a0'+pickBadge(r):'')+'</span>'+
+    saleBadge(r)+
     '<span class="place">'+placeLine(r)+
       ' <a class="ct" href="'+esc(ctLink(r))+'" target="_blank" rel="noopener noreferrer" aria-label="Find '+esc(r.wine)+' on CellarTracker">CellarTracker</a></span>'+
     (r.flag?'<span class="standout">'+esc(r.flag)+'</span>':'');
@@ -186,7 +208,7 @@ function jrBadge(r){
     r._country = ccName(r.country_code);
     r._search = fold([r.wine,r.region_raw,r.condition,r.flag,r.source,r._country,
                       r.vintage,r.format,wtLabel(r.wine_type),r.pick_reason,
-                      r.jr16?'Jancis Robinson JR '+jrText(r):''].join(' '));
+                      r.jr16?'Jancis Robinson JR '+jrText(r):'',r.auction||''].join(' '));
   });
 });
 
@@ -279,6 +301,7 @@ var FACETS = {
   wtype:    {label:'Wine type',  of:function(r){return r.wine_type;},    disp:function(v){return wtLabel(v);},
              mark:wtDot,
              order:WT_ORDER},
+  sale:     {label:'Auction',    of:function(r){return saleOf(r);},      disp:function(v){return v;}},
   critic:   {label:'Critic score', of:function(r){return r.jr16?'jr16':null;}, disp:function(v){return v==='jr16'?JR_LABEL:v;}},
   tag:      {label:'Deal tag',   of:function(r){return r.tag;},          disp:function(v){return v;}, order:['Steal','Great','Good']},
   src:      {label:'Market source', of:function(r){return r.source_type;}, disp:function(v){return SRC_LABEL[v]||v;}}
@@ -293,16 +316,16 @@ var RANGES = {
   vintage: {label:'Vintage',        of:function(r){return r.vintage;},   fmt:function(v){return String(Math.round(v));}, step:1}
 };
 var VIEWS = {
-  deals:   {rows:DEALS, cols:COLS_DEALS, show:['pct_below','wine','jr','buyer_price','market','qty','condition','source','more'], facets:['country','region','subregion','wtype','critic','format','tag','src'],
+  deals:   {rows:DEALS, cols:COLS_DEALS, show:['pct_below','wine','jr','buyer_price','market','qty','condition','source','more'], facets:['country','region','subregion','wtype','critic','format','tag','src','sale'],
             ranges:['pct','jr','buyer','reserve','market','vintage'], defaultSort:{col:'pct_below',dir:-1}},
-  unvalued:{rows:UNVAL, cols:COLS_UNVAL, show:['wine_type','wine','jr','reserve','condition','more'], facets:['country','region','subregion','wtype','critic','format'],
+  unvalued:{rows:UNVAL, cols:COLS_UNVAL, show:['wine_type','wine','jr','reserve','condition','more'], facets:['country','region','subregion','wtype','critic','format','sale'],
             ranges:['jr','reserve','vintage'], defaultSort:{col:'reserve',dir:-1}}
 };
 
 /* ---------- state ---------- */
 var state = {
   view:'deals', q:'',
-  sel:{country:[],region:[],subregion:[],wtype:[],critic:[],format:[],tag:[],src:[]},
+  sel:{country:[],region:[],subregion:[],wtype:[],critic:[],format:[],tag:[],src:[],sale:[]},
   rng:{},               /* key -> [lo,hi] or null when untouched */
   sort:{col:'pct_below',dir:-1},
   standouts:false,
@@ -412,7 +435,7 @@ function buildMobileSort(){
 }
 
 /* ---------- URL hash ---------- */
-var HKEYS = {country:'c',region:'rg',subregion:'sr',wtype:'wt',critic:'cr',format:'fmt',tag:'tag',src:'src'};
+var HKEYS = {country:'c',region:'rg',subregion:'sr',wtype:'wt',critic:'cr',format:'fmt',tag:'tag',src:'src',sale:'sa'};
 function writeHash(){
   var p = [];
   if(state.view!=='deals') p.push('v='+state.view);
@@ -489,6 +512,7 @@ function buildRail(){
   cfg.facets.forEach(function(key){
     var opts = facetOptions(key), sel = state.sel[key];
     if(!opts.length) return;
+    if(key==='sale' && opts.length<2 && !sel.length) return;   /* only one sale this week: nothing to choose */
     var open = sel.length>0 || OPEN[key];
     html += '<details class="fgroup"'+(open?' open':'')+' data-facet="'+key+'">'+
       '<summary><span class="caret"></span>'+esc(FACETS[key].label)+
@@ -561,7 +585,7 @@ function buildChips(){
   if(state.q) out.push(chip('Search','“'+state.q+'”','q',''));
   /* tag, critic and picks show as pressed quick filters instead */
   cfg.facets.forEach(function(k){
-    if(k==='tag' || k==='critic') return;
+    if(k==='tag' || k==='critic' || k==='sale') return;
     state.sel[k].forEach(function(v){ out.push(chip(FACETS[k].label, FACETS[k].disp(v), 'facet', k+'|'+v)); });
   });
   cfg.ranges.forEach(function(k){
@@ -622,12 +646,21 @@ function buildTable(){
   document.getElementById('footCount').textContent =
     rows.length===total ? total+' lots' : rows.length+' of '+total+' lots';
   document.getElementById('footNote').textContent =
-    state.view==='deals' ? ('You pay = opening bid + '+Math.round((P.premium_rate||0)*100)+'% premium. Discounts are measured on that; tax and shipping are extra.')
+    state.view==='deals' ? ('You pay = opening bid + '+Math.round((P.premium_rate||0)*100)+'% premium'+premiumExtra()+'. Discounts are measured on that; tax and shipping are extra.')
                          : 'No reliable market price was found for these lots, so they are not ranked.';
   if(!P.jr_checked) document.getElementById('footNote').textContent +=
     ' Jancis Robinson scores were not collected for this auction.';
 }
 
+function premiumExtra(){
+  var seen = {}, out = [];
+  DEALS.concat(UNVAL).forEach(function(r){
+    if(r.auction && r.premium_rate!=null && r.premium_rate!==P.premium_rate && !seen[r.auction]){
+      seen[r.auction] = 1; out.push(Math.round(r.premium_rate*100)+'% on '+r.auction.replace(/^WineBid\s+/,'')+' lots');
+    }
+  });
+  return out.length ? ' ('+out.join(', ')+')' : '';
+}
 /* ---------- rendering: opening line and quick filters ---------- */
 function buildSummary(){
   var el = document.getElementById('summary'), all = VIEWS[state.view].rows.length;
@@ -659,6 +692,11 @@ function buildQuick(){
   if(rows.some(function(r){return r.jr16;}))
     btn('critic|jr16', state.sel.critic.length>0, '', 'JR ≥16',
         rows.filter(function(r){ return r.jr16 && matches(r,'critic'); }).length, 'Jancis Robinson scored it 16 or higher out of 20');
+  var sales = {}; rows.forEach(function(r){ if(r.auction) sales[r.auction] = r; });
+  Object.keys(sales).forEach(function(a){
+    btn('sale|'+a, state.sel.sale.indexOf(a)>=0, '', a.replace(/^WineBid\s+/,'')+(sales[a].ends?' · closes '+dayLabel(sales[a].ends).split(' ')[0]:''),
+        rows.filter(function(r){ return r.auction===a && matches(r,'sale'); }).length, saleNote(sales[a]));
+  });
   if(rows.some(function(r){return r.personal_pick;}))
     btn('picks', state.picks, '<span class="pick">'+starSvg('loved')+'</span>', 'My picks',
         rows.filter(function(r){ return r.personal_pick && matches(r,null); }).length, 'Solid star: a wine you rated above your average. Outlined star: one you own, or a place or grape you rate highly.');
@@ -692,7 +730,7 @@ function csv(){
   var cols = cfg.cols.filter(function(c){ return c.csv!==false; });
   var head = cols.map(function(c){
     return c.k==='country' ? 'Country' : c.k==='wine_type' ? 'Type' : c.k==='pick' ? 'Personal pick' : c.k==='jr' ? 'Jancis Robinson' : c.label;
-  }).concat(state.view==='deals' ? ['Price basis','Link'] : ['Link']);
+  }).concat(['Auction','Closes','Premium']).concat(state.view==='deals' ? ['Price basis','Link'] : ['Link']);
   function cell(r,c){
     if(c.k==='country') return r._country;
     if(c.k==='wine_type') return wtLabel(r.wine_type);
@@ -710,7 +748,7 @@ function csv(){
   }
   function q(s){ s = String(s==null?'':s); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
   return [head.map(q).join(',')].concat(lastRows.map(function(r){
-    return cols.map(function(c){ return q(cell(r,c)); }).concat(state.view==='deals' ? [isEst(r)?'Estimate (from memory)':'Sourced market price', link(r.id)] : [link(r.id)]).join(',');
+    return cols.map(function(c){ return q(cell(r,c)); }).concat([q(saleOf(r)), q(r.ends||''), Math.round(rateOf(r)*100)+'%']).concat(state.view==='deals' ? [isEst(r)?'Estimate (from memory)':'Sourced market price', link(r.id)] : [link(r.id)]).join(',');
   })).join('\r\n');
 }
 function toast(msg){
@@ -819,7 +857,8 @@ document.getElementById('quick').addEventListener('click', function(e){
 function sheetHtml(r){
   var rows = [];
   function add(k,v){ if(v) rows.push('<dt>'+k+'</dt><dd>'+v+'</dd>'); }
-  add('Opening bid', usd(r.reserve)+(r.buyer_price!=null ? ', '+usd(r.buyer_price)+' with premium' : ''));
+  add('Opening bid', usd(r.reserve)+(r.buyer_price!=null ? ', '+usd(r.buyer_price)+' with '+Math.round(rateOf(r)*100)+'% premium' : ''));
+  add('Auction', esc(saleNote(r)));
   add('Quantity', r.qty>1 ? r.qty+' available' : '');
   add('Condition', esc(r.condition) || 'No issues listed');
   if(r.market!=null) add('Market price', usd(r.market)+(isEst(r)?', estimated':'')+'<br><span class="small">'+esc(r.source)+'</span>');

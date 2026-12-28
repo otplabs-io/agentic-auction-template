@@ -29,9 +29,9 @@
    "country_code": "FR",
    "qty": 3,
    "reserve": 144.0,
-   "buyer_price": 168.48,
+   "buyer_price": 180.0,
    "market": 244.0,
-   "pct_below": 0.3095,
+   "pct_below": 0.2623,
    "tag": "Good",
    "flag": "",
    "condition": "",
@@ -43,7 +43,10 @@
    "pick_level": "",
    "pick_rank": 0,
    "jr16": true,
-   "jr_score": "16.5"
+   "jr_score": "16.5",
+   "premium_rate": 0.25,
+   "auction": "WineBid Première",
+   "ends": "2026-12-30"
   },
   {
    "id": 10814625,
@@ -118,9 +121,9 @@
    "country_code": "FR",
    "qty": 2,
    "reserve": 120.0,
-   "buyer_price": 140.4,
+   "buyer_price": 150.0,
    "market": 287.0,
-   "pct_below": 0.5108,
+   "pct_below": 0.4774,
    "tag": "Great",
    "flag": "Benchmark 1er cru",
    "condition": "",
@@ -132,7 +135,10 @@
    "pick_level": "",
    "pick_rank": 0,
    "jr16": true,
-   "jr_score": "16"
+   "jr_score": "16",
+   "premium_rate": 0.25,
+   "auction": "WineBid Première",
+   "ends": "2026-12-30"
   },
   {
    "id": 10814680,
@@ -148,9 +154,9 @@
    "country_code": "FR",
    "qty": 1,
    "reserve": 49.0,
-   "buyer_price": 57.33,
+   "buyer_price": 61.25,
    "market": 160.0,
-   "pct_below": 0.6417,
+   "pct_below": 0.6172,
    "tag": "Steal",
    "flag": "",
    "condition": "",
@@ -161,7 +167,10 @@
    "pick_reason": "",
    "pick_level": "",
    "pick_rank": 0,
-   "jr16": false
+   "jr16": false,
+   "premium_rate": 0.25,
+   "auction": "WineBid Première",
+   "ends": "2026-12-30"
   },
   {
    "id": 10814685,
