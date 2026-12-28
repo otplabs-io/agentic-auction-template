@@ -424,16 +424,59 @@ function search(text) {
     ok('every sale lot names its premium and close',
        saleLots.every(d => typeof d.premium_rate === 'number' && /^\d{4}-\d\d-\d\d/.test(d.ends || '')));
     ok('footer names the sale premium', /% on .* lots/.test($('#footNote').textContent), $('#footNote').textContent);
-    const sb = $$('#quick button[data-quick^="sale|"]');
+    const sb = $$('#quick button[data-quick^="sale|"]').filter(b => b.dataset.quick !== 'sale|Weekly auction');
     ok('sale quick filter offered', sb.length === new Set(saleLots.map(d => d.auction)).size, String(sb.length));
     sb[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
     const want = payload.deals.filter(d => d.auction === saleLots[0].auction).length;
     ok('sale quick filter keeps only that sale', rows().length === want && rows().every(tr => tr.querySelector('.wine .sale')),
        rows().length + ' vs ' + want);
-    $$('#quick button[data-quick^="sale|"]')[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    $$('#quick button[data-quick^="sale|"]').filter(b => b.dataset.quick !== 'sale|Weekly auction')[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
     ok('sale filter clears', rows().length === payload.deals.length, String(rows().length));
     ok('weekly lots carry no sale badge',
        rows().filter(tr => !payload.deals.find(d => String(d.id) === tr.dataset.id).auction).every(tr => !tr.querySelector('.wine .sale')));
+  }
+
+  if (saleLots.length) {
+    const wk = $('#quick button[data-quick="sale|Weekly auction"]');
+    ok('weekly-only quick filter offered', !!wk);
+    wk.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    const nWeekly = payload.deals.filter(d => !d.auction).length;
+    ok('weekly-only filter leaves out every sale lot', rows().length === nWeekly && rows().every(tr => !tr.querySelector('.wine .sale')),
+       rows().length + ' vs ' + nWeekly);
+    $('#quick button[data-quick="sale|Weekly auction"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    ok('weekly-only filter clears', rows().length === payload.deals.length, String(rows().length));
+  }
+
+  console.log('\n— bid marks —');
+  ok('every row has a mark button', rows().every(tr => tr.querySelector('button[data-mark]')));
+  ok('no To bid filter before anything is marked', !$('#quick button[data-quick="marked"]'));
+  const m0 = rows()[0], m1 = rows()[1];
+  m0.querySelector('button[data-mark]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  m1.querySelector('button[data-mark]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  ok('mark button shows pressed', rows()[0].querySelector('button[data-mark]').getAttribute('aria-pressed') === 'true');
+  ok('marking does not open the details', !rows()[0].classList.contains('open'));
+  const qm = $('#quick button[data-quick="marked"]');
+  ok('To bid filter appears with the count', !!qm && /2/.test(qm.querySelector('.n').textContent), qm && qm.textContent);
+  qm.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  ok('To bid filter keeps only marked lots', rows().length === 2, String(rows().length));
+  ok('share button shown with the filter', !!$('#quick button[data-share]'));
+  rows()[0].querySelector('button[data-mark]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  ok('unmarking under the filter drops the row', rows().length === 1, String(rows().length));
+  $('#quick button[data-quick="marked"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  ok('To bid filter clears', rows().length === payload.deals.length, String(rows().length));
+  rows().filter(tr => tr.querySelector('button[data-mark][aria-pressed="true"]'))
+        .forEach(tr => tr.querySelector('button[data-mark]').dispatchEvent(new window.MouseEvent('click', { bubbles: true })));
+  ok('all marks cleared', !$('#quick button[data-quick="marked"]'));
+  {
+    const ids = payload.deals.slice(0, 3).map(d => d.id);
+    const d2 = boot('#m=' + ids.join(',') + ',999');
+    const r2 = Array.from(d2.window.document.querySelectorAll('#body tr'));
+    ok('shared #m= link adds those marks and shows them', r2.length === 3 &&
+       r2.every(tr => tr.querySelector('button[data-mark]').getAttribute('aria-pressed') === 'true'), String(r2.length));
+    await new Promise(r => setTimeout(r, 300));
+    ok('shared link becomes the To bid filter in the address', /mk=1/.test(d2.window.location.hash) && !/(^#|&)m=/.test(d2.window.location.hash),
+       d2.window.location.hash);
+    d2.window.close();
   }
 
   console.log('\n— range filter —');
@@ -499,6 +542,7 @@ function search(text) {
       l === '' || ['Red','Rosé','Orange','White','Sparkling','Dessert'].includes(l.split(',')[i]));
   })());
   const csvHead = copied.split('\r\n')[0].split(',');
+  ok('CSV carries Auction, Premium and To bid columns', ['Auction','Closes','Premium','To bid'].every(h => csvHead.includes(h)), csvHead.join('|'));
   ok('CSV header has Country and Link', csvHead.includes('Country') && /Link$/m.test(copied.split('\r\n')[0]));
   ok('CSV carries a Personal pick column with the reason', (() => {
     const i = csvHead.indexOf('Personal pick');
@@ -525,7 +569,11 @@ function search(text) {
   const remoteHosts = [...new Set(remote.map(u => u.split('/')[2]))];
   ok('only font CDN referenced remotely',
      remoteHosts.every(h => /fonts\.(googleapis|gstatic)\.com/.test(h)), remoteHosts.join(', '));
-  ok('no localStorage use', !/localStorage|sessionStorage/.test(html));
+  /* Storage is used for one thing only: the bid marks (added 2027-01-03), under
+     one key, always inside try/catch so a browser that blocks storage still works. */
+  ok('storage only for bid marks', !/sessionStorage/.test(html) &&
+     (html.match(/localStorage\.\w+\(/g) || []).every(c => /^localStorage\.(getItem|setItem)\($/.test(c)) &&
+     (html.match(/localStorage\.(getItem|setItem)\(([^,)]+)/g) || []).every(c => /MARK_KEY/.test(c)));
   ok('payload embedded, not fetched', !/fetch\s*\(/.test(html));
 
   console.log('\n' + '='.repeat(46));

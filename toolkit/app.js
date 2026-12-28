@@ -131,6 +131,32 @@ function placeLine(r){
   var a = [lvl(r,2), lvl(r,1)!==lvl(r,2)?lvl(r,1):'', formatLabel(r.format)].filter(Boolean);
   return flagCell(r.country_code)+esc(a.join(', '));
 }
+/* ---------- bid marks (added 2027-01-03) ----------
+   Lots the user wants to remember to bid on. Kept in this browser's
+   localStorage, keyed by lot id, so they survive reloads and the weekly
+   republish (old ids simply stop matching). A "#m=id,id" link adds marks on
+   another device: the "Copy link with marks" button builds one. */
+var MARK_KEY = 'winebid-scout-marks', MARKS = {};
+try{ MARKS = JSON.parse(localStorage.getItem(MARK_KEY)||'{}') || {}; }catch(e){ MARKS = {}; }
+function saveMarks(){ try{ localStorage.setItem(MARK_KEY, JSON.stringify(MARKS)); }catch(e){} }
+function isMarked(r){ return !!MARKS[r.id]; }
+function setMark(r, on){
+  if(on) MARKS[r.id] = {wine:r.wine, vintage:r.vintage, auction_date:P.auction_date||'', at:Date.now()};
+  else delete MARKS[r.id];
+  saveMarks();
+}
+var MARK_SVG = '<svg class="bm" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-3.6-5 3.6z"/></svg>';
+function markBtn(r, wide){
+  var on = isMarked(r);
+  return '<button type="button" class="'+(wide?'ghost markbtn':'mark')+'" data-mark="'+r.id+'" aria-pressed="'+on+'"'+
+    ' aria-label="'+(on?'Marked to bid: ':'Mark to bid: ')+esc(r.wine)+'" title="'+(on?'Marked to bid (click to unmark)':'Mark to remember to bid')+'">'+
+    MARK_SVG+(wide?'<span>'+(on?'Marked to bid':'Mark to bid')+'</span>':'')+'</button>';
+}
+function marksLink(){
+  var ids = DEALS.concat(UNVAL).filter(isMarked).map(function(r){return r.id;});
+  return location.href.split('#')[0]+'#m='+ids.join(',');
+}
+
 /* ---------- sale (weekly auction vs a special sale such as WineBid Première) ----------
    A lot may carry its own premium_rate, auction and ends (added 2027-01-03):
    a special sale closes earlier and charges a higher buyer's premium. Lots
@@ -155,7 +181,7 @@ function saleBadge(r){
 function wineCell(r){
   return '<span class="name"><span class="yr">'+(r.vintage==null?'NV':r.vintage)+'</span> '+
     '<a href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">'+esc(r.wine)+'</a>'+
-    (r.personal_pick?'\u00a0'+pickBadge(r):'')+'</span>'+
+    (r.personal_pick?'\u00a0'+pickBadge(r):'')+'\u00a0'+markBtn(r)+'</span>'+
     saleBadge(r)+
     '<span class="place">'+placeLine(r)+
       ' <a class="ct" href="'+esc(ctLink(r))+'" target="_blank" rel="noopener noreferrer" aria-label="Find '+esc(r.wine)+' on CellarTracker">CellarTracker</a></span>'+
@@ -330,6 +356,7 @@ var state = {
   sort:{col:'pct_below',dir:-1},
   standouts:false,
   picks:false,
+  marked:false,
   noEst:false
 };
 var BOUNDS = {};        /* view -> key -> [min,max] */
@@ -364,6 +391,7 @@ function matches(r, except){
     if(state.noEst && isEst(r)) return false;
   }
   if(state.picks && !r.personal_pick) return false;
+  if(state.marked && !isMarked(r)) return false;
   var cfg = VIEWS[state.view];
   for(var fi=0;fi<cfg.facets.length;fi++){
     var key = cfg.facets[fi];
@@ -392,6 +420,7 @@ function activeCount(){
   if(state.view==='deals' && state.standouts) n++;
   if(state.view==='deals' && state.noEst) n++;
   if(state.picks) n++;
+  if(state.marked) n++;
   return n;
 }
 
@@ -452,6 +481,7 @@ function writeHash(){
   if(state.sort.col!==d.col || state.sort.dir!==d.dir) p.push('so='+state.sort.col+':'+(state.sort.dir>0?'a':'d'));
   if(state.standouts) p.push('st=1');
   if(state.picks) p.push('pp=1');
+  if(state.marked) p.push('mk=1');
   if(state.noEst) p.push('ne=1');
   var h = p.join('&');
   var target = h ? '#'+h : location.pathname+location.search;
@@ -484,6 +514,12 @@ function readHash(){
     }
     else if(k==='st') state.standouts = v==='1';
     else if(k==='pp') state.picks = v==='1';
+    else if(k==='mk') state.marked = v==='1';
+    else if(k==='m'){                                   /* shared marks: add them here */
+      var byId = {}; DEALS.concat(UNVAL).forEach(function(r){ byId[r.id] = r; });
+      v.split(',').forEach(function(id){ if(byId[id]) setMark(byId[id], true); });
+      state.marked = true;
+    }
     else if(k==='ne') state.noEst = v==='1';
   });
 }
@@ -693,6 +729,10 @@ function buildQuick(){
     btn('critic|jr16', state.sel.critic.length>0, '', 'JR ≥16',
         rows.filter(function(r){ return r.jr16 && matches(r,'critic'); }).length, 'Jancis Robinson scored it 16 or higher out of 20');
   var sales = {}; rows.forEach(function(r){ if(r.auction) sales[r.auction] = r; });
+  if(Object.keys(sales).length)
+    btn('sale|Weekly auction', state.sel.sale.indexOf('Weekly auction')>=0, '', 'Weekly'+(P.auction_date?' · closes '+dayLabel(P.auction_date).split(' ')[0]:''),
+        rows.filter(function(r){ return !r.auction && matches(r,'sale'); }).length,
+        'Only the weekly auction: leaves out special-sale lots'+(P.auction_date?'; closes '+dayLabel(P.auction_date):''));
   Object.keys(sales).forEach(function(a){
     btn('sale|'+a, state.sel.sale.indexOf(a)>=0, '', a.replace(/^WineBid\s+/,'')+(sales[a].ends?' · closes '+dayLabel(sales[a].ends).split(' ')[0]:''),
         rows.filter(function(r){ return r.auction===a && matches(r,'sale'); }).length, saleNote(sales[a]));
@@ -700,6 +740,12 @@ function buildQuick(){
   if(rows.some(function(r){return r.personal_pick;}))
     btn('picks', state.picks, '<span class="pick">'+starSvg('loved')+'</span>', 'My picks',
         rows.filter(function(r){ return r.personal_pick && matches(r,null); }).length, 'Solid star: a wine you rated above your average. Outlined star: one you own, or a place or grape you rate highly.');
+  var nMarked = rows.filter(isMarked).length;
+  if(nMarked || state.marked)
+    btn('marked', state.marked, MARK_SVG, 'To bid',
+        rows.filter(function(r){ return isMarked(r) && matches(r,null); }).length, 'Lots you marked to remember to bid on (saved in this browser)');
+  if(state.marked && nMarked)
+    out.push('<button data-share="1" title="Copy a link that adds these marks in another browser">Copy link with marks</button>');
   document.getElementById('quick').innerHTML = out.join('');
 }
 
@@ -730,7 +776,7 @@ function csv(){
   var cols = cfg.cols.filter(function(c){ return c.csv!==false; });
   var head = cols.map(function(c){
     return c.k==='country' ? 'Country' : c.k==='wine_type' ? 'Type' : c.k==='pick' ? 'Personal pick' : c.k==='jr' ? 'Jancis Robinson' : c.label;
-  }).concat(['Auction','Closes','Premium']).concat(state.view==='deals' ? ['Price basis','Link'] : ['Link']);
+  }).concat(['Auction','Closes','Premium','To bid']).concat(state.view==='deals' ? ['Price basis','Link'] : ['Link']);
   function cell(r,c){
     if(c.k==='country') return r._country;
     if(c.k==='wine_type') return wtLabel(r.wine_type);
@@ -748,7 +794,7 @@ function csv(){
   }
   function q(s){ s = String(s==null?'':s); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
   return [head.map(q).join(',')].concat(lastRows.map(function(r){
-    return cols.map(function(c){ return q(cell(r,c)); }).concat([q(saleOf(r)), q(r.ends||''), Math.round(rateOf(r)*100)+'%']).concat(state.view==='deals' ? [isEst(r)?'Estimate (from memory)':'Sourced market price', link(r.id)] : [link(r.id)]).join(',');
+    return cols.map(function(c){ return q(cell(r,c)); }).concat([q(saleOf(r)), q(r.ends||''), Math.round(rateOf(r)*100)+'%', isMarked(r)?'yes':'']).concat(state.view==='deals' ? [isEst(r)?'Estimate (from memory)':'Sourced market price', link(r.id)] : [link(r.id)]).join(',');
   })).join('\r\n');
 }
 function toast(msg){
@@ -841,9 +887,16 @@ document.getElementById('railBody').addEventListener('toggle', function(e){
 }, true);
 
 document.getElementById('quick').addEventListener('click', function(e){
+  if(e.target.closest('button[data-share]')){
+    var url = marksLink(), ok = function(){ toast('Copied a link with your marks'); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function(){ prompt('Copy this link', url); });
+    else prompt('Copy this link', url);
+    return;
+  }
   var b = e.target.closest('button[data-quick]'); if(!b) return;
   var p = b.dataset.quick.split('|');
   if(p[0]==='picks') state.picks = !state.picks;
+  else if(p[0]==='marked') state.marked = !state.marked;
   else {
     var arr = state.sel[p[0]], i = arr.indexOf(p[1]);
     if(i>=0) arr.splice(i,1); else arr.push(p[1]);
@@ -866,9 +919,20 @@ function sheetHtml(r){
   if(r.personal_pick) add('Your star', esc(r.pick_reason));
   return '<div class="sheet"><dl>'+rows.join('')+'</dl>'+
     '<div class="go"><a class="solid" href="'+link(r.id)+'" target="_blank" rel="noopener noreferrer">Open lot on WineBid</a>'+
-    '<a class="ghost" href="'+esc(ctLink(r))+'" target="_blank" rel="noopener noreferrer">Find on CellarTracker</a></div></div>';
+    '<a class="ghost" href="'+esc(ctLink(r))+'" target="_blank" rel="noopener noreferrer">Find on CellarTracker</a>'+markBtn(r,true)+'</div></div>';
 }
 document.getElementById('body').addEventListener('click', function(e){
+  var mb = e.target.closest('button[data-mark]');
+  if(mb){
+    var mr = DEALS.concat(UNVAL).filter(function(x){ return String(x.id)===mb.dataset.mark; })[0];
+    setMark(mr, !isMarked(mr));
+    if(state.marked){ render(); return; }
+    document.querySelectorAll('button[data-mark="'+mb.dataset.mark+'"]').forEach(function(x){
+      x.outerHTML = markBtn(mr, x.classList.contains('markbtn'));
+    });
+    buildQuick();
+    return;
+  }
   if(e.target.closest('a,.sheet')) return;
   var tr = e.target.closest('tr'), btn = tr && tr.querySelector('.more');
   if(!btn || (e.target!==btn && btn.offsetParent===null)) return;   /* table layout: nothing to open */
@@ -929,7 +993,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.views button'), functio
 
 function clearAll(){
   Object.keys(state.sel).forEach(function(k){ state.sel[k] = []; });
-  state.rng = {}; state.q = ''; state.standouts = false; state.picks = false; state.noEst = false;
+  state.rng = {}; state.q = ''; state.standouts = false; state.picks = false; state.marked = false; state.noEst = false;
   document.getElementById('q').value = '';
   render();
 }

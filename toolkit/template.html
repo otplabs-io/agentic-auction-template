@@ -103,6 +103,14 @@ a{color:var(--glass)}
 .quick button[aria-pressed="true"] .n{color:#C6D8CD}
 .quick button[aria-pressed="true"] .pick{color:#EBC76B}
 .quick .key{width:12px;height:12px;border-radius:3px;flex:none}
+.bm{width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.quick button .bm{margin-right:2px}
+.mark{border:0;background:none;padding:2px 3px;margin:-2px 0;color:var(--moss);cursor:pointer;font-size:17px;line-height:1;vertical-align:baseline}
+.mark:hover{color:var(--glass)}
+.mark[aria-pressed="true"],.markbtn[aria-pressed="true"]{color:var(--glass)}
+.mark[aria-pressed="true"] .bm,.markbtn[aria-pressed="true"] .bm,.quick button[aria-pressed="true"] .bm{fill:currentColor}
+.markbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;font:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:8px;color:var(--ink);cursor:pointer}
+.markbtn[aria-pressed="true"]{border-color:var(--glass)}
 .key.Steal{background:var(--leaf)}
 .key.Great{background:var(--leaf-soft);box-shadow:inset 0 0 0 1px #9CC5A5}
 .key.Good{background:#fff;box-shadow:inset 0 0 0 1px #9AA79E}
