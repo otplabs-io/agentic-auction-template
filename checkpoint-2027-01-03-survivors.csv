@@ -1,0 +1,393 @@
+id,vintage,wine,format,Region,Quantity,Reserve,Condition Issue,country,wine_type,hedge,country_code,key
+11000806,NV,Agrapart et Fils Extra Brut  7 Crus,750ml,"France, Champagne",1,70,,France,Sparkling,,FR,agrapart et fils extra brut 7 crus|NV|750
+11000840,NV,Agrapart et Fils Extra Brut Grand Cru Blanc de Blancs Terroirs,750ml,"France, Champagne",1,90,,France,Sparkling,,FR,agrapart et fils extra brut grand cru blanc de blancs terroirs|NV|750
+11007747,1997,Albino Rocca Barbaresco Vigneto Brich Ronchi,750ml,"Italy, Piedmont, Barbaresco",1,90,,Italy,Red,,IT,albino rocca barbaresco vigneto brich ronchi|1997|750
+11014212,2004,Alejandro Fernandez Pesquera Tinto,750ml,"Spain, Castilla-Leon, Ribera del Duero",1,75,,Spain,Red,,ES,alejandro fernandez pesquera tinto|2004|750
+11014213,2004,Alejandro Fernandez Pesquera Tinto,750ml,"Spain, Castilla-Leon, Ribera del Duero",1,75,Light label condition issue,Spain,Red,,ES,alejandro fernandez pesquera tinto|2004|750
+11000418,2022,Alfredo Egia Izaki (Creature),750ml,"Spain, Cantabria, Bizkaiko Txakolina",1,25,,Spain,White,"Bizkaiko Txakolina, white",ES,alfredo egia izaki creature|2022|750
+11000419,2021,Alfredo Egia Rebel Rebel,750ml,"Spain, Cantabria, Bizkaiko Txakolina",2,40,,Spain,White,"Txakolina, no colour word; hedged White",ES,alfredo egia rebel rebel|2021|750
+11006362,1999,Allegrini La Poja,750ml,"Italy, Veneto",1,40,,Italy,Red,,IT,allegrini la poja|1999|750
+11006356,1993,Altesino Brunello di Montalcino Montosoli,750ml,"Italy, Tuscany, Brunello di Montalcino",1,90,"Base neck fill
+Light label condition issue",Italy,Red,,IT,altesino brunello di montalcino montosoli|1993|750
+11000814,2013,Altesino Brunello di Montalcino Riserva,750ml,"Italy, Tuscany, Brunello di Montalcino",1,75,,Italy,Red,,IT,altesino brunello di montalcino riserva|2013|750
+11006485,2004,Alvaro Palacios Finca Dofi,375ml,"Spain, Cataluna, Priorato",1,40,,Spain,Red,,ES,alvaro palacios finca dofi|2004|375
+11000420,NV,Amaury Beaufort Brut Nature Les Jardins de la Porte de Troyes Rosé,750ml,"France, Champagne",2,70,Light capsule condition issue,France,Sparkling,,FR,amaury beaufort brut nature les jardins de la porte de troyes rose|NV|750
+11000421,2021,Ampeleia,750ml,"Italy, Tuscany, Costa Toscana",2,30,,Italy,Red,,IT,ampeleia|2021|750
+11000422,2016,Ampeleia Alicante,750ml,"Italy, Tuscany, Costa Toscana",2,20,,Italy,Red,,IT,ampeleia alicante|2016|750
+11006504,2010,Arianna Occhipinti Passo Nero,500ml,"Italy, Sicily",1,70,,Italy,Red,,IT,arianna occhipinti passo nero|2010|500
+11000848,2016,Arianna Occhipinti Siccagno Nero D'Avola,750ml,"Italy, Sicily",1,40,,Italy,Red,,IT,arianna occhipinti siccagno nero d avola|2016|750
+11000423,2023,Arianna Occhipinti SM Vino di Contrada Sicilia Bianco,750ml,"Italy, Sicily",2,40,,Italy,White,,IT,arianna occhipinti sm vino di contrada sicilia bianco|2023|750
+11000424,2023,Arianna Occhipinti SP68 Rosso,1.5ltr,"Italy, Sicily, Terre Siciliane",1,50,,Italy,Red,,IT,arianna occhipinti sp68 rosso|2023|1500
+11000425,2021,Arnaud Lambert Saumur Brézé Clos David Blanc,750ml,"France, Loire Valley, Saumur",2,40,,France,White,,FR,arnaud lambert saumur breze clos david blanc|2021|750
+11000781,2019,B. Levet Cote Rotie La Chavaroche,750ml,"France, Rhône Valley, Northern Rhône",1,110,,France,Red,,FR,b levet cote rotie la chavaroche|2019|750
+11000854,2019,B. Levet Cote Rotie Les Journaries,750ml,"France, Rhône Valley, Northern Rhône",1,80,,France,Red,,FR,b levet cote rotie les journaries|2019|750
+11000427,2022,Bachelet-Monnot Maranges Clos de la Boutière,750ml,"France, Burgundy, Côte d'Or",2,40,Light label condition issue,France,Red,,FR,bachelet monnot maranges clos de la boutiere|2022|750
+11000428,2021,Baias e Enseadas Castelao,750ml,"Portugal, Lisboa",1,30,,Portugal,Red,,PT,baias e enseadas castelao|2021|750
+11000429,2022,Baias e Enseadas Colares,750ml,"Portugal, Colares",1,35,,Portugal,Red,"Colares is mostly Ramisco red, also made white; hedged Red",PT,baias e enseadas colares|2022|750
+11000430,2021,Baias e Enseadas Fernao Pires Reserva,750ml,"Portugal, Lisboa",1,30,,Portugal,White,Fernão Pires is a white grape,PT,baias e enseadas fernao pires reserva|2021|750
+11000431,2023,Bailly-Reverdy Sancerre,750ml,"France, Loire Valley, Centre-Loire",2,20,,France,White,,FR,bailly reverdy sancerre|2023|750
+11006993,1992,Barons de Lafite Rothschild Reserve Speciale Pauillac,750ml,"France, Bordeaux, Pauillac",1,35,Light label condition issue,France,Red,,FR,barons de lafite rothschild reserve speciale pauillac|1992|750
+11000434,2023,Bastian Wolber Bourgogne Rouge Laisse Tomber,750ml,"France, Burgundy, Bourgogne",1,55,Light label condition issue,France,Red,,FR,bastian wolber bourgogne rouge laisse tomber|2023|750
+11006361,2009,Beau Mistral Rasteau Selection Vieilles Vignes,750ml,"France, Rhône Valley, Southern Rhône",2,20,,France,Red,,FR,beau mistral rasteau selection vieilles vignes|2009|750
+11000435,2017,Benanti Etna Riserva Particella No. 341 Rovittello,750ml,"Italy, Sicily, Etna",1,75,,Italy,Red,,IT,benanti etna riserva particella no 341 rovittello|2017|750
+11000788,2014,Bernard Baudry Chinon La Croix Boissée,750ml,"France, Loire Valley, Touraine",1,45,Light label condition issue,France,Red,,FR,bernard baudry chinon la croix boissee|2014|750
+11006336,2010,Bernard Baudry Chinon Les Granges,750ml,"France, Loire Valley, Touraine",1,25,Light label condition issue,France,Red,,FR,bernard baudry chinon les granges|2010|750
+11000808,NV,Billecart-Salmon Brut Sous Bois,750ml,"France, Champagne",1,65,,France,Sparkling,,FR,billecart salmon brut sous bois|NV|750
+11000437,2020,Bodegas Cota 45 Agostado Cortado,750ml,"Spain, Andalucia, Cádiz.",1,25,,Spain,White,unfortified Palomino table wine,ES,bodegas cota 45 agostado cortado|2020|750
+11000438,2022,Borgo Del Tiglio (Nicola Manferrari) Collio Studio Di Bianco,750ml,"Italy, Friuli-Venezia-Giulia, Collio",1,70,,Italy,White,,IT,borgo del tiglio nicola manferrari collio studio di bianco|2022|750
+11000439,2021,Borja Perez Artifice Vidueños,750ml,"Spain, Canary Islands",1,20,,Spain,White,Canary white field blend,ES,borja perez artifice viduenos|2021|750
+11000440,2021,Brendan Stater-West Saumur Blanc Les Chapaudaises,750ml,"France, Loire Valley, Saumur",1,35,,France,White,,FR,brendan stater west saumur blanc les chapaudaises|2021|750
+11006833,2019,Camigliano Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",1,40,,Italy,Red,,IT,camigliano brunello di montalcino|2019|750
+11006461,2010,Campogiovanni Brunello di Montalcino Il Quercione Riserva,750ml,"Italy, Tuscany, Brunello di Montalcino",3,75,,Italy,Red,,IT,campogiovanni brunello di montalcino il quercione riserva|2010|750
+11006560,2022,Cantine Madaudo Etna Bianco,750ml,"Italy, Sicily, Etna",12,25,,Italy,White,,IT,cantine madaudo etna bianco|2022|750
+11006555,2022,Cantine Madaudo Etna Rosso,750ml,"Italy, Sicily, Etna",4,25,Light label condition issue,Italy,Red,,IT,cantine madaudo etna rosso|2022|750
+11006556,2022,Cantine Madaudo Etna Rosso,750ml,"Italy, Sicily, Etna",12,25,,Italy,Red,,IT,cantine madaudo etna rosso|2022|750
+11006559,2022,Cantine Madaudo Grillo Vanto Siciliano,750ml,"Italy, Sicily",12,25,,Italy,White,,IT,cantine madaudo grillo vanto siciliano|2022|750
+11006557,2021,Cantine Madaudo Nero d'Avola Orgoglio,750ml,"Italy, Sicily, Avola",1,20,Light label condition issue,Italy,Red,,IT,cantine madaudo nero d avola orgoglio|2021|750
+11006558,2021,Cantine Madaudo Nero d'Avola Orgoglio,750ml,"Italy, Sicily, Avola",12,20,,Italy,Red,,IT,cantine madaudo nero d avola orgoglio|2021|750
+11006388,2019,Cantine San Marzano Primitivo di Manduria Riserva Anniversario 62,750ml,"Italy, Puglia, Primitivo di Manduria",1,25,,Italy,Red,,IT,cantine san marzano primitivo di manduria riserva anniversario 62|2019|750
+11006892,2019,Casadei Cabernet Franc Filare 18,750ml,"Italy, Tuscany",1,35,,Italy,Red,,IT,casadei cabernet franc filare 18|2019|750
+11006893,2021,Casadei Cabernet Franc Filare 18,750ml,"Italy, Tuscany",1,35,,Italy,Red,,IT,casadei cabernet franc filare 18|2021|750
+11006842,2015,Casanuova Delle Cerbaie Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",1,40,,Italy,Red,,IT,casanuova delle cerbaie brunello di montalcino|2015|750
+11000729,2020,Castello di Ama Chianti Classico San Lorenzo Gran Selezione,750ml,"Italy, Tuscany, Chianti Classico",1,50,,Italy,Red,,IT,castello di ama chianti classico san lorenzo gran selezione|2020|750
+11000445,NV,Cave de Bennwihr Cremant d'Alsace Brut,750ml,"France, Alsace, Cremant d'Alsace",1,20,,France,Sparkling,,FR,cave de bennwihr cremant d alsace brut|NV|750
+11000446,2023,Celler del Roure Cullerot,750ml,"Spain, The Levant, Valencia",4,15,,Spain,White,Valencia white blend,ES,celler del roure cullerot|2023|750
+11000447,2019,Champagne Hélène Grand Cru Vertus Vieilles Vignes Blanc de Blancs,750ml,"France, Champagne",2,65,,France,Sparkling,,FR,champagne helene grand cru vertus vieilles vignes blanc de blancs|2019|750
+11000449,NV,Chartogne-Taillet Brut Le Rosé,750ml,"France, Champagne",1,55,,France,Sparkling,,FR,chartogne taillet brut le rose|NV|750
+11000847,2020,Château Beychevelle,750ml,"France, Bordeaux, St.-Julien",1,70,Light label condition issue,France,Red,,FR,chateau beychevelle|2020|750
+11007006,1966,Château Brane-Cantenac,750ml,"France, Bordeaux, Margaux",1,120,"Light capsule condition issue
+Very top shoulder fill
+Label condition issue",France,Red,,FR,chateau brane cantenac|1966|750
+11006334,2005,Château Brisson,750ml,"France, Bordeaux, Cotes de Castillon",2,20,,France,Red,,FR,chateau brisson|2005|750
+11007009,1989,Château Cantemerle,750ml,"France, Bordeaux, Haut-Médoc",2,110,,France,Red,,FR,chateau cantemerle|1989|750
+11007052,1989,Château Clerc-Milon,750ml,"France, Bordeaux, Pauillac",1,130,"Light capsule condition issue
+Light label condition issue",France,Red,,FR,chateau clerc milon|1989|750
+11007032,1966,Château Croizet-Bages,750ml,"France, Bordeaux, Pauillac",1,85,"Capsule condition issue
+Top shoulder fill
+Label condition issue",France,Red,,FR,chateau croizet bages|1966|750
+11007053,1966,Château Croizet-Bages,750ml,"France, Bordeaux, Pauillac",1,85,"Light capsule condition issue
+Label condition issue",France,Red,,FR,chateau croizet bages|1966|750
+11006821,2022,Château d'Armailhac,750ml,"France, Bordeaux, Pauillac",1,50,Light label condition issue,France,Red,,FR,chateau d armailhac|2022|750
+11007037,1990,Château d'Armailhac,750ml,"France, Bordeaux, Pauillac",2,80,"Light capsule condition issue
+Light label condition issue",France,Red,,FR,chateau d armailhac|1990|750
+11000833,2019,Chateau de La Tour Clos Vougeot,750ml,"France, Burgundy, Côte d'Or",1,140,,France,Red,,FR,chateau de la tour clos vougeot|2019|750
+11006927,2016,Chateau de Pommard Pommard Clos Marey-Monge,750ml,"France, Burgundy, Côte d'Or",1,55,,France,Red,,FR,chateau de pommard pommard clos marey monge|2016|750
+11006928,2015,Chateau de Pommard Pommard Clos Marey-Monge,750ml,"France, Burgundy, Côte d'Or",1,70,,France,Red,,FR,chateau de pommard pommard clos marey monge|2015|750
+11006348,2008,Château La Confession,750ml,"France, Bordeaux, St.-Émilion",1,35,,France,Red,,FR,chateau la confession|2008|750
+11006505,2022,Château La Gaffeliere,375ml,"France, Bordeaux, St.-Émilion",2,55,,France,Red,,FR,chateau la gaffeliere|2022|375
+11006359,2003,Château Labégorce,750ml,"France, Bordeaux, Margaux",1,25,Light label condition issue,France,Red,,FR,chateau labegorce|2003|750
+11007785,2000,Château Lanessan,750ml,"France, Bordeaux, Haut-Médoc",1,40,Light label condition issue,France,Red,,FR,chateau lanessan|2000|750
+11007786,2000,Château Lanessan,750ml,"France, Bordeaux, Haut-Médoc",1,40,,France,Red,,FR,chateau lanessan|2000|750
+11006819,2020,Château Lascombes,750ml,"France, Bordeaux, Margaux",1,65,"Light capsule condition issue
+Light label condition issue",France,Red,,FR,chateau lascombes|2020|750
+11006877,2004,Château Lascombes,750ml,"France, Bordeaux, Margaux",1,75,,France,Red,,FR,chateau lascombes|2004|750
+11000817,2015,Château Le Puy Cuvee Emilien,750ml,"France, Bordeaux, Cotes de Francs",1,40,,France,Red,,FR,chateau le puy cuvee emilien|2015|750
+11006900,2016,Château Les Carmes Haut Brion,750ml,"France, Bordeaux, Graves",2,150,,France,Red,,FR,chateau les carmes haut brion|2016|750
+11006368,1998,Château Monbousquet,375ml,"France, Bordeaux, St.-Émilion",3,45,,France,Red,,FR,chateau monbousquet|1998|375
+11000846,2019,Château Montrose,750ml,"France, Bordeaux, St.-Estephe",1,150,,France,Red,,FR,chateau montrose|2019|750
+11006332,1995,Chateau Montus Madiran Cuvee Prestige,750ml,"France, Southwest France, Madiran",6,80,Light label condition issue,France,Red,,FR,chateau montus madiran cuvee prestige|1995|750
+11006333,1995,Chateau Montus Madiran Cuvee Prestige,750ml,"France, Southwest France, Madiran",2,80,,France,Red,,FR,chateau montus madiran cuvee prestige|1995|750
+11006335,1995,Chateau Montus Madiran Cuvee Prestige,750ml,"France, Southwest France, Madiran",1,80,Light label condition issue,France,Red,,FR,chateau montus madiran cuvee prestige|1995|750
+11007014,1981,Château Prieure-Lichine,750ml,"France, Bordeaux, Margaux",1,45,"Capsule condition issue
+Light label condition issue",France,Red,,FR,chateau prieure lichine|1981|750
+11006328,1995,Château Roylland,750ml,"France, Bordeaux, St.-Émilion",1,25,Label condition issue,France,Red,,FR,chateau roylland|1995|750
+11006349,2005,Château Tour Bayard,750ml,"France, Bordeaux, St.-Émilion",1,20,,France,Red,,FR,chateau tour bayard|2005|750
+11000784,2015,Château Yvonne Saumur-Champigny Rouge,750ml,"France, Loire Valley, Saumur",1,30,Light label condition issue,France,Red,,FR,chateau yvonne saumur champigny rouge|2015|750
+11006835,2022,Château Yvonne Saumur-Champigny Rouge,750ml,"France, Loire Valley, Saumur",1,35,Light label condition issue,France,Red,,FR,chateau yvonne saumur champigny rouge|2022|750
+11006455,2019,Chavy-Chouet Bourgogne La Taupe Rouge,750ml,"France, Burgundy",1,25,,France,Red,,FR,chavy chouet bourgogne la taupe rouge|2019|750
+11000454,NV,Christophe Mignon Brut ADN de Meunier Rose,750ml,"France, Champagne",1,55,Light capsule condition issue,France,Sparkling,,FR,christophe mignon brut adn de meunier rose|NV|750
+11000455,2020,Christophe Mignon Brut ADN de Meunier Rose de Saignee,750ml,"France, Champagne",1,70,Light label condition issue,France,Sparkling,,FR,christophe mignon brut adn de meunier rose de saignee|2020|750
+11000456,2020,Christophe Mignon Brut ADN de Meunier Rose de Saignee,750ml,"France, Champagne",1,70,Light label condition issue,France,Sparkling,,FR,christophe mignon brut adn de meunier rose de saignee|2020|750
+11000457,2006,Cims de Porrera Priorat Pastelero de la Maria i en Valentí,750ml,"Spain, Cataluna, Priorato",1,80,,Spain,Red,,ES,cims de porrera priorat pastelero de la maria i en valenti|2006|750
+11007796,2000,Clerico Barolo Ciabot Mentin Ginestra,750ml,"Italy, Piedmont, Barolo",1,120,Light label condition issue,Italy,Red,,IT,clerico barolo ciabot mentin ginestra|2000|750
+11000458,2023,Clos Cibonne Tibouren Côtes de Provence Cuvée Spéciale des Vignettes,750ml,"France, Provence, Cotes de Provence",2,35,,France,Rose,Cibonne's Tibouren Vignettes is the house rosé; hedged Rose,FR,clos cibonne tibouren cotes de provence cuvee speciale des vignettes|2023|750
+11006538,2011,Clos des Papes Châteauneuf-du-Pape,750ml,"France, Rhône Valley, Southern Rhône",1,80,Light label condition issue,France,Red,,FR,clos des papes chateauneuf du pape|2011|750
+11007756,2016,Clos du Clocher,750ml,"France, Bordeaux, Pomerol",2,70,,France,Red,,FR,clos du clocher|2016|750
+11006323,2010,Clos la Coutale Cahors,750ml,"France, Southwest France, Cahors",10,25,,France,Red,,FR,clos la coutale cahors|2010|750
+11000758,2005,Clos Saint Michel Chateauneuf-du-Pape Cuvee Reservee,750ml,"France, Rhône Valley, Southern Rhône",1,30,"Light label condition issue
+Light writing on label
+Signed bottle",France,Red,,FR,clos saint michel chateauneuf du pape cuvee reservee|2005|750
+11000460,2020,Cume do Avia Dos Canotos,750ml,"Spain, Galicia",1,20,,Spain,Red,,ES,cume do avia dos canotos|2020|750
+11000783,2020,Delas Freres Cote Rotie Seigneur de Maugiron,750ml,"France, Rhône Valley, Northern Rhône",1,60,,France,Red,,FR,delas freres cote rotie seigneur de maugiron|2020|750
+11006316,2007,Descendientes de Jose Palacios Petalos del Bierzo,750ml,"Spain, Castilla-Leon, Bierzo",1,25,,Spain,Red,,ES,descendientes de jose palacios petalos del bierzo|2007|750
+11000818,2017,Domaine A. & P. de Villaine Bouzeron,750ml,"France, Burgundy, Côte Chalonnaise",1,35,Light label condition issue,France,White,Bouzeron is Aligoté,FR,domaine a and p de villaine bouzeron|2017|750
+11000461,2017,Domaine Andrée (Stéphane Erissé) Anjou Les Mines,750ml,"France, Loire Valley, Anjou",1,35,,France,Red,Les Mines is Cabernet Franc (found during valuation),FR,domaine andree stephane erisse anjou les mines|2017|750
+11000827,2019,Domaine Arlaud Morey-St-Denis Les Ruchots,750ml,"France, Burgundy, Côte d'Or",1,110,Light label condition issue,France,Red,,FR,domaine arlaud morey st denis les ruchots|2019|750
+11000462,2019,Domaine Belargus Anjou Les Quarts,750ml,"France, Loire Valley, Anjou",1,80,,France,White,Belargus makes only Chenin blanc,FR,domaine belargus anjou les quarts|2019|750
+11000463,2019,Domaine Belargus Anjou Veau,750ml,"France, Loire Valley, Anjou",1,80,,France,White,Belargus makes only Chenin blanc,FR,domaine belargus anjou veau|2019|750
+11000464,2019,Domaine d' E Croce (Yves Leccia) Patrimonio,750ml,"France, Corsica, Patrimonio",1,20,,France,Red,,FR,domaine d e croce yves leccia patrimonio|2019|750
+11000465,2022,Domaine Danjou-Banessy Côtes Catalanes Roboul,750ml,"France, Languedoc-Roussillon, Côtes Catalanes",1,20,Light label condition issue,France,Red,no colour word; hedged Red,FR,domaine danjou banessy cotes catalanes roboul|2022|750
+11000466,2022,Domaine Danjou-Banessy Côtes Catalanes Roboul,750ml,"France, Languedoc-Roussillon, Côtes Catalanes",1,20,,France,Red,no colour word; hedged Red,FR,domaine danjou banessy cotes catalanes roboul|2022|750
+11000467,2020,Domaine de Bellevue (Jérôme Bretaudeau) Vin de France Ornaté,750ml,France,1,30,,France,White,Bretaudeau is a Muscadet-area Melon house; hedged White,FR,domaine de bellevue jerome bretaudeau vin de france ornate|2020|750
+11000468,2021,Domaine de Bichery Les Terres Melees,750ml,"France, Champagne",1,60,Light capsule condition issue,France,Sparkling,,FR,domaine de bichery les terres melees|2021|750
+11006471,2001,Domaine De Cristia Châteauneuf-du-Pape,750ml,"France, Rhône Valley, Southern Rhône",1,35,,France,Red,,FR,domaine de cristia chateauneuf du pape|2001|750
+11000469,2010,Domaine de Ferrand Châteauneuf-du-Pape,750ml,"France, Rhône Valley, Southern Rhône",1,55,,France,Red,,FR,domaine de ferrand chateauneuf du pape|2010|750
+11006549,2012,Domaine de Ferrand Cotes du Rhone Cuvee Antique Vieilles Vignes,750ml,"France, Rhône Valley, Southern Rhône",12,20,,France,Red,,FR,domaine de ferrand cotes du rhone cuvee antique vieilles vignes|2012|750
+11006339,1998,Domaine de la Mordoree Lirac Cuvee de la Reine des Bois,750ml,"France, Rhône Valley, Southern Rhône",4,30,Label condition issue,France,Red,,FR,domaine de la mordoree lirac cuvee de la reine des bois|1998|750
+11006484,2006,Domaine de la Vougeraie Vougeot Clos du Prieure (Red),750ml,"France, Burgundy, Côte d'Or",2,70,,France,Red,,FR,domaine de la vougeraie vougeot clos du prieure red|2006|750
+11006483,2008,Domaine de la Vougeraie Vougeot Les Cras,750ml,"France, Burgundy, Côte d'Or",1,70,,France,Red,,FR,domaine de la vougeraie vougeot les cras|2008|750
+11000757,1998,Domaine de Marcoux Châteauneuf-du-Pape,750ml,"France, Rhône Valley, Southern Rhône",1,45,Light label condition issue,France,Red,,FR,domaine de marcoux chateauneuf du pape|1998|750
+11000471,2022,Domaine de Saint-Prefert Domaine Isabel Ferrando Cotes du Rhone Beatusille,750ml,"France, Rhône Valley, Southern Rhône",1,20,,France,Red,,FR,domaine de saint prefert domaine isabel ferrando cotes du rhone beatusille|2022|750
+11000472,2022,Domaine de Terrebrune Bandol Rosé,750ml,"France, Provence, Bandol",1,20,,France,Rose,,FR,domaine de terrebrune bandol rose|2022|750
+11000473,2019,Domaine de Valmengaux,750ml,"France, Bordeaux",1,20,,France,Red,,FR,domaine de valmengaux|2019|750
+11000474,2020,Domaine des Carlines Côtes du Jura En Beaumont Savagnin,750ml,"France, Jura, Cotes Du Jura",1,25,Light label condition issue,France,White,,FR,domaine des carlines cotes du jura en beaumont savagnin|2020|750
+11000475,2020,Domaine Des Tours Vin de Pays de Vaucluse Blanc Reserve,750ml,"France, Rhône Valley, Southern Rhône",1,75,Light capsule condition issue,France,White,,FR,domaine des tours vin de pays de vaucluse blanc reserve|2020|750
+11000476,2020,Domaine Des Tours Vin de Pays de Vaucluse Reserve,750ml,"France, Languedoc-Roussillon",1,80,,France,Red,,FR,domaine des tours vin de pays de vaucluse reserve|2020|750
+11000831,2019,Domaine du Collier Saumur Blanc,750ml,"France, Loire Valley, Saumur",2,70,Light label condition issue,France,White,,FR,domaine du collier saumur blanc|2019|750
+11000477,2009,Domaine du Coulet (Matthieu Barret) Cornas Billes Noires,750ml,"France, Rhône Valley, Northern Rhône",1,50,,France,Red,,FR,domaine du coulet matthieu barret cornas billes noires|2009|750
+11000478,2011,Domaine du Gros Nore Bandol,750ml,"France, Provence, Bandol",1,45,,France,Red,,FR,domaine du gros nore bandol|2011|750
+11007031,1987,Domaine du Vieux Lazaret Châteauneuf-du-Pape Blanc,750ml,"France, Rhône Valley, Southern Rhône",1,30,"Light capsule condition issue
+Light label condition issue",France,White,,FR,domaine du vieux lazaret chateauneuf du pape blanc|1987|750
+11007041,1993,Domaine Gabriel & Paul Jouard Chassagne-Montrachet Premier Cru,750ml,"France, Burgundy, Côte d'Or",2,50,"Capsule condition issue
+Light label condition issue",France,White,,FR,domaine gabriel and paul jouard chassagne montrachet premier cru|1993|750
+11000822,2017,Domaine Gerard Charvin Châteauneuf-du-Pape,750ml,"France, Rhône Valley, Southern Rhône",1,50,,France,Red,,FR,domaine gerard charvin chateauneuf du pape|2017|750
+11000479,2021,Domaine Grégoire Hoppenot Fleurie Clos de l'Armandier,750ml,"France, Beaujolais, Fleurie",1,30,Light label condition issue,France,Red,,FR,domaine gregoire hoppenot fleurie clos de l armandier|2021|750
+11000480,2022,Domaine Grégoire Hoppenot Morgon Corcelette,750ml,"France, Beaujolais, Morgon",1,25,,France,Red,,FR,domaine gregoire hoppenot morgon corcelette|2022|750
+11000481,2022,Domaine Grégoire Hoppenot Morgon Corcelette,750ml,"France, Beaujolais, Morgon",1,25,Light label condition issue,France,Red,,FR,domaine gregoire hoppenot morgon corcelette|2022|750
+11000482,2016,Domaine J.P & J.L. Jamet Cotes du Rhone,750ml,"France, Rhône Valley, Southern Rhône",1,40,,France,Red,,FR,domaine j p and j l jamet cotes du rhone|2016|750
+11007003,1996,Domaine Leflaive Puligny Montrachet,750ml,"France, Burgundy, Côte d'Or",2,95,"Capsule condition issue
+Light label condition issue",France,White,,FR,domaine leflaive puligny montrachet|1996|750
+11000484,2016,Domaine Les Monts Fournois Grand Cru Cote Millesime,750ml,"France, Champagne",1,75,Light capsule condition issue,France,Sparkling,,FR,domaine les monts fournois grand cru cote millesime|2016|750
+11000485,2022,Domaine Mee Godard Moulin-à-Vent Au Michelon,750ml,"France, Beaujolais, Moulin-a-Vent",1,35,Light label condition issue,France,Red,,FR,domaine mee godard moulin a vent au michelon|2022|750
+11000798,2018,Domaine Méo-Camuzet Vosne Romanee,750ml,"France, Burgundy, Côte d'Or",1,135,Light label condition issue,France,Red,,FR,domaine meo camuzet vosne romanee|2018|750
+11000835,NV,"Domaine Partagé Vin de Savoie Chez l'Odette, Jeffrey Albert Selection",750ml,"France, Savoie, Savoie-Bugey",1,40,Light label condition issue,France,White,Savoie Jacquère cuvée; hedged White,FR,domaine partage vin de savoie chez l odette jeffrey albert selection|NV|750
+11006583,2020,Domaine Pinson Chablis Les Clos,750ml,"France, Burgundy, Chablis",2,80,Light label condition issue,France,White,,FR,domaine pinson chablis les clos|2020|750
+11000487,2022,Domaine Vacheron Sancerre Le Pave,750ml,"France, Loire Valley, Centre-Loire",1,65,,France,White,,FR,domaine vacheron sancerre le pave|2022|750
+11000488,2022,Domaine Vacheron Sancerre Le Pave,750ml,"France, Loire Valley, Centre-Loire",1,65,,France,White,,FR,domaine vacheron sancerre le pave|2022|750
+11000489,2022,Domaine Vacheron Sancerre Les Garennes,750ml,"France, Loire Valley, Centre-Loire",1,60,,France,White,,FR,domaine vacheron sancerre les garennes|2022|750
+11000844,2018,Domaine Vacheron Sancerre Les Romains,750ml,"France, Loire Valley",1,50,Light label condition issue,France,White,,FR,domaine vacheron sancerre les romains|2018|750
+11000490,2022,Domaine Valma Fleurie La Madone,750ml,"France, Beaujolais, Fleurie",1,35,,France,Red,,FR,domaine valma fleurie la madone|2022|750
+11000491,2022,Domaine Valma Fleurie Les Labourons,750ml,"France, Beaujolais, Fleurie",1,35,,France,Red,,FR,domaine valma fleurie les labourons|2022|750
+11000492,2021,Domaine Valma Fleurie Les Labourons Prelude,750ml,"France, Beaujolais, Fleurie",1,30,,France,Red,,FR,domaine valma fleurie les labourons prelude|2021|750
+11000493,2021,Domaine Vico Clos Venturi Brama,750ml,"France, Corsica",1,35,,France,Red,,FR,domaine vico clos venturi brama|2021|750
+11000494,2021,Domaine Vico Clos Venturi Brama,750ml,"France, Corsica",1,35,Light label condition issue,France,Red,,FR,domaine vico clos venturi brama|2021|750
+11000495,2021,Domaine Vico Clos Venturi Brama,750ml,"France, Corsica",1,35,,France,Red,,FR,domaine vico clos venturi brama|2021|750
+11000782,2019,E. Guigal Chateau de Nalys Chateauneuf du Pape,750ml,"France, Rhône Valley, Southern Rhône",1,60,,France,Red,,FR,e guigal chateau de nalys chateauneuf du pape|2019|750
+11000497,NV,Egly-Ouriet Brut Premier Cru Les Vignes de Bisseuil,750ml,"France, Champagne",1,90,,France,Sparkling,,FR,egly ouriet brut premier cru les vignes de bisseuil|NV|750
+11007742,1998,Elio Altare Barolo Arborina,750ml,"Italy, Piedmont, Barolo",6,135,,Italy,Red,,IT,elio altare barolo arborina|1998|750
+11000404,2021,Elise Bougy Coteaux Champenois Blanc Sauver Ma Peau,750ml,"France, Champagne, Coteaux Champenois",1,150,,France,White,,FR,elise bougy coteaux champenois blanc sauver ma peau|2021|750
+11000405,2021,Elise Bougy Coteaux Champenois Oser Le Rosé,750ml,"France, Champagne, Coteaux Champenois",1,120,,France,Rose,,FR,elise bougy coteaux champenois oser le rose|2021|750
+11000406,NV,Elise Bougy Premier Cru Blanc De Noirs Le Mont Chainqueux,750ml,"France, Champagne",1,120,Light capsule condition issue,France,Sparkling,,FR,elise bougy premier cru blanc de noirs le mont chainqueux|NV|750
+11000851,2013,Elvio Cogno Barolo Ravera,750ml,"Italy, Piedmont, Barolo",1,70,Light label condition issue,Italy,Red,,IT,elvio cogno barolo ravera|2013|750
+11000407,NV,Emilien Feneuil Coteaux Champenois Chamery Pinot Noir,750ml,"France, Champagne, Coteaux Champenois",1,130,,France,Red,,FR,emilien feneuil coteaux champenois chamery pinot noir|NV|750
+11000408,2020,Emilien Feneuil Coteaux Champenois Les Maçonettes Rosé,750ml,"France, Champagne, Coteaux Champenois",1,110,Light label condition issue,France,Rose,,FR,emilien feneuil coteaux champenois les maconettes rose|2020|750
+11000500,2023,Emmanuel Rouget Bourgogne Aligoté,750ml,"France, Burgundy",1,50,Light label condition issue,France,White,,FR,emmanuel rouget bourgogne aligote|2023|750
+11000501,2023,Emmanuel Rouget Bourgogne Hautes-Côtes de Beaune Blanc,750ml,"France, Burgundy, Bourgogne",1,60,Light label condition issue,France,White,,FR,emmanuel rouget bourgogne hautes cotes de beaune blanc|2023|750
+11000828,2016,Envinate Migan Parcela La Habanera,750ml,"Spain, Canary Islands",1,60,Light label condition issue,Spain,Red,,ES,envinate migan parcela la habanera|2016|750
+11000829,2017,Envinate Migan Parcela La Habanera,750ml,"Spain, Canary Islands",1,50,Light label condition issue,Spain,Red,,ES,envinate migan parcela la habanera|2017|750
+11000506,2023,Envinate Ribeira Sacra Lousas Parcela Camiño Novo,750ml,"Spain, Galicia, Ribeira Sacra",1,50,,Spain,Red,,ES,envinate ribeira sacra lousas parcela camino novo|2023|750
+11000507,2022,Envinate Ribeira Sacra Lousas Parcela Rosende,750ml,"Spain, Galicia, Ribeira Sacra",1,40,,Spain,Red,,ES,envinate ribeira sacra lousas parcela rosende|2022|750
+11000799,2016,Envinate Ribeira Sacra Lousas Parcela Rosende,750ml,"Spain, Galicia, Ribeira Sacra",1,65,Light label condition issue,Spain,Red,,ES,envinate ribeira sacra lousas parcela rosende|2016|750
+11000508,2023,Envinate Ribeira Sacra Lousas Parcela Seoane,750ml,"Spain, Galicia, Ribeira Sacra",1,60,,Spain,Red,,ES,envinate ribeira sacra lousas parcela seoane|2023|750
+11000509,2022,Envinate Ribeira Sacra Lousas Viña de Aldea,750ml,"Spain, Galicia, Ribeira Sacra",1,35,,Spain,Red,,ES,envinate ribeira sacra lousas vina de aldea|2022|750
+11000510,2023,Envinate Taganan Blanco,750ml,"Spain, Canary Islands",1,40,,Spain,White,,ES,envinate taganan blanco|2023|750
+11000511,2023,Envinate Taganan Parcela Margalagua,750ml,"Spain, Canary Islands",1,55,,Spain,Red,,ES,envinate taganan parcela margalagua|2023|750
+11000512,2022,Eolia Bianco M Salina Malvasia,750ml,"Italy, Sicily, Salina",1,40,,Italy,White,,IT,eolia bianco m salina malvasia|2022|750
+11000513,2021,Eolia Bianco V Salina Malvasia,750ml,"Italy, Sicily, Salina",1,40,,Italy,White,,IT,eolia bianco v salina malvasia|2021|750
+11000514,NV,Etienne Sandrin Extra Brut Mouille-Brant,750ml,"France, Champagne",1,80,,France,Sparkling,,FR,etienne sandrin extra brut mouille brant|NV|750
+11000789,2019,Etienne Sauzet Puligny-Montrachet La Garenne,750ml,"France, Burgundy, Côte d'Or",1,140,,France,White,,FR,etienne sauzet puligny montrachet la garenne|2019|750
+11001233,2017,Fait Main Todeschini Asteria Vineyard,750ml,"France, Bordeaux, St.-Émilion",1,60,,France,Red,,FR,fait main todeschini asteria vineyard|2017|750
+11001248,2016,Fait Main Todeschini Asteria Vineyard,750ml,"France, Bordeaux, St.-Émilion",3,55,,France,Red,,FR,fait main todeschini asteria vineyard|2016|750
+11000516,2022,Filipa Pato & William Wouters Nossa Tola White,750ml,"Portugal, Bairrada",1,25,,Portugal,White,,PT,filipa pato and william wouters nossa tola white|2022|750
+11000832,2016,Finca Allende Rioja Mingortiz,750ml,"Spain, Rioja",1,50,Light label condition issue,Spain,Red,,ES,finca allende rioja mingortiz|2016|750
+11006353,2003,Fossacolle Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",1,40,,Italy,Red,,IT,fossacolle brunello di montalcino|2003|750
+11006354,2003,Fossacolle Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",2,40,Light label condition issue,Italy,Red,,IT,fossacolle brunello di montalcino|2003|750
+11007750,2007,Francesco Rinaldi & Figli Barolo Brunate,750ml,"Italy, Piedmont, Barolo",2,65,,Italy,Red,,IT,francesco rinaldi and figli barolo brunate|2007|750
+11007753,2007,Francesco Rinaldi & Figli Barolo Cannubbio,750ml,"Italy, Piedmont, Barolo",2,95,,Italy,Red,,IT,francesco rinaldi and figli barolo cannubbio|2007|750
+11000841,2015,Francis Boulard Extra Brut Blanc de Blancs Vieilles Vignes,750ml,"France, Champagne",1,50,,France,Sparkling,,FR,francis boulard extra brut blanc de blancs vieilles vignes|2015|750
+11000834,2017,Frank Cornelissen Nerello Mascalese Susucaru,750ml,"Italy, Sicily, Terre Siciliane",1,40,,Italy,Red,,IT,frank cornelissen nerello mascalese susucaru|2017|750
+11007783,2001,Fratelli Revello Barolo Rocche dell'Annunziata,750ml,"Italy, Piedmont, Barolo",1,60,Light label condition issue,Italy,Red,,IT,fratelli revello barolo rocche dell annunziata|2001|750
+11007743,2007,Fratelli Revello Barolo Vigna Conca,750ml,"Italy, Piedmont, Barolo",10,50,,Italy,Red,,IT,fratelli revello barolo vigna conca|2007|750
+11007782,2004,Fratelli Revello Barolo Vigna Conca,750ml,"Italy, Piedmont, Barolo",1,50,,Italy,Red,,IT,fratelli revello barolo vigna conca|2004|750
+11000517,NV,Frederic Savart Extra Brut Premier Cru l'Ouverture,750ml,"France, Champagne",1,65,,France,Sparkling,,FR,frederic savart extra brut premier cru l ouverture|NV|750
+11007805,1998,G. Corino Barolo Vigneto Arborina,750ml,"Italy, Piedmont, Barolo",6,50,,Italy,Red,,IT,g corino barolo vigneto arborina|1998|750
+11006584,1995,G. Robin Chablis Les Clos Reserve Cuvee Unique,750ml,"France, Burgundy, Chablis",2,55,,France,White,,FR,g robin chablis les clos reserve cuvee unique|1995|750
+11006837,2017,G.D. Vajra Barolo Ravera,750ml,"Italy, Piedmont, Barolo",1,55,,Italy,Red,,IT,g d vajra barolo ravera|2017|750
+11006545,2020,G.D. Vajra Langhe Nebbiolo Claré J.C.,750ml,"Italy, Piedmont, Langhe",12,20,,Italy,Red,,IT,g d vajra langhe nebbiolo clare j c|2020|750
+11006500,NV,G.H. Mumm Cordon Rouge Brut Greenwich Meridian 2000,750ml,"France, Champagne",1,45,,France,Sparkling,,FR,g h mumm cordon rouge brut greenwich meridian 2000|NV|750
+11000518,2021,Gaetano Carboni Trebbiano d'Abruzzo Amorotti,750ml,"Italy, Abruzzo, Trebbiano d'Abruzzo",1,30,,Italy,White,,IT,gaetano carboni trebbiano d abruzzo amorotti|2021|750
+11006863,2003,Gaja Barolo Dagromis,750ml,"Italy, Piedmont, Barolo",1,100,,Italy,Red,,IT,gaja barolo dagromis|2003|750
+11006890,2003,Gaja Barolo Dagromis,750ml,"Italy, Piedmont, Barolo",1,100,Base neck fill,Italy,Red,,IT,gaja barolo dagromis|2003|750
+11006838,2003,Gaja Ca'Marcanda Magari,750ml,"Italy, Tuscany",1,55,,Italy,Red,,IT,gaja ca marcanda magari|2003|750
+11006862,2006,Gaja Ca'Marcanda Magari,750ml,"Italy, Tuscany",1,50,"Light capsule condition issue
+Light label condition issue",Italy,Red,,IT,gaja ca marcanda magari|2006|750
+11000797,2018,Gerard Raphet Clos de la Roche Vieilles Vignes,750ml,"France, Burgundy, Côte d'Or",1,150,,France,Red,,FR,gerard raphet clos de la roche vieilles vignes|2018|750
+11006548,2018,Giacomo Borgogno & Figli Barbera d'Alba,750ml,"Italy, Piedmont, Barbera di Alba",12,20,,Italy,Red,,IT,giacomo borgogno and figli barbera d alba|2018|750
+11006554,2018,Giacomo Borgogno & Figli Barbera d'Alba,750ml,"Italy, Piedmont, Barbera di Alba",4,20,Light label condition issue,Italy,Red,,IT,giacomo borgogno and figli barbera d alba|2018|750
+11007763,2003,Giacomo Grimaldi Barolo Le Coste,1.5ltr,"Italy, Piedmont, Barolo",1,60,,Italy,Red,,IT,giacomo grimaldi barolo le coste|2003|1500
+11007823,2008,"Giacomo Grimaldi Barolo Le Coste 1-bottle Lot, Wood Case",1.5ltr,"Italy, Piedmont, Barolo",3,100,,Italy,Red,,IT,giacomo grimaldi barolo le coste 1 bottle lot wood case|2008|1500
+11000792,2016,Giovanni Rosso Barolo La Serra,750ml,"Italy, Piedmont, Barolo",1,75,Light label condition issue,Italy,Red,,IT,giovanni rosso barolo la serra|2016|750
+11000521,2021,Girolamo Russo Etna Rosso Feudo di Mezzo,750ml,"Italy, Sicily, Etna",1,40,,Italy,Red,,IT,girolamo russo etna rosso feudo di mezzo|2021|750
+11000522,2022,Gustinella Jungimmune Rosato,750ml,"Italy, Sicily, Etna",1,20,,Italy,Rose,,IT,gustinella jungimmune rosato|2022|750
+11000523,2021,Guy Breton Côte de Brouilly,750ml,"France, Beaujolais, Côte de Brouilly",1,30,,France,Red,,FR,guy breton cote de brouilly|2021|750
+11000819,2019,Guy Breton Morgon P'tit Max,750ml,"France, Beaujolais, Morgon",1,40,,France,Red,,FR,guy breton morgon p tit max|2019|750
+11006535,1998,I Paglieri - Roagna Barbaresco Paje,750ml,"Italy, Piedmont, Barbaresco",1,115,Light label condition issue,Italy,Red,,IT,i paglieri roagna barbaresco paje|1998|750
+11000530,2021,Ignios Origenes Babosa Negro,750ml,"Spain, Canary Islands, Ycoden Daute Isora",1,30,,Spain,Red,,ES,ignios origenes babosa negro|2021|750
+11000531,2021,Ignios Origenes Babosa Negro,750ml,"Spain, Canary Islands, Ycoden Daute Isora",1,30,Light label condition issue,Spain,Red,,ES,ignios origenes babosa negro|2021|750
+11007741,2016,Il Poggione Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",6,75,,Italy,Red,,IT,il poggione brunello di montalcino|2016|750
+11000853,2018,Isole e Olena Cepparello,750ml,"Italy, Tuscany",1,80,,Italy,Red,,IT,isole e olena cepparello|2018|750
+11000409,NV,Jacquesson & Fils Brut Cuvée No. 742 Degorgement Tardif,750ml,"France, Champagne",1,115,"Light capsule condition issue
+Light label condition issue",France,Sparkling,,FR,jacquesson and fils brut cuvee no 742 degorgement tardif|NV|750
+11000785,2018,Jean-Claude Ramonet Bouzeron,750ml,"France, Burgundy, Côte Chalonnaise",1,50,,France,White,Bouzeron is Aligoté,FR,jean claude ramonet bouzeron|2018|750
+11000536,2021,Jean-Louis Chave Saint-Joseph,750ml,"France, Rhône Valley, Northern Rhône",1,65,,France,Red,,FR,jean louis chave saint joseph|2021|750
+11000537,2022,Jean-Louis Chave Saint-Joseph,750ml,"France, Rhône Valley, Northern Rhône",1,70,,France,Red,,FR,jean louis chave saint joseph|2022|750
+11000538,NV,Jo Landron Atmospheres Brut,750ml,"France, Loire Valley",2,20,,France,Sparkling,,FR,jo landron atmospheres brut|NV|750
+11000793,2019,Joseph Colin Saint-Aubin Compendium,750ml,"France, Burgundy, Côte d'Or",1,55,Light label condition issue,France,White,Saint-Aubin white house,FR,joseph colin saint aubin compendium|2019|750
+11000790,2016,Joseph Drouhin Beaune Clos des Mouches,750ml,"France, Burgundy, Côte d'Or",1,140,,France,Red,"made red and white, no colour word; hedged Red",FR,joseph drouhin beaune clos des mouches|2016|750
+11000842,2014,Kuentz-Bas Riesling Eichberg Trois Chateaux,750ml,"France, Alsace, Eichberg",1,30,Label condition issue,France,White,,FR,kuentz bas riesling eichberg trois chateaux|2014|750
+11000543,NV,La Caravelle Brut Cuvee Nina,750ml,"France, Champagne",2,30,,France,Sparkling,,FR,la caravelle brut cuvee nina|NV|750
+11000544,2020,La Croix de Beaucaillou,750ml,"France, Bordeaux, St.-Julien",1,55,,France,Red,,FR,la croix de beaucaillou|2020|750
+11000545,2015,La Granja Nuestra Señora de Remelluri Rioja Blanco,750ml,"Spain, Rioja",1,60,,Spain,White,,ES,la granja nuestra senora de remelluri rioja blanco|2015|750
+11000546,2009,La Granja Nuestra Señora de Remelluri Rioja Reserva,750ml,"Spain, Rioja",1,40,,Spain,Red,,ES,la granja nuestra senora de remelluri rioja reserva|2009|750
+11000548,2016,La Granja Nuestra Señora de Remelluri Rioja Reserva,750ml,"Spain, Rioja",1,30,,Spain,Red,,ES,la granja nuestra senora de remelluri rioja reserva|2016|750
+11000551,2021,La Porte Saint Jean Saumur Les Cormiers,750ml,"France, Loire Valley, Saumur",1,50,,France,Red,,FR,la porte saint jean saumur les cormiers|2021|750
+11000552,NV,La Rogerie (Famille Petit-Boxler) Pinots Reserve Perpetuelle Niedermorschwihr,750ml,"France, Alsace",1,45,,France,White,Alsace Pinot blend (blanc/gris/auxerrois); hedged White,FR,la rogerie famille petit boxler pinots reserve perpetuelle niedermorschwihr|NV|750
+11000553,2022,La Rogerie (Famille Petit-Boxler) Riesling Sommerberg,750ml,"France, Alsace, Sommerberg",1,50,,France,White,,FR,la rogerie famille petit boxler riesling sommerberg|2022|750
+11000554,2022,La Rogerie (Famille Petit-Boxler) Riesling Turckheim Schneid,750ml,"France, Alsace",1,35,,France,White,,FR,la rogerie famille petit boxler riesling turckheim schneid|2022|750
+11006501,2001,Lopez de Heredia Rioja Vina Tondonia Reserva,750ml,"Spain, Rioja",2,120,,Spain,Red,,ES,lopez de heredia rioja vina tondonia reserva|2001|750
+11006860,2017,Louis Latour Chassagne-Montrachet,750ml,"France, Burgundy, Côte d'Or",1,75,Light label condition issue,France,White,,FR,louis latour chassagne montrachet|2017|750
+11006861,2023,Louis Latour Chassagne-Montrachet,750ml,"France, Burgundy, Côte d'Or",1,75,,France,White,,FR,louis latour chassagne montrachet|2023|750
+11001167,1997,Luce della Vite Toscana Luce,750ml,"Italy, Tuscany",1,70,Base neck fill,Italy,Red,,IT,luce della vite toscana luce|1997|750
+11007759,2011,Luigi Pira Barolo Vigna  Marenca,750ml,"Italy, Piedmont, Barolo",1,65,,Italy,Red,,IT,luigi pira barolo vigna marenca|2011|750
+11007760,1998,Luigi Pira Barolo Vigna  Marenca,750ml,"Italy, Piedmont, Barolo",2,65,,Italy,Red,,IT,luigi pira barolo vigna marenca|1998|750
+11007761,1998,Luigi Pira Barolo Vigna  Marenca,750ml,"Italy, Piedmont, Barolo",7,65,Base neck fill,Italy,Red,,IT,luigi pira barolo vigna marenca|1998|750
+11007762,1998,Luigi Pira Barolo Vigna  Marenca,750ml,"Italy, Piedmont, Barolo",1,65,Very top shoulder fill,Italy,Red,,IT,luigi pira barolo vigna marenca|1998|750
+11000560,2009,Luis Pato Bairrada Vinha Barrio,750ml,"Portugal, Bairrada",1,55,,Portugal,Red,,PT,luis pato bairrada vinha barrio|2009|750
+11000561,2022,Luis Pato Quinta do Ribeirinho Branco,750ml,"Portugal, Bairrada",1,45,,Portugal,White,,PT,luis pato quinta do ribeirinho branco|2022|750
+11000562,2000,Luis Pato Vinho Reigonal Beiras Quinta do Moinho,750ml,"Portugal, Beiras",1,45,,Portugal,Red,,PT,luis pato vinho reigonal beiras quinta do moinho|2000|750
+11000563,NV,Luis Pérez Vina el Corregidor de Carrascal Espumoso,750ml,"Spain, Andalucia",1,25,Light capsule condition issue,Spain,Sparkling,Espumoso,ES,luis perez vina el corregidor de carrascal espumoso|NV|750
+11000564,2021,M. Ant. de la Riva San Cayetano Macharnudo,750ml,"Spain, Andalucia, Cádiz.",1,45,,Spain,White,unfortified Palomino table wine,ES,m ant de la riva san cayetano macharnudo|2021|750
+11006307,2010,M. Chapoutier Domaine de Bila-Haut Occultum Lapidem,750ml,"France, Languedoc-Roussillon, Cotes du Roussillon",11,35,,France,Red,,FR,m chapoutier domaine de bila haut occultum lapidem|2010|750
+11006350,2009,M. Chapoutier Domaine de Bila-Haut Occultum Lapidem,750ml,"France, Languedoc-Roussillon, Cotes du Roussillon",1,25,,France,Red,,FR,m chapoutier domaine de bila haut occultum lapidem|2009|750
+11006344,2008,M. Marengo Barbera d'Alba Vigna Pugnane,750ml,"Italy, Piedmont, Barbera di Alba",1,20,,Italy,Red,,IT,m marengo barbera d alba vigna pugnane|2008|750
+11007739,2008,M. Marengo Barolo Bricco Viole,750ml,"Italy, Piedmont, Barolo",5,55,,Italy,Red,,IT,m marengo barolo bricco viole|2008|750
+11006983,2001,"M. Marengo Barolo Brunate 1-bottle Lot, Wood Case",1.5ltr,"Italy, Piedmont, Barolo",1,150,,Italy,Red,,IT,m marengo barolo brunate 1 bottle lot wood case|2001|1500
+11007728,2006,M. Marengo Barolo Vecchia Vigna delle Brunate,750ml,"Italy, Piedmont, Barolo",5,60,,Italy,Red,,IT,m marengo barolo vecchia vigna delle brunate|2006|750
+11000565,2023,Maccario - Dringenberg Rossese Dolceacqua,750ml,"Italy, Liguria, Rossese di Dolceacqua/ Dolceacqua",1,25,,Italy,Red,,IT,maccario dringenberg rossese dolceacqua|2023|750
+11000567,2018,Manuel Moldes Acios Mouros Tinto,750ml,"Spain, Galicia, Rías Baixas",1,35,,Spain,Red,,ES,manuel moldes acios mouros tinto|2018|750
+11000568,2018,Manuel Moldes Acios Mouros Tinto,750ml,"Spain, Galicia, Rías Baixas",1,35,Light label condition issue,Spain,Red,,ES,manuel moldes acios mouros tinto|2018|750
+11000569,2008,Marcel Deiss Rotenberg,750ml,"France, Alsace",1,40,Light label condition issue,France,White,"Alsace field blend, white",FR,marcel deiss rotenberg|2008|750
+11000570,2023,Marcel Lapierre Morgon,750ml,"France, Beaujolais, Morgon",1,35,Light label condition issue,France,Red,,FR,marcel lapierre morgon|2023|750
+11000573,NV,Marie-Courtin Extra Brut Resonance,750ml,France,1,55,Light capsule condition issue,France,Sparkling,,FR,marie courtin extra brut resonance|NV|750
+11000575,NV,Marinho Tube,750ml,"Portugal, Lisboa",1,25,Light label condition issue,Portugal,Red,"Lisboa natural wine, no colour word; hedged Red",PT,marinho tube|NV|750
+11000576,NV,Marinho Tube,750ml,"Portugal, Lisboa",1,25,,Portugal,Red,"Lisboa natural wine, no colour word; hedged Red",PT,marinho tube|NV|750
+11006581,2023,Mas de Daumas Gassac Saint-Guilhem-le-Desert (Blanc),750ml,"France, Languedoc-Roussillon",1,45,,France,White,,FR,mas de daumas gassac saint guilhem le desert blanc|2023|750
+11006582,2023,Mas de Daumas Gassac Saint-Guilhem-le-Desert (Blanc),750ml,"France, Languedoc-Roussillon",2,45,Light label condition issue,France,White,,FR,mas de daumas gassac saint guilhem le desert blanc|2023|750
+11007781,2001,Mauro Veglio Barolo Arborina,750ml,"Italy, Piedmont, Barolo",1,45,"Capsule condition issue
+Light label condition issue",Italy,Red,,IT,mauro veglio barolo arborina|2001|750
+11007766,2004,Mauro Veglio Barolo Rocche dell' Annunziata,750ml,"Italy, Piedmont, Barolo",3,75,,Italy,Red,,IT,mauro veglio barolo rocche dell annunziata|2004|750
+11000580,2018,Maxime Magnon Corbières Rozeta,750ml,"France, Languedoc-Roussillon, Corbieres",1,30,,France,Red,,FR,maxime magnon corbieres rozeta|2018|750
+11007730,1998,Mazzei Siepi,750ml,"Italy, Tuscany",3,55,Very top shoulder fill,Italy,Red,,IT,mazzei siepi|1998|750
+11007769,1998,Mazzei Siepi,750ml,"Italy, Tuscany",2,55,Base neck fill,Italy,Red,,IT,mazzei siepi|1998|750
+11007770,1997,Mazzei Siepi,750ml,"Italy, Tuscany",1,55,Base neck fill,Italy,Red,,IT,mazzei siepi|1997|750
+11000581,NV,Mixtura Green Label Blanco,750ml,"Spain, Galicia",1,20,,Spain,White,,ES,mixtura green label blanco|NV|750
+11000583,2020,Mixtura Green Label Blanco,750ml,"Spain, Galicia",1,20,,Spain,White,,ES,mixtura green label blanco|2020|750
+11000584,2021,Mixtura Green Label Blanco,750ml,"Spain, Galicia",1,20,,Spain,White,,ES,mixtura green label blanco|2021|750
+11007802,2001,Mocali Brunello di Montalcino Vigna delle Raunate Riserva,750ml,"Italy, Tuscany, Brunello di Montalcino",1,70,Label condition issue,Italy,Red,,IT,mocali brunello di montalcino vigna delle raunate riserva|2001|750
+11006352,1996,Moccagatta Barbaresco Bric Balin,750ml,"Italy, Piedmont, Barbaresco",1,80,Light label condition issue,Italy,Red,,IT,moccagatta barbaresco bric balin|1996|750
+11006355,1996,Moccagatta Barbaresco Cole,750ml,"Italy, Piedmont, Barbaresco",3,75,Light label condition issue,Italy,Red,,IT,moccagatta barbaresco cole|1996|750
+11007736,1997,Montevetrano,750ml,"Italy, Campania, Colli di Salerno",4,80,"Light capsule condition issue
+Light label condition issue",Italy,Red,,IT,montevetrano|1997|750
+11007737,1998,Montevetrano,750ml,"Italy, Campania, Colli di Salerno",2,60,,Italy,Red,,IT,montevetrano|1998|750
+11007795,1999,Montevetrano,750ml,"Italy, Campania, Colli di Salerno",1,60,Light label condition issue,Italy,Red,,IT,montevetrano|1999|750
+11000830,2021,Morey-Coffinet Chassagne-Montrachet,750ml,"France, Burgundy, Côte d'Or",1,85,,France,White,,FR,morey coffinet chassagne montrachet|2021|750
+11000588,2022,Muchada-Leclapart Univers,750ml,"Spain, Andalucia",1,35,"Light capsule condition issue
+Light label condition issue",Spain,White,Sanlúcar unfortified Palomino,ES,muchada leclapart univers|2022|750
+11000760,NV,Nicolas Feuillatte Brut,750ml,"France, Champagne",5,35,,France,Sparkling,,FR,nicolas feuillatte brut|NV|750
+11000765,NV,Nicolas Feuillatte Cuvee Gastronomie Brut Reserve,750ml,"France, Champagne",1,30,,France,Sparkling,,FR,nicolas feuillatte cuvee gastronomie brut reserve|NV|750
+11000414,2021,Nicolas Joly Savennieres Clos De La Coulee De Serrant,750ml,"France, Loire Valley, Anjou",1,100,Light label condition issue,France,White,,FR,nicolas joly savennieres clos de la coulee de serrant|2021|750
+11000590,2007,Nikolaihof Im Weingebirge Gruner Veltliner Smaragd,750ml,"Austria, Niederosterreich, Wachau",1,30,Light label condition issue,Austria,White,,AT,nikolaihof im weingebirge gruner veltliner smaragd|2007|750
+11000591,2007,Nikolaihof Im Weingebirge Gruner Veltliner Smaragd,750ml,"Austria, Niederosterreich, Wachau",1,30,,Austria,White,,AT,nikolaihof im weingebirge gruner veltliner smaragd|2007|750
+11000415,1999,Nikolaihof Steinriesler Riesling,750ml,"Austria, Niederosterreich, Wachau",1,125,,Austria,White,,AT,nikolaihof steinriesler riesling|1999|750
+11006875,2014,Nomine-Renard Special Club Brut Millesime,750ml,"France, Champagne",3,90,,France,Sparkling,,FR,nomine renard special club brut millesime|2014|750
+11006360,2007,Nugnes Falerno del Massico Riserva Caleno,750ml,"Italy, Campania, Falerno del Massico",4,20,Very top shoulder fill,Italy,Red,,IT,nugnes falerno del massico riserva caleno|2007|750
+11000593,NV,Oudiette x Filles Extra Brut Uni Terre,750ml,"France, Champagne",1,65,Light label condition issue,France,Sparkling,,FR,oudiette x filles extra brut uni terre|NV|750
+11000594,2022,Pablo Matallna La Bardona Vinas del Norte,750ml,"Spain, Canary Islands",1,25,,Spain,Red,"Canary, no colour word; hedged Red",ES,pablo matallna la bardona vinas del norte|2022|750
+11000596,2019,Padelletti Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",1,50,,Italy,Red,,IT,padelletti brunello di montalcino|2019|750
+11006341,2005,Paitin de Pasquero(Elia) Barbaresco Sori Paitin,750ml,"Italy, Piedmont, Barbaresco",1,85,,Italy,Red,,IT,paitin de pasquero elia barbaresco sori paitin|2005|750
+11006561,2015,"Pala Isola dei Nuraghi S'Arai 6-bottle Lot, Wood Case",750ml,"Italy, Sardinia, Isola dei Nuraghi",1,150,,Italy,Red,,IT,pala isola dei nuraghi s arai 6 bottle lot wood case|2015|750
+11006562,2015,"Pala Isola dei Nuraghi S'Arai 6-bottle Lot, Wood Case",750ml,"Italy, Sardinia, Isola dei Nuraghi",1,150,,Italy,Red,,IT,pala isola dei nuraghi s arai 6 bottle lot wood case|2015|750
+11006547,2019,Palazzo Maffei Amarone Della Valpolicella,750ml,"Italy, Veneto, Amarone della Valpolicella",12,25,,Italy,Red,,IT,palazzo maffei amarone della valpolicella|2019|750
+11006546,2019,Palazzo Maffei Ripasso della Valpolicella Superiore,750ml,"Italy, Veneto, Valpolicella Ripasso",12,20,,Italy,Red,,IT,palazzo maffei ripasso della valpolicella superiore|2019|750
+11006343,2007,Paolo Bea Umbria Rosso San Valentino,750ml,"Italy, Umbria",1,65,Light label condition issue,Italy,Red,,IT,paolo bea umbria rosso san valentino|2007|750
+11006944,2001,Paolo Scavino Barolo Bric del Fiasc,750ml,"Italy, Piedmont, Barolo",1,105,,Italy,Red,,IT,paolo scavino barolo bric del fiasc|2001|750
+11006968,2001,Paolo Scavino Barolo Bric del Fiasc,750ml,"Italy, Piedmont, Barolo",2,105,Light label condition issue,Italy,Red,,IT,paolo scavino barolo bric del fiasc|2001|750
+11007789,1997,Paolo Scavino Barolo Carobric,750ml,"Italy, Piedmont, Barolo",1,140,"Light capsule condition issue
+Light label condition issue",Italy,Red,,IT,paolo scavino barolo carobric|1997|750
+11007790,1997,Paolo Scavino Barolo Carobric,750ml,"Italy, Piedmont, Barolo",1,140,,Italy,Red,,IT,paolo scavino barolo carobric|1997|750
+11000598,2017,Pedro Balda Majuelo de la Nava,750ml,"Spain, Rioja",1,45,"Light capsule condition issue
+Light label condition issue",Spain,Red,,ES,pedro balda majuelo de la nava|2017|750
+11000599,2017,Pedro Balda Majuelo de la Nava,750ml,"Spain, Rioja",1,45,Light label condition issue,Spain,Red,,ES,pedro balda majuelo de la nava|2017|750
+11000600,2021,Pedro Mendez Tres Vellas,750ml,"Spain, Galicia",1,50,,Spain,Red,"Galicia, no colour word; hedged Red",ES,pedro mendez tres vellas|2021|750
+11000601,2023,Pedro Mendez Vino Branco do Val,750ml,"Spain, Galicia",1,25,,Spain,White,,ES,pedro mendez vino branco do val|2023|750
+11000602,NV,Pedro Mendez Xuntanza,750ml,"Spain, Galicia",1,25,,Spain,Red,"Galicia, no colour word; hedged Red",ES,pedro mendez xuntanza|NV|750
+11000769,2006,Perrier-Jouet Fleur de Champagne Brut Cuvee Belle Epoque,750ml,"France, Champagne",1,145,,France,Sparkling,,FR,perrier jouet fleur de champagne brut cuvee belle epoque|2006|750
+11000603,NV,Perrier-Jouet Grand Brut (Label #7),750ml,"France, Champagne",1,40,Light label condition issue,France,Sparkling,,FR,perrier jouet grand brut label 7|NV|750
+11007904,2007,Pertimali Brunello di Montalcino Sassetti Livio,750ml,"Italy, Tuscany, Brunello di Montalcino",3,60,,Italy,Red,,IT,pertimali brunello di montalcino sassetti livio|2007|750
+11000607,2022,Pettinella Tauma Cerasuolo d'Abruzzo Rosato,750ml,"Italy, Abruzzo, Montepulciano d'Abruzzo",1,25,,Italy,Rose,,IT,pettinella tauma cerasuolo d abruzzo rosato|2022|750
+11000608,2019,Pian dell'Orino Brunello di Montalcino Vigneti del Versante,750ml,"Italy, Tuscany, Brunello di Montalcino",1,75,,Italy,Red,,IT,pian dell orino brunello di montalcino vigneti del versante|2019|750
+11000804,2012,Pierre Gimonnet Brut Premier Cru Gastronome Blanc de Blancs,750ml,"France, Champagne",1,45,,France,Sparkling,,FR,pierre gimonnet brut premier cru gastronome blanc de blancs|2012|750
+11007040,1985,Pierre Morey Meursault Les Tessons,750ml,"France, Burgundy, Côte d'Or",1,45,"Light capsule condition issue
+Light label condition issue",France,White,,FR,pierre morey meursault les tessons|1985|750
+11006553,2018,Poggio Salvi Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",6,30,,Italy,Red,,IT,poggio salvi brunello di montalcino|2018|750
+11000811,2015,Pol Roger Blanc de Blancs,750ml,"France, Champagne",1,100,,France,Sparkling,,FR,pol roger blanc de blancs|2015|750
+11000809,2013,Pol Roger Brut,750ml,"France, Champagne",1,90,,France,Sparkling,,FR,pol roger brut|2013|750
+11000613,NV,Pol Roger Brut Réserve,750ml,"France, Champagne",1,45,,France,Sparkling,,FR,pol roger brut reserve|NV|750
+11000810,2018,Pol Roger Rosé,750ml,"France, Champagne",1,85,,France,Sparkling,,FR,pol roger rose|2018|750
+11007072,1953,Pommery & Greno Brut,375ml,"France, Champagne",1,100,"Heavy capsule condition issue
+Label condition issue",France,Sparkling,,FR,pommery and greno brut|1953|375
+11000614,2001,Prager Weissenkirchen Smaragd Achleiten Riesling,750ml,"Austria, Niederosterreich, Wachau",1,55,,Austria,White,,AT,prager weissenkirchen smaragd achleiten riesling|2001|750
+11000615,2021,Quinta da Carolina Xis,750ml,"Portugal, Douro",1,25,,Portugal,Red,,PT,quinta da carolina xis|2021|750
+11000616,2018,Quinta Do Javali Clos Fonte do Santo Stone Vineyard Tinto,750ml,"Portugal, Douro",1,20,,Portugal,Red,,PT,quinta do javali clos fonte do santo stone vineyard tinto|2018|750
+11000617,2018,Quinta Do Javali Clos Fonte do Santo Stone Vineyard Tinto,750ml,"Portugal, Douro",1,20,Light label condition issue,Portugal,Red,,PT,quinta do javali clos fonte do santo stone vineyard tinto|2018|750
+11006317,2004,Quinta do Vale Meao Dona Maria Casa de Casal de Loivos,750ml,"Portugal, Douro",1,25,Light label condition issue,Portugal,Red,,PT,quinta do vale meao dona maria casa de casal de loivos|2004|750
+11006318,2005,Quinta do Vale Meao Meandro,750ml,"Portugal, Douro",1,25,Light label condition issue,Portugal,Red,,PT,quinta do vale meao meandro|2005|750
+11000843,2020,Remoissenet Pere & Fils Puligny-Montrachet La Garenne,750ml,"France, Burgundy, Côte d'Or",1,105,Light label condition issue,France,White,,FR,remoissenet pere and fils puligny montrachet la garenne|2020|750
+11006885,2010,Réserve de la Comtesse,750ml,"France, Bordeaux, Pauillac",1,70,Light label condition issue,France,Red,,FR,reserve de la comtesse|2010|750
+11000621,2019,Robert Barbichon Rosé de Saignée,750ml,"France, Champagne, Côte des Bar",1,40,,France,Sparkling,,FR,robert barbichon rose de saignee|2019|750
+11000622,2019,Robert Barbichon Rosé de Saignée,750ml,"France, Champagne, Côte des Bar",1,40,Light label condition issue,France,Sparkling,,FR,robert barbichon rose de saignee|2019|750
+11000623,2017,Roc D'Anglade Vin de Pays du Gard,750ml,"France, Languedoc-Roussillon, Costieres de Nimes",1,25,,France,Red,,FR,roc d anglade vin de pays du gard|2017|750
+11000625,NV,Ruinart Brut Blanc de Blancs,750ml,"France, Champagne",2,70,,France,Sparkling,,FR,ruinart brut blanc de blancs|NV|750
+11000626,NV,Ruinart Brut Rosé,375ml,"France, Champagne",2,45,,France,Sparkling,,FR,ruinart brut rose|NV|375
+11000767,NV,Ruinart Brut Rosé,750ml,"France, Champagne",1,70,,France,Sparkling,,FR,ruinart brut rose|NV|750
+11007754,2016,San Giusto a Rentennano Chianti Classico Riserva Le Baroncole,750ml,"Italy, Tuscany, Chianti Classico",8,75,,Italy,Red,,IT,san giusto a rentennano chianti classico riserva le baroncole|2016|750
+11006326,2008,Sierra Cantabria Rioja Reserva Unica,750ml,"Spain, Rioja",1,30,,Spain,Red,,ES,sierra cantabria rioja reserva unica|2008|750
+11007793,2010,Silvio Grasso Barolo Bricco Manzoni,750ml,"Italy, Piedmont, Barolo",1,60,,Italy,Red,,IT,silvio grasso barolo bricco manzoni|2010|750
+11007775,2004,Silvio Grasso Barolo Ciabot Manzoni,750ml,"Italy, Piedmont, Barolo",2,70,,Italy,Red,,IT,silvio grasso barolo ciabot manzoni|2004|750
+11000632,2022,Statera Pinot Noir,750ml,France,1,20,,France,Red,,FR,statera pinot noir|2022|750
+11000400,NV,Suenen Extra-Brut Grand Cru C + C Blanc de Blancs,750ml,"France, Champagne",2,110,,France,Sparkling,,FR,suenen extra brut grand cru c c blanc de blancs|NV|750
+11000633,2023,Suertes del Marqués Valle De La Orotava Vidonia V.P.,750ml,"Spain, Canary Islands, Valle de la Orotava",1,70,Light label condition issue,Spain,White,Vidonia is Listán Blanco,ES,suertes del marques valle de la orotava vidonia v p|2023|750
+11000639,NV,Tarlant Brut Nature Zero,375ml,"France, Champagne",2,20,Light capsule condition issue,France,Sparkling,,FR,tarlant brut nature zero|NV|375
+11007791,1997,Tenuta Caparzo Brunello di Montalcino,750ml,"Italy, Tuscany, Brunello di Montalcino",1,65,,Italy,Red,,IT,tenuta caparzo brunello di montalcino|1997|750
+11006551,2019,Tenuta Delle Terre Nere Etna Rosso,750ml,"Italy, Sicily, Etna",8,30,Light label condition issue,Italy,Red,,IT,tenuta delle terre nere etna rosso|2019|750
+11006552,2019,Tenuta Delle Terre Nere Etna Rosso,750ml,"Italy, Sicily, Etna",4,30,,Italy,Red,,IT,tenuta delle terre nere etna rosso|2019|750
+11006365,2007,Tenuta Delle Terre Nere Etna Rosso Guardiola,750ml,"Italy, Sicily, Etna",1,45,Light label condition issue,Italy,Red,,IT,tenuta delle terre nere etna rosso guardiola|2007|750
+11000823,2013,Tenuta di Arceno Toscana Arcanum,750ml,"Italy, Tuscany",1,55,Light label condition issue,Italy,Red,,IT,tenuta di arceno toscana arcanum|2013|750
+11000640,2022,Terroir Sense Fronteres Brisat de Montsant,750ml,"Spain, Cataluna, Tarragona",1,25,,Spain,Orange,'brisat' is Catalan for skin-fermented white,ES,terroir sense fronteres brisat de montsant|2022|750
+11000641,2021,Terroir Sense Fronteres Marcenca,750ml,"Spain, Cataluna, Tarragona",1,70,,Spain,Red,,ES,terroir sense fronteres marcenca|2021|750
+11000642,2021,Thibaud Boudignon Savennieres Clos de la Hutte,750ml,"France, Loire Valley, Anjou",1,85,,France,White,,FR,thibaud boudignon savennieres clos de la hutte|2021|750
+11006340,2009,Tolaini Valdisanti Tenuta S. Giovanni,750ml,"Italy, Tuscany",1,25,,Italy,Red,,IT,tolaini valdisanti tenuta s giovanni|2009|750
+11007776,1999,Tornesi Brunello di Montalcino Riserva,750ml,"Italy, Tuscany, Brunello di Montalcino",1,75,"Top shoulder fill
+Light label condition issue",Italy,Red,,IT,tornesi brunello di montalcino riserva|1999|750
+11000648,2019,V Puro Alias Branco de Outrora,750ml,"Portugal, Bairrada",1,25,,Portugal,White,,PT,v puro alias branco de outrora|2019|750
+11000771,2008,Veuve Clicquot Ponsardin Brut Vintage,750ml,"France, Champagne",1,80,,France,Sparkling,,FR,veuve clicquot ponsardin brut vintage|2008|750
+11006497,2008,Veuve Clicquot Ponsardin Brut Vintage,750ml,"France, Champagne",2,80,,France,Sparkling,,FR,veuve clicquot ponsardin brut vintage|2008|750
+11006830,2020,Vietti Barolo Castiglione,750ml,"Italy, Piedmont, Barolo",1,55,Light label condition issue,Italy,Red,,IT,vietti barolo castiglione|2020|750
+11000649,NV,Vincent Couche Eclipsia,750ml,"France, Champagne",3,35,,France,Sparkling,,FR,vincent couche eclipsia|NV|750
+11000650,2021,Vincent Gaudry Sancerre Constellation de Scorpion,750ml,"France, Loire Valley, Centre-Loire",1,35,,France,White,,FR,vincent gaudry sancerre constellation de scorpion|2021|750
+11000651,2023,Vincent Gaudry Sancerre Mélodie de Vieilles Vignes,750ml,"France, Loire Valley, Centre-Loire",1,20,,France,White,,FR,vincent gaudry sancerre melodie de vieilles vignes|2023|750
+11000656,2017,VPuro Bairrada Clássico Outrora,750ml,"Portugal, Bairrada",1,20,,Portugal,Red,,PT,vpuro bairrada classico outrora|2017|750
+11000657,2019,VPuro Bairrada Doravante,750ml,"Portugal, Bairrada",1,20,,Portugal,Red,,PT,vpuro bairrada doravante|2019|750
+11006303,2008,Weingut Prieler Blaufränkisch,750ml,"Austria, Burgenland, Leithaberg",3,25,,Austria,Red,,AT,weingut prieler blaufrankisch|2008|750
+11006304,2007,Weingut Prieler Schutzner Stein,750ml,"Austria, Burgenland",2,25,,Austria,Red,,AT,weingut prieler schutzner stein|2007|750
+11000659,2022,Weingut Schloss Gobelsburg Gruner Veltliner Steinsetz,750ml,"Austria, Niederosterreich, Kamptal",1,25,,Austria,White,,AT,weingut schloss gobelsburg gruner veltliner steinsetz|2022|750
+11000660,2022,Weingut Schloss Gobelsburg Gruner Veltliner Steinsetz,750ml,"Austria, Niederosterreich, Kamptal",1,25,Light label condition issue,Austria,White,,AT,weingut schloss gobelsburg gruner veltliner steinsetz|2022|750
+11000661,2021,Will Arnold Côtes du Rhône Terre Bleue,750ml,"France, Rhône Valley, Southern Rhône",1,20,Light capsule condition issue,France,Red,,FR,will arnold cotes du rhone terre bleue|2021|750
+11000662,2021,Will Arnold Côtes du Rhône Terre Bleue,750ml,"France, Rhône Valley, Southern Rhône",1,20,,France,Red,,FR,will arnold cotes du rhone terre bleue|2021|750
+11000816,2018,Yann Bertrand Fleurie Phenix,750ml,"France, Beaujolais, Fleurie",1,35,Light label condition issue,France,Red,,FR,yann bertrand fleurie phenix|2018|750
+11000791,2019,Yann Bertrand Saint Amour Les Bambins,750ml,"France, Beaujolais, Saint-Amour",1,35,,France,Red,,FR,yann bertrand saint amour les bambins|2019|750
+11000665,2022,Yura La Partie et Le Tout Pinot Noir,750ml,"France, Alsace",1,40,,France,Red,,FR,yura la partie et le tout pinot noir|2022|750
+11000666,2021,Yura Le Silence et la Resonance,750ml,"France, Alsace",1,35,,France,White,"Alsace, no colour word; hedged White",FR,yura le silence et la resonance|2021|750
+11006346,2008,Zenato Valpolicella Superiore Ripassa,750ml,"Italy, Veneto, Valpolicella Ripasso",2,20,,Italy,Red,,IT,zenato valpolicella superiore ripassa|2008|750
+11006347,2008,Zenato Valpolicella Superiore Ripassa,750ml,"Italy, Veneto, Valpolicella Ripasso",1,20,Light label condition issue,Italy,Red,,IT,zenato valpolicella superiore ripassa|2008|750
+11000667,2019,Zidarich Carso Teran,750ml,"Italy, Friuli-Venezia-Giulia, Carso/ Carso-Kras",1,30,,Italy,Red,,IT,zidarich carso teran|2019|750

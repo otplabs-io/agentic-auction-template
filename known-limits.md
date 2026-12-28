@@ -307,3 +307,14 @@ The user noticed the dashboard's Subregion column was empty or wrong, e.g. Domai
 - **No price cap in the search.** The export's Reserve is the opening price, so a deal may already be bid past $150 and would drop out of a capped search.
 - **Collect it the same day as the export.** The search shows only current New This Week lots, so a lot that has closed since the export can't be badged.
 - **test.js column indexes moved up by one** from Vintage onward, because the JR column sits right after Wine.
+
+## 2027-01-03 run (export dated 2026-12-28): small post-holiday week
+
+- **No "Weekly auction ends" banner.** The New This Week page showed only a "WineBid Première: The Final Fête ends in 2 days (Wednesday)" banner; lot cards showed a mix of 2/3/6 days left. auction_date was taken as the Sunday the 6-day lots close (2027-01-03). Some lots in the export may close Wednesday with the Première; check a lot's time left before bidding on a standout.
+- **The download can land late.** The first DOWNLOAD click (right after a Chrome-extension reconnect) produced no file within two minutes, so the run was stopped; both clicks' files turned up later (08:50 and 10:20). Before declaring a missing download, recheck `~/Downloads` once more; byte-different but same-size duplicates are normal (zip timestamps).
+- **Cádiz/Sanlúcar unfortified Palomino** (Cota 45 Agostado Cortado, de la Riva San Cayetano Macharnudo, Muchada-Leclapart) survives the Sherry keywords correctly and is White; "Cortado" in Cota 45's name is not Palo Cortado sherry.
+- **Classifier traps:** Domaine Andrée "Les Mines" (Anjou) is Cabernet Franc, not Chenin (found by a valuation agent). Bouzeron is Aligoté (White). Fernão Pires is white. Catalan "Brisat" is skin-fermented white (Orange). Txakolina producers default to Red without a manual call.
+- **Lot-of-N rows:** "Pala S'Arai 6-bottle Lot" carries a lot-level reserve; the agent priced one bottle. Multiply the market by the bottle count (done this week, $45 x 6) before the deal math.
+- **test.js:** "region list cascades to France only" fails when a deal's region_path is just `["France"]` (export and lot page both stop at country, e.g. Bretaudeau Ornaté Vin de France). Data shape, same class as the undefined-subregion failure.
+- **Personal picks:** the Rioja area rule starred a Rioja **Blanco** (Remelluri) off ratings that are probably mostly red. Worth checking whether the area rule should be style-aware.
+- **Searches:** 4 agents x 47 + 2 x 16-17 + 2 review searches = ~223 WebSearch calls, cap unset, no cap error.
